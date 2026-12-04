@@ -1,0 +1,67 @@
+# CORPUS: the cause a refusal NAMES, against the cause that PRODUCED it.
+#
+# Written by the gating supervisor at `cab2426b3a27ed734e7460e1fed767e6e9cec9cb`, after the
+# commit that answered R1303 by narrowing `refuse_unless_locked`'s accounting message from
+# TWO named states to ONE. Every earlier batch on this surface asked whether a lock form is
+# CAUGHT. None asked whether the message's named cause is the cause that fired it, and that
+# is the question R1303's repair opened: a message that names one state is right about the
+# state only if one state is all that reaches it.
+#
+# A PASSING SCAN means, for every line below: the outcome is the right one (refuse where a
+# pin would otherwise go unchecked, proceed where the form is designed), AND the sentence
+# the refusal prints describes the mechanism that produced it. `expect=` is the outcome;
+# `cause=` is whether the named mechanism is the one that fired.
+#
+# Method: a base lock of two pins THIS interpreter satisfies, plus the candidate line(s).
+# One variable per cell: the appended line. Measured through `parse_lock`,
+# `unreadable_lines`, `editables` and `refuse_unless_locked` at the sha above.
+# 32 measured cells plus ONE PROOF CELL (the last line, which is not a sample but an
+# argument), 33 lines. 0 surplus-branch hits in the 32.
+#
+# THE RESULT, stated before the lines so a later reader cannot mistake a long list for a
+# clean one: 27 of 32 refuse, 5 proceed and 4 of those 5 are designed. The one outcome
+# worth a sentence is `pin_inside_an_editable`. AND OF THE 7 CELLS THAT REACH THE ACCOUNTING
+# REFUSAL, THE MECHANISM ITS MESSAGE NAMES IS THE ONE THAT FIRED IN 3. The headline clause
+# ("two or more lines collapsed to ONE canonical key") is true in 7 of 7; the explanatory
+# clause ("PEP 503 folds `-`, `_` and `.`, so `types-PyYAML` and `types_pyyaml` are one
+# key") describes the cell in 3 of 7. `canonical()` ALSO lower-cases and the message never
+# says so, and an identical repeated line folds without any separator being involved.
+#
+# One candidate per line. No imports; this file is data.
+#
+# FORMAT: id=<name> line=<the appended declaration> expect=<outcome> got=<measured outcome>
+#         cause=<TRUE|INCOMPLETE|n/a> note=<what the cell establishes>
+
+id=exact_duplicate_pin line=`numpy==<installed>` repeated verbatim expect=REFUSE got=REFUSE_accounting cause=INCOMPLETE note=two identical lines fold to one key with no `-`/`_`/`.` and no case difference anywhere; the message sends the reader to look for separator variants
+id=same_name_two_versions line=`numpy==9.9.9` beside the satisfied `numpy==<installed>` expect=REFUSE got=REFUSE_accounting cause=INCOMPLETE note=`parse_lock` keeps the LAST value silently, so this is the shape where WHICH version wins is undetermined; loud, and the named mechanism is not the one that fired
+id=case_only_fold line=`NumPy==9.9.9` expect=REFUSE got=REFUSE_accounting cause=INCOMPLETE note=`canonical()` lower-cases as well as collapsing `[-_.]+`; the refusal message names only the separator half of its own function
+id=case_only_fold_pair line=`Widget==1.0` + `widget==1.0` expect=REFUSE got=REFUSE_accounting cause=INCOMPLETE note=the same defect with neither line satisfied, to show it is the fold and not the mismatch that fires first
+id=underscore_fold line=`types-PyYAML==1.0` + `types_pyyaml==2.0` expect=REFUSE got=REFUSE_accounting cause=TRUE note=the message's own worked example; this is the cell the shipped row asserts
+id=dot_vs_dash_fold line=`zope.interface==1.0` + `zope-interface==2.0` expect=REFUSE got=REFUSE_accounting cause=TRUE note=`.` against `-`, a real distribution with both spellings in the wild
+id=run_of_separators_fold line=`a--b==1.0` + `a-b==2.0` expect=REFUSE got=REFUSE_accounting cause=TRUE note=`[-_.]+` collapses RUNS; the message says "folds `-`, `_` and `.`" and not "runs of", which is the weakest TRUE cell here
+id=dash_e_as_a_pin_name line=`-e==1.0` expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=read as a pin NAMED `-e`, then refused as "this interpreter does not satisfy ... -e: lock 1.0, ABSENT"; loud outcome, and the reason it prints is a missing package rather than a malformed line
+id=double_dash_hash_as_a_pin_name line=`--hash==1.0` expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=the name charset `[A-Za-z0-9._-]+` admits a leading `--`, so a mangled hash continuation becomes a pin named `--hash`; same misattribution as above
+id=name_is_a_single_dash line=`-==1.0` expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=the degenerate name; canonical key `-`
+id=name_is_a_single_dot line=`.==1.0` expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=canonical key `-`, so `.` and `-` and `_` as bare names all collide with each other
+id=editable_duplicated line=`-e git+https://x/y#egg=z` repeated verbatim expect=PROCEED got=PROCEEDS cause=n/a note=`editables()` returns a LIST and does not deduplicate, so two identical editables account for two body lines; the asymmetry with `parse_lock`'s dict is the reason the accounting fires on pins and not on editables
+id=editable_uppercase_flag line=`-E git+https://x/y#egg=z` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=`_EDITABLE` is `^\s*-e\s`, case-sensitive; pip accepts neither, and the reader says it cannot read the line
+id=editable_long_equals line=`--editable=git+https://x/y#egg=z` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=pip's own long form with `=` rather than a space; refused loudly and named
+id=editable_leading_spaces line=`   -e git+https://x/y#egg=z` expect=PROCEED got=PROCEEDS cause=n/a note=`_EDITABLE` matches the UNSTRIPPED line while `body` strips; the two agree here, which is what keeps the partition exact
+id=pin_inside_an_editable line=`-e numpy==9.9.9` expect=REFUSE got=PROCEEDS cause=n/a note=THE ONE OUTCOME WORTH A SENTENCE. The line declares a version and the reader counts it as an editable, reports it under SR-75 and never compares it. pip rejects the form outright, so no generator emits it -- but it is the only cell in 32 where a `name==version` text reaches the reader and is neither compared nor refused
+id=empty_version line=`widget==` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=the version field is `[^\s;#]+` and requires one character
+id=name_with_plus line=`foo+bar==1.0` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=`+` is admitted in the VERSION charset and refused in the NAME charset, which is the right way round
+id=version_with_local_segment line=`widget==1.0+cu121` expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=the control for the line above: a PEP 440 local version is READ as a pin, so the `+` asymmetry is deliberate rather than accidental; refused only because `widget` is absent
+id=marker_after_version line=`widget==1.0;python_version>="3"` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=`;` terminates the version charset and then `\s*$` fails, so an environment marker cannot silently narrow a pin
+id=inline_comment_after_pin line=`widget==1.0  # pinned` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=a trailing comment is a form pip accepts and this reader does not; loud, which is the right side of that trade for a lock
+id=extras_in_the_name line=`celery[redis]==1.0` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=extras are not in the name charset
+id=url_direct_reference line=`widget @ https://x/y.whl` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=PEP 508 direct reference
+id=hash_continuation_indented line=`    --hash=sha256:deadbeef` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=the form `pip-compile --generate-hashes` emits; this is one of the four the shipped row now asserts
+id=midfile_bom_before_name line=`﻿widget==1.0` expect=REFUSE got=REFUSE_unreadable cause=TRUE note=U+FEFF is Cf and not whitespace, so `str.strip()` leaves it and the name charset rejects it
+id=leading_nbsp_before_name line=` widget==1.0` expect=PROCEED-as-a-pin got=REFUSE_mismatch cause=n/a note=U+00A0 IS whitespace to `str.strip()`, unlike U+FEFF above, so this one is read as a clean pin and refused only for being absent; the two cells together say which invisible characters this reader tolerates
+id=trailing_nbsp_after_version line=`widget==1.0 ` expect=PROCEED-as-a-pin got=REFUSE_mismatch cause=n/a note=the version charset excludes `\s` and `\s*$` accepts U+00A0, so the pin parses; same point from the other end of the line
+id=vertical_tab_splits_one_line line=`widget==1.0\x0bgadget==2.0` as ONE physical line expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=all four readers use `str.splitlines()`, which splits on U+000B, so one physical line becomes two declaration lines CONSISTENTLY and the accounting cannot see it; pip splits on `\n` only, so the file means something different to pip than to this reader
+id=formfeed_splits_one_line line=`widget==1.0\x0cgadget==2.0` as ONE physical line expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=U+000C, same mechanism
+id=u2028_splits_one_line line=`widget==1.0 gadget==2.0` as ONE physical line expect=REFUSE got=REFUSE_mismatch cause=INCOMPLETE note=U+2028 LINE SEPARATOR, same mechanism; the three together bound the divergence between `splitlines()` and pip's line grammar
+id=comment_only_hash line=`#` expect=PROCEED got=PROCEEDS cause=n/a note=the degenerate comment; excluded from `body` and from every reader, so the partition holds on it
+id=blank_with_tab_only line=a line containing one TAB expect=PROCEED got=PROCEEDS cause=n/a note=whitespace-only lines are excluded by `if x.strip()` in all four readers; the negative control on the two cells above
+id=surplus_branch_two_readers_claim_one_line line=any line matching BOTH `_PIN` and `_EDITABLE` expect=UNCONSTRUCTIBLE got=UNCONSTRUCTIBLE cause=n/a note=not a miss and not a pass -- a PROOF, which is what the 30 000-lock sweep could only sample. `_EDITABLE` needs `-e` then whitespace after optional leading whitespace; `_PIN` matches the STRIPPED line and its name and version charsets both exclude whitespace, so a stripped line matching `_PIN` contains none, and the whitespace `_EDITABLE` requires would have to be interior. The two sets are disjoint by charset, so `accounted > len(body)` is unreachable and R1303's deletion of the surplus sentence is right for a stronger reason than the sweep gave
