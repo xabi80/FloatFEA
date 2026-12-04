@@ -1538,3 +1538,35 @@ is the actual defect the shapes were evidence of. No engineering number moves.
 any other.** The two sentences this one rested on were the only two in that section nobody
 had run a command against, and they were the two that reached Xabier.
 
+**SR-89: SR-87's REASON IS THE SHAPE, NOT THE COUNT — and the count was wrong twice.**
+*Ruling applied:* FZ rule 5, applied to SR-87 itself, and BP0.
+*Why:* SR-87 declined the rename of `_newest_verdict_closes` and cited "nine citations across
+three verdict files" as the measurement beside the `d31eb38` reviewer's settling reason.
+**The count was ten at every commit that published it (R1313), and verdict 76 incremented it
+again by citing the identifier itself.** So the number cannot be stated in a sealed record
+and stay true: a verdict file accumulates (DX2) and the citations grow with every round that
+names the identifier. **The settling reason never needed a count** — *a record rewritten to
+track a later rename stops being a record of what was measured* holds at nine, ten or fifty,
+and it was the reviewer's reason, which I put a figure beside and thereby made refutable.
+*The reusable half:* **a count over a growing record is not a measurement, it is a
+timestamp.** SR-87's conclusion stands; its figure is struck and replaced by the shape.
+
+**SR-90: THE PIN COMPARISON NEEDS THREE DISPOSITIONS, BECAUSE `split()[0]` CRASHES ON THE
+DESIGNED DEFAULT.**
+*Ruling applied:* FZ rule 5 — a self-found defect is fixed with a named test row — applied to
+a repair I had specified and handed to Xabier as settled.
+*Why:* I recommended `recorded.split()[0] == HSP_TAG` as R1288's pin half, "measured rather
+than preferred". Measured properly: it raises `IndexError` **iff** the value is blank, and
+`''` is `floatsim.tag`'s designed default (`config.py:869`, `:1779`). Rung 4 is safe because
+`assert recorded, "the provenance records no hsp_tag; EX0(a) requires it."` sits two lines
+above it — **the rule works there because of the guard above it, and I carried the rule
+without the guard.** And `bool('   ')` is `True`, so three spaces are published AS the
+`hsp_tag` into the three R1 artifacts rather than falling to `"(not declared)"`.
+*So the disposition is three and not one:* a declared tag matching the authority proceeds; a
+declared tag disagreeing refuses by name; an ABSENT or BLANK one refuses by name — not
+crashed on, and not published. Absent and blank cannot be folded together because the blank
+one is truthy.
+*The reusable half, and it is the session's own lesson pointed at me:* **a predicate copied
+out of its context loses the guard that made it correct.** I spent this session recording
+that defect in other people's work and then committed it in a design handoff.
+

@@ -869,6 +869,27 @@ owes a whole-suite `pytest -q` at `cab2426` which it started, abandoned at 8% af
 minutes to commit its corpus, and **explicitly declined to substitute the FV1 selection
 for**. Both are recorded as owed rather than as answered.
 
+**And verdict 76 HELD on one and added five, R1312–R1317 — four of the six against figures
+or prose of mine.** The HOLD covers **R1316 only** and it is answered above.
+
+| item | the subject, in one line | disposition |
+|---|---|---|
+| **R1316** | §1(ii) publishes `17 of 39` under a command nobody can run; it matches none of the three interpreters that exist | **BLOCKING, answered above.** The interpreter is now NAMED — `.venv-probe-240`, whose versions match §1's own listing on every package it printed — and the figure §1 wanted is **`28 of 39`**, the golden's own environment against the lock. The `xarray` clause is withdrawn; §1(iii)'s decision is not held by any of it |
+| **R1312** | "16 lines in **8 files**" is **6 files**, and "named that test three times" is 2 by name — **both mine**, republished in three places | **corrected above.** The line count was right and the file count was invented; no spelling of the needle gives 8. Third wrong spelling of the same evidence |
+| **R1313** | "nine citations across three verdict files" is **ten**, at every commit that publishes it — and verdict 76 increments it again | **corrected to the SHAPE, not the count.** A verdict file accumulates and neither party may edit it: true at nine, ten or fifty. That was the `d31eb38` reviewer's settling reason and I put a count beside it anyway, which is what made it wrong |
+| **R1314** | R1307's defect one line up: the census ROW was restated under the `deck` row's domain and the `claim` line above the table was not. And `blob_sha` is in `floatfea/` only in a comment, so **two** of four fields are compared on neither path | **corrected above** |
+| **R1315** | `split()[0]` raises `IndexError` **iff** the string is blank — and `''` is `floatsim.tag`'s DESIGNED DEFAULT. Also `'   '` is truthy, so three spaces publish AS the hsp_tag | **corrected above, and it is a defect in the repair I specified.** Rung 4 is safe because of an `assert recorded` two lines above it; I carried the rule without the guard. The pin half needs THREE dispositions |
+| **R1317** | `startswith(HSP_TAG)` accepts 6 of 8 states where token-exact accepts 1 | **DEMOTED BY ABLATION, and I overstated it.** The reviewer could not construct the wrong deck header I described: the symmetric commit test four lines below and a `--porcelain` test fourteen below catch every state, and `report_joint_reactions.py:414` prints `described`, not the pin. Still the wrong predicate; not the consequence I claimed |
+
+**FOUR OF THE SIX ARE SENTENCES I WROTE ABOUT A MEASUREMENT RATHER THAN THE MEASUREMENT.**
+A file count beside a correct line count; a citation count beside a correct shape; a domain
+restated in the table and not in its claim; a consequence asserted past the ablation; a
+predicate recommended without its guard. **The measurements held and the prose around them
+did not** — which is CP2's subject verbatim: *"the attention goes to the thing being fixed,
+and the prose written around the fix inherits none of the discipline being applied to it."*
+Five instances in one session is the strongest evidence for that rule the record has, and it
+is evidence against me rather than for the arrangement.
+
 **And four things that are not verdict findings and still carry:**
 
 | item | what it is | where it goes |
@@ -1150,6 +1171,490 @@ the new accounting refusal only — so the signal that R1281's refusal was equal
 in its own output and the carry is what failed. That is R1301's narrow-census defect, in the
 same round that wrote R1301, in its own text. Recorded here in its version rather than mine,
 because the failure was the carry and not the finding.
+
+## R1316 — §1's figure, answered: the interpreter is NAMED, and it is the golden's own
+
+**BLOCKING under GJ5(b): a wrong statement inside a decision item addressed to Xabier.**
+§1(ii) publishes `17 of 39` under a command nobody can run — `FLOATFEA_HSP_RUNS=...` elides
+the value and `python` names no interpreter. EK3 seals the report, so the corrected figure
+lives here and the escalation carries this one.
+
+```
+claim  how far the lock is from the interpreter the golden was produced under
+cmd    `mismatches(parse_lock(<the pinned lock>))` -- the formatter §1's own message comes
+       from -- in each interpreter that EXISTS on this machine, each one NAMED
+out    .venv-floatsim     0 of 39    numpy 2.4.4   -- the interpreter GJ1 MANDATES
+       .venv-probe-240   28 of 39    numpy 2.4.0   -- **THE GOLDEN'S OWN ENVIRONMENT**
+       .venv             34 of 39    numpy 2.5.4   -- the dev interpreter
+       §1's published    17 of 39    -- matches NONE of the three
+cell   CONTROL on the `0`, since a zero is the figure most worth disbelieving: in
+       `.venv-floatsim`, numpy's pin moved IN MEMORY gives `1 of 39` naming
+       `('numpy', '0.0.1-does-not-exist', '2.4.4')`; every pin moved gives `39 of 39`; the
+       lock on disk untouched. Non-vacuous both ways.
+rule   R1282, which BLOCKED for exactly this: "asks Xabier to choose on a measurement taken
+       in one interpreter without saying which"
+judge  **`.venv-probe-240` IS THE INTERPRETER §1 WAS DESCRIBING, AND NAMING IT IS THE
+       REPAIR.** Its versions match §1's own listing on every package §1 printed:
+       `xarray 2026.4.0`, `certifi 2026.4.22`, `pydantic 2.13.3` — and `numpy 2.4.0`, which
+       is the version the golden reproduces at. So §1 was measuring the environment that
+       PRODUCES THE GOLDEN, which is exactly the right thing to measure; it just never said
+       so, and the count has since moved to 28 as that venv drifted.
+       **SO THE FIGURE §1 WANTED IS `28 of 39`, NOT `17`, AND IT IS NAMEABLE.** The lock's
+       own environment is `0 of 39`; the golden's own environment is `28 of 39`. **"Restore
+       the lock" and "restore the environment the golden was made in" are therefore
+       different actions by twenty-eight pins**, which is §1(ii)'s claim with a named
+       interpreter under it for the first time.
+       **AND THE `xarray` CLAUSE IS STILL WRONG AND IS WITHDRAWN.** §1 says "`xarray` --
+       which reads the BEM `.nc` -- is one of them". In `.venv-floatsim` xarray is AT the
+       locked version, not a mismatch at all; in `.venv` it is ABSENT. It is a mismatch
+       only in `.venv-probe-240`, the interpreter §1 did not name. The clause is true of
+       exactly one of three and reads as true of the subject.
+       **§1(iii)'s DECISION IS NOT HELD BY ANY OF THIS.** The report's own `:24` already
+       carries the re-takeable form -- the lock pins `numpy==2.4.4` and the golden
+       reproduces only at `2.4.0` -- so the decision stands on a comparison of two version
+       strings and not on a count. **Dropping `17` and the clause costs the escalation
+       nothing; keeping them cost it the ability to be checked.**
+```
+
+**What the escalation should say to Xabier, in one line:** the golden reproduces only at
+numpy `2.4.0` with the thread counts unpinned; the locked environment GJ1 mandates carries
+`2.4.4` and is `0 of 39` from the lock; the environment that reproduces the golden is
+`28 of 39` from it. Three options, none taken, FQ3 forbidding the re-baseline without a
+ruling — unchanged.
+
+## Four corrections to my own figures and one to my own design, from verdict 76
+
+**R1315 is the one that matters, because it is a defect in the repair I specified for step 2
+and handed to Xabier as settled.**
+
+```
+claim  "the pin half is `split()[0]`, now measured rather than preferred"
+cmd    `v.split()[0] == HSP_TAG` against `floatsim.tag`'s designed default and its blank
+       neighbours
+out    ''      -> **IndexError: list index out of range**
+       '   '   -> **IndexError**
+       '\t'    -> **IndexError**
+       'floatfea-ref-1  (HSP-runs)' -> accept
+       and bool('   ') is True, so `self.floatsim.tag or "(not declared)"` publishes three
+       spaces AS the hsp_tag into the three R1 artifacts
+rule   `config.py:869` and `:1779` -- `''` is the DESIGNED DEFAULT of `floatsim.tag`
+judge  **`split()[0]` CRASHES on the default configuration, and I recommended it without
+       running it against that value.** Rung 4 is safe because two lines above it there is
+       `assert recorded, "the provenance records no hsp_tag; EX0(a) requires it."` -- the
+       rule works THERE because of the guard above it, and I carried the rule without the
+       guard. That is copying a predicate out of its context, which is the defect I spent
+       this session documenting in other people's work.
+       **So the pin half needs THREE dispositions, not one**: a declared tag that matches
+       the authority proceeds; one that disagrees refuses by name; and an ABSENT or BLANK
+       one is its own case -- refused by name, not crashed on and not published. `'   '`
+       being truthy is why "absent" and "blank" cannot be folded together either.
+```
+
+**R1312 -- my own figure, wrong, and republished in three places.**
+
+```
+claim  "16 lines in 8 files at `d31eb38`"
+cmd    at `d31eb38`: grep -rn "unreadable" tests/ | wc -l ; grep -rln ... | wc -l
+out    16 lines, **6 files**         -- and the wider spelling is 32 lines / 13 files
+                                        so NO spelling gives 8
+judge  The line count was right and the file count was invented. It went into the `cab2426`
+       commit message, the artifact and my report to Xabier. **Twice now the figure I used
+       to correct someone else's needle has itself been wrong** -- R1308's point was that
+       both spellings of that evidence were wrong, and this is a third spelling of the
+       same evidence, also wrong.
+```
+
+**R1313 -- "nine citations across three verdict files" is TEN, and re-taking it is not the
+repair.** Measured at every commit that publishes it. The reviewer's own verdict increments
+it again, which is the proof: the count is a function of what the reviewers write, so the
+number cannot be stated in a sealed record and stay true. **SR-87 should cite the SHAPE and
+not the count** -- a verdict file accumulates and neither party may edit it, which holds at
+nine, ten or fifty. That is also the settling reason the `d31eb38` reviewer gave, and I put
+its count beside it anyway.
+
+**R1314 -- R1307's defect one line up.** I restated the census ROW under the `deck` row's
+domain and left the `claim` line above the table unchanged. And `blob_sha` appears in
+`floatfea/` only in a comment, so **two** of the four fields are compared on neither path,
+not one.
+
+**R1317 -- and this one is a correction in the other direction: the `startswith` finding is
+DEMOTED, by ablation rather than by classification.** I told Xabier it could put a wrong
+provenance line in a published deck. The reviewer tried to construct that state and could
+not: the symmetric commit test four lines below and a `--porcelain` test fourteen lines
+below catch every state it could build, and `report_joint_reactions.py:414` prints
+`described` rather than the pin. So `startswith` accepts 6 of 8 states where token-exact
+accepts 1 -- it is the wrong predicate -- **but no reachable path produces the wrong header
+I described.** The honest statement is "the wrong predicate, demoted by ablation", and I
+overstated its consequence.
+
+**What these five have in common, and it is not carelessness.** Every one is a sentence I
+wrote ABOUT a measurement rather than the measurement itself: a file count beside a correct
+line count, a citation count beside a correct shape, a domain restated in the table and not
+in its claim, a consequence asserted beyond the ablation, and a predicate recommended
+without its guard. **The measurements held; the prose around them did not.** That is CP2's
+subject exactly -- "the attention goes to the thing being fixed, and the prose written
+around the fix inherits none of the discipline being applied to it" -- and five instances in
+one session is the strongest evidence for that rule the record has.
+
+## The tag comparators: FOUR questions, and the grid that shows it must contain the value
+## the tree actually records
+
+Raised by the EQ0 reviewer of `d31eb38`, corrected by it once and by me once, and the
+corrected version is below. **For step 2's `Carried`, as the thing R1288's repair must not
+become a fifth of.**
+
+```
+claim  the sites that COMPARE a described tag against `hsp_pin.HSP_TAG`, what each accepts,
+       and what the tree actually records
+cmd    the comparators, read; then the boundary solved in both directions INCLUDING the
+       value in the committed provenance file
+out    scripts/export_platform_deck.py:82        if not described.startswith(HSP_TAG)
+       scripts/report_joint_reactions.py:114     if not described.startswith(HSP_TAG)
+       scripts/run_floatsim_design_waves.py:129  if tag != HSP_TAG
+       tests/verification/rung4/...:295          recorded.split()[0] == HSP_TAG
+       data/f4/dynamic_inputs.provenance.json    hsp_tag = 'floatfea-ref-1  (HSP-runs)'
+                                                 -> split() is ['floatfea-ref-1','(HSP-runs)']
+
+       value                          split()[0]   startswith   ==T or T+'-'
+       'floatfea-ref-1'               accept       accept       accept
+       'floatfea-ref-1  (HSP-runs)'   accept       accept       REFUSE     <- THE REAL VALUE
+       'floatfea-ref-1  (test)'       accept       accept       REFUSE
+       'floatfea-ref-1-4-gabc1234'    REFUSE       accept       accept
+       'floatfea-ref-1-dirty'         REFUSE       accept       accept
+       'floatfea-ref-10'              REFUSE       accept       REFUSE
+       'floatfea-ref-2'               REFUSE       REFUSE       REFUSE
+rule   DS0, and `docs/hsp-coupling.md`: a result that cannot name its pin is not traceable
+judge  **FOUR QUESTIONS, NOT THREE.** `split()` is a WHITESPACE split, so it exists to
+       strip the `  (HSP-runs)` annotation `_hsp_tag()` appends -- which means `!=` and
+       `split()[0]` part company on the one cell that is the real recorded value: `!=`
+       refuses it, `split()[0]` accepts it. The four are *exactly the pin* (`!=`), *the pin
+       ignoring a recorded annotation* (`split()[0]`), *the pin or a `git describe` of it*
+       (the deck exporter's intent), and *name-prefix* (nobody's).
+       **`startswith` IS NOBODY'S QUESTION AND THAT IS THE DEFECT.** It accepts
+       `floatfea-ref-10` and `floatfea-ref-1.1` -- different tags whose names extend the
+       pin's -- and `export_platform_deck.py:292` then writes
+       `#   HSP tag        {hsp_pin.HSP_TAG}` UNCONDITIONALLY, so a deck exported from a
+       worktree at `floatfea-ref-10` carries a header naming `floatfea-ref-1`. FR1's second
+       head, with a wrong provenance line in a published deliverable.
+       **LATENT: no `floatfea-ref-1<x>` tag exists, so its trigger is one future tag name**
+       -- cut by exactly the act R1288 is about.
+       **The contrast four lines below makes it a defect and not a style.**
+       `export_platform_deck.py:88` compares the COMMIT as
+       `not head.startswith(HSP_COMMIT) and not HSP_COMMIT.startswith(head)` -- symmetric,
+       correct for abbreviated shas. Same function, careful for the sha, asymmetric for
+       the tag.
+```
+
+**"UNIFY THE THREE" IS THE WRONG INSTRUCTION AND THE GRID IS WHY.** Collapsing these into
+one predicate makes rung 4 lax or the deck exporter strict. The repair is: **delete the
+name-prefix question, keep the other three, and give each a named predicate.** This project
+has nine recorded instances of one predicate with N readers; it does not need one predicate
+with one reader and three wrong intents.
+
+**For R1288: the pin half is `split()[0]` and that is now measured rather than preferred.**
+The reviewer's proposed `== T or startswith(T + "-")` **REFUSES the real recorded value**,
+because the separator there is a space and not a hyphen — so it is not a drop-in for the pin
+half at all, only for the deck exporter's question. The worktree half stays
+`refuse_unless_declared_worktree`, which compares containment and says nothing about a tag
+(`HSP_TAG` appears in it once, in a failure message).
+
+**One boundary left open in the weakening direction (EH4), and it is latent.**
+`== T or startswith(T + "-")` accepts `floatfea-ref-1-dirty`, which `split()[0]` refuses. No
+site passes `--dirty` today — all three invocations are `--tags --always` twice and `--tags`
+once — so it is not a defect now. But if the deck exporter's predicate becomes that form and
+someone later adds `--dirty` for the obvious good reason, a dirty worktree passes a gate
+whose own message is *"a model nobody can reproduce."* Close it in the named predicate, or
+record in its docstring that `--dirty` is never passed and why. One line now, a round later.
+
+## How this was found, which is the part worth keeping
+
+**Neither the defect nor either correction came from a diff.** Both `startswith` calls have
+been correct for every tag that has ever existed. The reviewer found the defect by solving an
+existing comparison's boundary on a tag nobody has cut. It then asserted how `split()`
+behaves without running it and was wrong; I built a seven-cell grid and **omitted the one
+value the tree actually contains**, which is the cell the two predicates part on.
+
+So the habit, in its final form and arrived at by three parties independently:
+**re-run live claims regardless of the diff; per interpreter; for a predicate as much as for
+a figure; and against the value the tree actually records** — because a grid built from
+plausible-looking strings is a grid built from the author's expectations, and that is the one
+thing it cannot test.
+
+## CZ1 (iv) at `d31eb38` — the condition is CLOSED, and it was not triggered
+
+The EQ0 reviewer of `d31eb38` left a condition rather than an expectation. Taken, per rung
+and per id:
+
+```
+claim  the ladder concluded at `d31eb38`, and whether any red fails the FS1/FT1 predicate
+cmd    gh run view 47295302006 --json jobs  (the ladder job's steps)
+       gh run view 47295302006 --log        (the `run_rung:` summary lines)
+out    ladder 1  success    1276 collected, 0 failed, 0 errored, 0 skipped
+       ladder 2  success      66 collected, 0 failed
+       ladder 3  success     333 collected, 0 failed
+       ladder 6  FAILURE     482 collected, 1 failed
+                   failure  test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree
+       ladder 4  FAILURE     345 collected, 1 failed
+                   failure  test_the_npz_is_NOT_STALE_against_the_code_that_generated_it
+       ladder 5  success      87 collected, 0 failed
+rule   the reviewer's own condition, verbatim: "If rung 5 comes back red, or if 4 or 6 comes
+       back red naming anything other than `test_the_npz_is_NOT_STALE…` and `test_R756`,
+       that is a red which FAILS the FS1/FT1 predicate -- CZ1 (iv), not a boundary red."
+judge  **NEITHER LIMB FIRES. Rung 5 is green on 87 collected, and rungs 6 and 4 name
+       exactly the two ids the condition names and nothing else.** So there is no CZ1 (iv)
+       item at `d31eb38`: the two reds are R1223 and R1225, open, escalated and declined
+       for an eleventh round.
+       **The condition was worth writing as a condition.** An expectation would have been
+       satisfied by "rungs 4 and 6 are red, as before", and that sentence is true of a
+       tree in which rung 4 had gained a SECOND red id. The per-id read is what
+       distinguishes them, and it cost one `gh run view`.
+```
+
+**Two ladders remain** — `4756ac1` and `cab2426` — and the same condition is taken at each.
+
+## CZ1 (iv) at `4756ac1` — the condition is CLOSED there too, and not triggered
+
+```
+cmd    gh run view 47300213066 --json jobs  (the ladder steps) ; --log (the run_rung lines)
+out    ladder 1  success   1276 collected, 0 failed, 0 errored, 0 skipped
+       ladder 2  success     66 collected, 0 failed
+       ladder 3  success    333 collected, 0 failed
+       ladder 6  FAILURE    482 collected, 1 failed  -> test_R756...
+       ladder 4  FAILURE    345 collected, 1 failed  -> test_the_npz_is_NOT_STALE...
+       ladder 5  success     87 collected, 0 failed
+judge  **Identical to `d31eb38` on every rung and every id.** Rung 5 green, rungs 6 and 4
+       naming exactly the two the condition names. No CZ1 (iv) item.
+       **And the two runs agreeing rung-for-rung is itself the useful part**: `4756ac1` is
+       a verdict and a corpus commit on top of `d31eb38`, so the ladder SHOULD be
+       unchanged, and it is -- 1276 / 66 / 333 / 482 / 345 / 87 at both. A collected count
+       that had moved between them would have meant a verdict commit changed what the
+       ladder runs, which is the thing `docs/reviews/` being outside every gate is
+       supposed to guarantee.
+```
+
+**One ladder left** -- `cab2426` -- plus `30ec73a`, which started after it. Same condition
+at each.
+
+## CZ1 (iv) at `cab2426` — closed, and the third sha identical to the first two
+
+```
+cmd    gh run view 47301593988 --json jobs (the ladder steps) ; --log (the run_rung lines)
+out    ladder 1  success  1276 collected, 0 failed      ladder 5  success   87 collected, 0 failed
+       ladder 2  success    66 collected, 0 failed      ladder 6  FAILURE  482 collected, 1 failed
+       ladder 3  success   333 collected, 0 failed        -> test_R756...
+                                                        ladder 4  FAILURE  345 collected, 1 failed
+                                                          -> test_the_npz_is_NOT_STALE...
+judge  **Neither limb fires, for the third sha running.** Rung 5 green on 87, rungs 6 and 4
+       naming exactly the two ids the condition names. No CZ1 (iv) item at `cab2426`.
+       **And the per-rung counts are IDENTICAL at all three shas** -- `1276 / 66 / 333 /
+       482 / 345 / 87` at `d31eb38`, `4756ac1` and `cab2426` -- which is the right answer
+       and worth one sentence: `cab2426` ADDED five test rows, and all five are in
+       `tests/unit` and `tests/test_report_carried.py`, which the LADDER does not run (the
+       `unit tests` and `guards and meta-tests` steps do). So an unchanged ladder count
+       across a commit that adds tests is a partition statement, not a stale figure.
+```
+
+**One ladder left** -- `30ec73a` -- plus `af674b1`'s, queued. The condition has not fired at
+any of three shas, which is exactly why it was worth writing as a condition: "as before" is
+not a measurement, and the per-id read is what distinguishes "the same two reds" from "the
+same two rungs".
+
+## CZ1 (iv) at `30ec73a` — closed. Fourth sha, condition never fires.
+
+```
+cmd    gh run view 47307247727 --json jobs (ladder steps) ; --log (run_rung lines, guards)
+out    ladder 1  success  1276, 0 failed      ladder 5  success   87, 0 failed
+       ladder 2  success    66, 0 failed      ladder 6  FAILURE  482, 1 failed -> test_R756
+       ladder 3  success   333, 0 failed      ladder 4  FAILURE  345, 1 failed -> npz NOT_STALE
+       guards and meta-tests   8 failed, 1257 passed
+         each planted state's inner run: 1 failed, 267 passed  -- ONE inner id
+judge  **Neither limb fires at the fourth sha.** `1276 / 66 / 333 / 482 / 345 / 87`,
+       identical at `d31eb38`, `4756ac1`, `cab2426` and `30ec73a`.
+       **And the inner guard count moved from 264 to 267, which is R861 and is correct**:
+       `30ec73a` added three rows to `tests/test_report_carried.py`, which the planted
+       states re-run. A count that had NOT moved there would have meant the planted tree
+       does not see the rows the commit added.
+```
+
+**One ladder left**, `af674b1`'s, queued behind the three above. The condition has not fired
+at four shas — and it remains worth taking at the fifth, because the whole point of a
+condition over an expectation is that "unchanged at four" is not a measurement of the fifth.
+
+## R1306 is CLOSED — the figure is taken, and the identity holds
+
+The row said `40 = 39 + 1 + 0` is "unverifiable from this repository (`lock_path()` resolves
+to an absent file here)". It resolves with `FLOATFEA_HSP_RUNS` set, which is how every real
+invocation runs.
+
+```
+claim  the accounting identity on the lock it was designed against, through `lock_path()`
+cmd    FLOATFEA_HSP_RUNS=<the pinned worktree> .venv/Scripts/python.exe, then
+       lock_path(), parse_lock(), editables(), unreadable_lines()
+out    lock_path()        C:\Users\...\buoy\HSP-runs\requirements-lock.txt   is_file True
+       declaration lines  40
+       pins (canonical)   39
+       editables           1
+       unreadable          0
+       accounted          40      IDENTITY HOLDS: True
+judge  **The figure is real and the identity holds on it**, so R1306 is closed rather than
+       carried. The accounting refusal does NOT fire on the pinned lock -- which is the
+       thing R1294 needed to be true and which R1310 correctly observed was only ever
+       asserted on a two-line fixture.
+```
+
+## And a defect in §1's own evidence, which is the escalation still in front of Xabier
+
+```
+claim  §1's "Seventeen of thirty-nine" names which interpreter it measured
+cmd    the `cmd` line of that block, read verbatim
+out    `FLOATFEA_HSP_RUNS=... python scripts/export_f4_dynamic_inputs.py --covered-headings`
+       -- a BARE `python`
+rule   R1282, which blocked for exactly this: "section 14 asks Xabier to choose on a
+       measurement taken in one interpreter without saying which"
+judge  **§1 DOES THE SAME THING IN ITS OWN EVIDENCE BLOCK, AND IT IS THE ESCALATION STILL
+       OPEN.** The two interpreters I can name give different answers, measured now:
+         `.venv-floatsim`  **0 of 39**   -- the locked run environment, GJ1 satisfied
+         `.venv`           **34 of 39**  -- the dev interpreter
+       and §1's `17 of 39` is NEITHER: its listing shows `certifi 2026.4.22` and
+       `xarray 2026.4.0` PRESENT at wrong versions, where `.venv` now reports both ABSENT.
+       So it is a third interpreter, identified only as whatever `python` resolved to that
+       day.
+       **I am not claiming §1's conclusion is wrong.** "The dev interpreter is what produced
+       the golden, so restoring the lock and restoring the golden's environment were never
+       the same action" may well hold -- `.venv-floatsim` at `0 of 39` and the golden's
+       environment being something else is consistent with it. **What is wrong is that the
+       figure carrying it does not name its interpreter**, so the number cannot be
+       re-taken, and `17`, `34` and `0` are three answers to one question nobody can tell
+       apart from the block as written.
+       **This is R1282's shape in the one paragraph R1282 was raised about the sibling of**,
+       and it survived three reviewed revisions and three post-closure rounds. It is a
+       defect in a decision item addressed to Xabier, which GJ5(b) makes a blocking class
+       -- so it is raised here rather than ledgered, and it is for step 2's first report to
+       answer by re-taking the figure with the interpreter named.
+       **A useful by-product: `.venv-floatsim` satisfies the lock EXACTLY today, 0 of 39.**
+       GJ1's environment is correctly built right now, which no figure in this step says.
+```
+
+## The control on `0 of 39`, and it confirms §1's CONCLUSION while its figure stays unsourced
+
+```
+claim  `.venv-floatsim` at `0 of 39` is a real green and not a vacuous one
+cmd    in that interpreter: the baseline; then ONE VARIABLE, numpy's pin moved to a
+       nonexistent version in memory; then every pin moved. The lock on disk is not touched.
+out    interpreter  C:\dev\floatfea\.venv-floatsim\Scripts\python.exe
+       baseline                        0 of 39
+       numpy's pin -> '0.0.1-does-not-exist'
+                                       1 of 39   [('numpy', '0.0.1-does-not-exist', '2.4.4')]
+       every pin -> '0.0.0'           39 of 39
+       the lock on disk is untouched   True
+judge  **Non-vacuous: the check moves with the input in both directions and names the right
+       distribution with the right installed version.** So GJ1's run environment is
+       correctly built today, which no figure in step 1 states.
+       **AND THE INSTALLED VERSION IT NAMES IS THE POINT.** `.venv-floatsim` carries numpy
+       **2.4.4**, which is what the lock pins -- and §1 measures that the golden reproduces
+       bit-identically only at numpy **2.4.0** with the threads unpinned. So **the locked
+       environment cannot reproduce the golden, and that is now measured from the locked
+       side in a NAMED interpreter.**
+       **§1's conclusion survives its own unsourced figure, and the two are separable.**
+       Its sentence -- "the dev interpreter is what produced the golden, so restoring the
+       lock and restoring the environment the golden was made in were never the same
+       action" -- is confirmed: the lock gives 2.4.4, the golden needs 2.4.0, and
+       `0 of 39` says the lock is satisfied exactly. What needs re-taking is the `17 of 39`,
+       which names no interpreter; what does NOT need revisiting is the decision it
+       supports.
+       **That distinction is the whole value of re-taking a figure**: the escalation in
+       front of Xabier is unchanged in substance and its evidence is now re-takeable.
+```
+
+## R1288's repair has a trap, and measuring the rule before writing code found it
+
+The escalation is withdrawn and the convention is named, so step 2's repair is specified.
+**Before writing it, the shipped rule was measured against every tag shape in the tree, and
+one row changes the design.**
+
+```
+claim  `value.split()[0] == HSP_TAG` -- the shipped, reviewed rule -- decides every shape
+cmd    the rule evaluated against the ten shapes the tree and the corpus contain
+out    the sidecar's own form   'floatfea-ref-1  (HSP-runs)'        MATCHES
+       the pin, bare            'floatfea-ref-1'                    MATCHES
+       buoy_centers_ref.json:7  'floatfea-ref-1'                    MATCHES
+       F6's provenance tag      'floatfea-ref-1  (HSP-runs)'        MATCHES
+       the SHIPPED declaration  '(pinned HSP state; see ...)'        refuses  -> '(pinned'
+       a wrong tag              'floatfea-ref-2'                    refuses
+       a nonexistent tag        'v99.0-nonexistent'                 refuses
+       a dirty describe         'floatfea-ref-1-121-g71ed278-dirty'  refuses
+       empty                    ''                                  refuses
+       the right tag, WRONG worktree
+                                'floatfea-ref-1  (HSP-stable)'      **MATCHES**
+rule   `tests/verification/rung4/test_f4_g41_dynamic.py:295`, reviewed at
+       `docs/reviews/F4/step-3.md:148-163`
+judge  **THE LAST ROW IS THE TRAP AND IT IS NOT A DEFECT IN THE RULE.** `split()[0]` takes
+       the first whitespace field, so it compares the PIN and is blind to the WORKTREE --
+       which is right for rung 4, whose question is whether the npz came from the pinned
+       STATE. It is not sufficient for R1288, whose question includes WHICH TREE, because
+       `HSP-runs` and `HSP-stable` are both at `floatfea-ref-1` today and differ in nine
+       `floatsim/` source files.
+       **The reviewer's own corpus already measured that exact cell** -- "`floatfea-ref-1
+       (HSP-stable)`, the right tag and the wrong worktree, which is the DS0 distinction
+       three refusals in `scripts/` exist for" -- as one of the nine reaching a published
+       deliverable uncaught.
+       **So the repair is TWO comparisons and not one**: `split()[0]` against `HSP_TAG` for
+       the pin, which is the shipped rule and needs no new convention; and the worktree
+       half, which is DS0's and already has three refusals in `scripts/` to reuse rather
+       than a fourth to invent.
+       **And the prose pointer refuses**, `'(pinned'`, which confirms the surviving half of
+       R1307's withdrawn sentence: the two shipped configurations declare something that is
+       not a tag in a field named `tag`, and that is the defect the shapes were evidence of.
+```
+
+**Why this is recorded before the code and not after it.** Adopting `split()[0]` on its own
+would have produced a comparison that is correct against every shape anyone would think to
+test and silent on the one the corpus had already caught. One command over ten shapes found
+it; three rounds of review would have found it later, and the rule would have shipped in
+between.
+
+## Correction to R1288's design: there is no "three DS0 refusals to reuse", and the real
+## mechanism is better
+
+I told the user step 2 could reuse "the three DS0 refusals in `scripts/`" for the worktree
+half rather than invent a fourth. **I had not run the command.** Measured:
+
+```
+claim  the worktree half of R1288 can reuse three existing DS0 refusals
+cmd    grep -rn "HSP-stable" scripts/*.py, filtered to lines that actually raise; then
+       per file, the count of mentions against the count of refusals
+out    REFUSALS keyed on the NAME `HSP-stable`:
+         export_platform_deck.py:78    "refusing to export from HSP-stable ... (DS0)"
+         report_joint_reactions.py:110 "refusing to run against HSP-stable ... (DS0)"
+         export_buoy_centers_ref.py:86 refuses if "HSP-stable" is NOT in the resolved
+                                       parts -- the INVERSE direction
+       MENTIONS that are not refusals:
+         export_f4_dynamic_inputs.py   1 mention, at :168, inside a DOCSTRING example
+       and the one that actually protects the sidecar's write path:
+         export_f4_dynamic_inputs.py:318
+           floatsim_env.refuse_unless_declared_worktree(floatsim.__file__,
+                                                        declared=rjr.HSP_RUNS)
+judge  **THREE NAME-KEYED SITES EXIST BUT THEY ARE NOT THREE OF A KIND, AND NONE OF THEM IS
+       ON THE SIDECAR'S PATH.** Two refuse running AGAINST stable; the third refuses when a
+       tree it expects to BE stable is not, which is the opposite question. So "reuse the
+       three" would have meant copying a name match into a place where the name is not the
+       question.
+       **THE REAL MECHANISM IS A FOURTH ONE AND IT IS BETTER.**
+       `refuse_unless_declared_worktree` keys on the DECLARED PATH, not on a directory
+       name: it resolves where `floatsim` was actually imported from and refuses unless
+       that path is under the tree the caller declared. `export_f4_dynamic_inputs.py:318`
+       already calls it, so **the sidecar's write path is DS0-protected today, by path
+       rather than by name** -- which is the same reason `_hsp_tag()` resolves from the
+       imported module rather than guessing a directory.
+       **So R1288's worktree half is a call to a function that already exists**, against
+       the tree the sidecar records, on the run path -- not a fourth name match. The pin
+       half stays `split()[0]` against `HSP_TAG`, the shipped reviewed rule.
+       **And this is the fifth time in this stretch that checking a claim I had already
+       stated changed the answer**, and the third time the corrected answer was simpler
+       than the one I had asserted. The pattern is not that the claims were careless; it is
+       that a design sentence about this repository is a claim about this repository and
+       takes a command like any other.
+```
 
 ## What is escalated, and it is the substance of this step
 
