@@ -1,0 +1,74 @@
+# CORPUS: a declaration in HSP-runs/requirements-lock.txt that `floatfea.floatsim_env`
+# ACCOUNTS FOR but DOES NOT CHECK.
+#
+# Reviewer-written test DATA. One candidate per line, `\n` written as the two characters
+# backslash-n where a candidate is two lines. Nothing here imports from `floatfea`, and
+# nothing here is test code. `#` is the `#` character, so a candidate that is itself
+# comment-shaped can be listed without becoming a comment of this file -- the last
+# candidate is one, and a corpus whose own format hides a candidate is a corpus that
+# miscounts itself. Each candidate is APPENDED to a base lock that the running
+# interpreter already satisfies, so the only reason the reader can refuse is the candidate.
+#
+# WHY THIS AXIS AND WHY NOW. `d31eb38` added a third refusal to `refuse_unless_locked`:
+# an ACCOUNTING identity -- every non-blank non-comment line is a pin key, an editable or
+# unreadable, and a shortfall refuses (R1294). It is the only behaviour change in
+# `floatfea/` in that commit and it can reject a lock that previously passed. The two
+# earlier batches on this surface swept what `floatfea export` compares BEFORE the solve
+# and what a published artifact carries that the tool could contradict; neither asked
+# whether a line the reader COUNTS is a line the reader CHECKS.
+#
+# WHAT A PASSING SCAN MEANS. For each candidate, the shipped reader must do ONE of:
+#   refuse it (`unreadable`, `accounting`, or `mismatch`), or
+#   proceed BY DESIGN with the line's meaning recorded somewhere (an editable under
+#   SR-75, or a comment).
+# A candidate that PROCEEDS while the declaration it carries is never compared against
+# the interpreter, and is not an editable and not a comment, is a MISS: a pin nobody is
+# checking, which is R1281's own sentence and the thing R1294 claims to have closed.
+#
+# These are shapes the previous grids did not have. The 20-form grid in verdict 72 and
+# the 12-form grid in `fe2c56c`'s own R1281 work swept operators, markers, hashes,
+# `--index-url`, `-r`, indentation and case. None of them touched the NAME charset, the
+# VERSION field, the pip long spellings of `-e`, the five extra separators
+# `str.splitlines()` honours, whitespace inside `==`, or a BOM that is not at byte 0.
+#
+# --- name charset: `[A-Za-z0-9._-]+` admits names no distribution can have
+-e==1.0
+--==1.0
+.==1.0
+_==1.0
+...==1.0
+-==1.0
+# --- version field: `[^\s;#]+` admits versions nothing can install
+widget==2.4.4==3
+widget==-1
+widget==*
+widget==2.4.4,
+widget==latest
+# --- PEP 503 folding beyond a single `-`/`_` swap
+wid--get==1.0\nwid-get==2.0
+wid.-_get==1.0\nwid-get==2.0
+WID_GET==1.0\nwid.get==2.0
+# --- pip's own spellings of an editable that `^\s*-e\s` does not match
+--editable git+https://x/y.git@a#egg=z
+-editable git+https://x/y.git@a#egg=z
+-e\tgit+https://x/y.git@a#egg=z
+# --- pip option lines the earlier grid did not reach
+--find-links ./wheels
+--constraint constraints.txt
+--only-binary :all:
+--no-binary :none:
+--prefer-binary
+# --- separators `str.splitlines()` splits on and a line-oriented reader may not expect
+widget==1.0\x0cother==2.0
+widget==1.0\u2028other==2.0
+widget==1.0\x85other==2.0
+# --- whitespace inside the operator
+widget\t==\t1.0
+widget ==1.0
+widget== 1.0
+# --- a BOM that is NOT at byte 0, so no decoder strips it
+\ufeffwidget==1.0
+# --- lines that are neither a requirement nor a comment in pip's grammar
+[options]
+;widget==1.0
+\x23!/usr/bin/env pip
