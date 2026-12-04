@@ -3,19 +3,23 @@
     "POINTERS ONLY (CH4). No prose here -- every row points at the section that",
     "discusses it, and the guard checks that the section MENTIONS the id.",
     "",
-    "R2 STEP 1, revision 2, answering verdict 69 -- the HOLD at `e4e233c`, whose",
-    "one blocking finding is R1268. The rows:",
+    "R2 STEP 1, REVISION 3 -- the last one GJ5(a) allows, so step 1 closes at it.",
+    "It answers verdict 70, the HOLD at `255bffd`, whose one blocking finding is",
+    "R1282. The rows:",
     "",
-    "  R1268, R1276  -> 12. Repaired in this revision's own two commits. R1276 is",
-    "                      FF0's and had to be the NEXT commit, so it is first.",
-    "  R1269-R1275   -> 13. The twelve ledger rows, fixed once in the closure",
-    "  R1277-R1281         commit, not re-reviewed item by item (CZ0, and verdict",
-    "                      69's own 'Next step opens when' item 3).",
-    "  R835, R1186-  -> 11. Step 0's routing, unchanged. Verdict 69 did not reopen",
-    "  R1267               any of them and R1263-R1267 stay correctly unanswered.",
+    "  R1282 -> 14   the option table re-costed, the interpreter named. BLOCKING.",
+    "  R1283 -> 15   the per-subsection pointers, which is what this file now carries",
+    "  R1285 -> 9a   EG3 (ii) re-taken at a verdict commit whose guards step RAN",
+    "  R1286 -> 6    the suite-addition table re-measured (R1274's figures with it)",
+    "  R1287 -> 15   the two-call-path sentence WITHDRAWN, both paths pasted",
+    "  R1284 -> 12c  answered here, not in the closure commit: a closure\n                commit that changes a gate is REVIEWED (EQ0) and this\n                is the last revision GJ5(a) allows",
     "",
-    "Verdict 69 declares fourteen findings. One blocks and thirteen do not, which",
-    "is GJ5(b)'s narrowing of FR1 doing the work it was adopted for."
+    "  R1276 -> 12a, R1268 -> 12b. Verdict 69's two repairs, and the pointers are",
+    "                per-subsection because `12` discusses R1276 and `12b` R1268.",
+    "  R1269-R1275   -> 13. Verdict 69's twelve ledger rows, for the closure commit.",
+    "  R1277-R1281",
+    "  R835, R1186-  -> 11. Step 0's routing, unchanged by either verdict.",
+    "  R1267"
   ],
   "answered": {
     "R835": {
@@ -312,7 +316,7 @@
     },
     "R1268": {
       "state": "answered",
-      "where": "§12"
+      "where": "§12b"
     },
     "R1269": {
       "state": "later",
@@ -344,7 +348,7 @@
     },
     "R1276": {
       "state": "answered",
-      "where": "§12"
+      "where": "§12a"
     },
     "R1277": {
       "state": "later",
@@ -365,6 +369,30 @@
     "R1281": {
       "state": "later",
       "where": "§13"
+    },
+    "R1282": {
+      "state": "answered",
+      "where": "§14"
+    },
+    "R1283": {
+      "state": "answered",
+      "where": "§15"
+    },
+    "R1284": {
+      "state": "answered",
+      "where": "§12c"
+    },
+    "R1285": {
+      "state": "answered",
+      "where": "§9a"
+    },
+    "R1286": {
+      "state": "answered",
+      "where": "§6"
+    },
+    "R1287": {
+      "state": "answered",
+      "where": "§15"
     }
   }
 }

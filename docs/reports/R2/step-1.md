@@ -1,20 +1,21 @@
 # R2 step 1 — export (FL2(c), GJ4)
 
-Answers: verdict 69 @ 32ec3b4cde13bcb764e4bcb7e13c96619f6804d1
+Answers: verdict 70 @ 4100e286f7b5b2589ece0a77295d60cfa0ccad1b
 
-**REVISION 2 of GJ5(a)'s three. One remains.**
+**REVISION 3 of GJ5(a)'s three. THIS IS THE LAST ONE, so step 1 closes at it.**
 
-*The newest verdict is `docs/reviews/R2/step-1.md`, whose `Reviewed commit:` line names
-`e4e233c890d8f023f01f151e8f28d18d35af163e` and which `32ec3b4` committed — a **HOLD**,
-one blocking finding. **The number is DERIVED**, because the reviewer does not number its
-own entries, and the derivation is in §11a rather than here so it can carry the command
-that produced it.*
+*The newest verdict is the FIRST entry of the step's verdict file, whose
+`Reviewed commit:` line names `255bffdd0528173000a957c88b09712901d9c519` and which
+`4100e28` committed — a **HOLD**, one blocking finding. **The number is DERIVED**, because
+the reviewer does not number its own entries, and the derivation is in §11a rather than
+here so it can carry the command that produced it.*
 
 *Measured against **GJ4**, which opened this step, and **GJ5(d)**, which asks for decision
 items and measured results first, one screen, with the evidence in an appendix. Schedule:
 GJ sets no date for step 1 and FR0 kept R1's scope at the cost of the date; nothing in this
-step slipped against a date it was given, because it was given none. **TWO things escalate
-now: §1, unchanged and still open, and §14, which is new.***
+step slipped against a date it was given, because it was given none. **TWO things
+escalate: §1, unchanged and still open, and §14, which revision 2 mis-costed and this
+revision re-costs down to one file.***
 
 **ONE SCREEN (GJ5 d).**
 
@@ -25,7 +26,10 @@ now: §1, unchanged and still open, and §14, which is new.***
 | FL2(c)'s heading refusal fires, against the dataset's own covered set | **holds** (§4) |
 | exporting the reference run reproduces the golden bit-exactly | **fails as the command runs it; the cause is now known exactly** (§1, §A2) |
 | `floatfea run` gives `U = 1.71167` | **HOLDS on the exported file too** — same value, member, station, period and clause, although 36 of its 100 arrays differ from the golden. The round-off does not reach a published number (§A4) |
-| **Second decision for Xabier, NEW this revision** | **the local test runner cannot start at all.** Application Control on this machine blocks the pinned `hypothesis==6.170.0`'s native extension, and `tests/conftest.py` imports it at collection, so every local selection dies — including ones using no property-based test. Both repairs are yours: allow the file, or move the pin. **Neither was done** (§14, measured in §9a) |
+| **Second decision for Xabier, RE-COSTED** | **one file is still blocked and that is the whole of it.** The `hypothesis` exception landed and cleared both interpreters with no pin moved. `h5py`'s `h5ac.cp313-win_amd64.pyd` is blocked in both, costs two test modules and **two of FV1's four root guards**, and is the ONLY remaining one — the whole declared dependency set was enumerated, so this is a list and not the next item of a whack-a-mole. **Revision 2 mis-costed this and measured one interpreter without saying which** (§14, R1282) |
+| **R1282**, verdict 70's one blocking finding | **answered** — §14 is re-measured naming `.venv/Scripts/python.exe`, the option table is re-costed with the `h5py` block, and the one disagreement I cannot re-take is recorded rather than asserted |
+| **R1285**, the row I came closest to deserving a block for | **answered** — revision 2 read a CI job that NEVER RAN (`1 step: Set up job -> failure`) and published it as a green. Re-taken in a clean worktree at the verdict commit: **9 failed, 284 passed**, two causes, and "cleared" is distinguished from "changed state" (§9a) |
+| **R1283, R1284, R1286, R1287** | **answered** — the per-subsection pointers (§7); the declared scale compared before the solve with two new rows (§12c); §6's suite table re-measured; the two-call-path sentence **withdrawn**, both paths pasted (§7) |
 | **R1268**, verdict 69's one blocking finding | **answered** — the declared wave height and heading are compared against the engine's own, exactly, before the solve; the engine gained one reader for both and the command ASKS it (§12b) |
 | **R1276**, FF0's item | **fixed in the next commit, as FF0 requires** — the skipped-STEP count no longer includes the runner's post-run halves, and §0 is regenerated at this revision's own anchor (§12a) |
 | verdict 69's twelve ledger rows | listed with closing conditions for the closure commit; R1280 is answered early because its defect was a count standing in for a list (§13) |
@@ -50,25 +54,16 @@ judge  The map above repeats figures that are measured elsewhere in this file. I
 
 ---
 
-## 0. CI at `e4e233c`, the commit verdict 69 judged — **report-only; no run by design** — conclusion **FAILURE**
+## 0. CI at `255bffd`, the commit verdict 70 judged — conclusion **FAILURE**
 
 <!-- generated: scripts/ci_section.py -->
 
-Generated: `python scripts/ci_section.py`, anchored on verdict 69 at `e4e233c` through the report's own `Answers:` line. The judged commit touches only paths the workflow ignores (`docs/reports/**`, `docs/reviews/**`), so no run was created for it. **Code-identical run at `1e8975b127b4b441b01269e94481659f0337e13e`**: run `44470087130`, event `push`, conclusion **failure**.
-
-```
-cmd  gh run list --commit e4e233c890d8f023f01f151e8f28d18d35af163e
-out  (no output)
-cmd  git diff --name-only 1e8975b e4e233c
-out  only paths under the workflow's paths-ignore
-judge NO RUN BY DESIGN, not CK2 and not a red. The run below measures the same
-     code, because every path that differs is one the workflow ignores.
-```
+Generated: `python scripts/ci_section.py`, anchored on verdict 70 at `255bffd` through the report's own `Answers:` line. Run `47258821756`, event `push`, conclusion **failure**.
 
 | job | passed | failed | skipped |
 |---|---|---|---|
-| lint, unit and guards | 1593 | 18 | 0 |
-| the verification ladder | 2582 | 2 | 0 |
+| the verification ladder | 2583 | 2 | 0 |
+| lint, unit and guards | 1250 | 9 | 1 |
 | CI determinism -- leg | 0 | 0 | 0 |
 | CI determinism -- ten legs agree | 0 | 0 | 0 |
 
@@ -76,22 +71,13 @@ judge NO RUN BY DESIGN, not CK2 and not a red. The run below measures the same
 
 **2 job(s) SKIPPED, so unavailable rather than passing:** `CI determinism -- leg`, `CI determinism -- ten legs agree`. A skipped job measured nothing; its zeros are an absence of evidence and not a pass.
 
-- lint, unit and guards (failure)
 - the verification ladder (failure)
+- lint, unit and guards (failure)
 
-**Failing tests named in the log: 20.**
+**Failing tests named in the log: 11.**
 
-- `tests/test_report_carried.py::test_the_guard_reads_the_step_being_worked_on` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1263]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1264]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1265]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1266]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1267]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_Carried_table_is_what_the_generator_produces` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_a_CI_SECTION` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_ROUNDS_SECTION_is_the_GENERATORS_and_not_a_paragraph` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_CI_section_is_about_the_REVIEWED_commit` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_reported_CI_counts_are_not_all_zero` (lint, unit and guards)
+- `tests/test_report_carried.py::test_a_carried_row_points_at_a_section_that_discusses_it[R1268->12]` (lint, unit and guards)
+- `tests/test_report_carried.py::test_the_report_carries_a_WHOLE_SUITE_count` (lint, unit and guards)
 - `tests/test_report_guard_states.py::test_the_guard_survives_the_state[baseline]` (lint, unit and guards)
 - `tests/test_report_guard_states.py::test_the_guard_survives_the_state[non_numeric_step_suffix]` (lint, unit and guards)
 - `tests/test_report_guard_states.py::test_the_guard_survives_the_state[superscript_digit_step_number]` (lint, unit and guards)
@@ -104,81 +90,22 @@ judge NO RUN BY DESIGN, not CK2 and not a red. The run below measures the same
 
 ---
 
-## 0a. Runs since the commit verdict 69 judged
+## 0a. Runs since the commit verdict 70 judged
 
 <!-- generated: scripts/ci_section.py -->
 
-Generated: `python scripts/ci_section.py --rounds`, anchored on verdict 69 at `e4e233c` through the report's own `Answers:` line. Every run whose head is a commit in this round, from `gh run list --json databaseId,event,conclusion,status,headSha`. A run that reached no conclusion ABOUT THE CODE -- cancelled, or still running -- has **no result** and no job lines: it reached no verdict on anything, so no reason is attributed to it. A cancelled run IS `completed`, which is why the test is the conclusion and not the status (CX0, R449, R1130).
+Generated: `python scripts/ci_section.py --rounds`, anchored on verdict 70 at `255bffd` through the report's own `Answers:` line. Every run whose head is a commit in this round, from `gh run list --json databaseId,event,conclusion,status,headSha`. A run that reached no conclusion ABOUT THE CODE -- cancelled, or still running -- has **no result** and no job lines: it reached no verdict on anything, so no reason is attributed to it. A cancelled run IS `completed`, which is why the test is the conclusion and not the status (CX0, R449, R1130).
 
 | run | event | head | outcome |
 |---|---|---|---|
-| `44479830138` | push | `32ec3b4` | conclusion **failure** |
-| `44483132363` | push | `1e1adbb` | conclusion **failure** |
+| `47264651189` | push | `4100e28` | **no result** (status `in_progress`) |
 
-**Run `44479830138`, conclusion **failure**: 2 failing test name(s) in the log.**
-- `tests.regression.test_f6_deliverable_agrees_with_itself::test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree` (the verification ladder)
-- `tests.verification.rung4.test_f4_g41_dynamic::test_the_npz_is_NOT_STALE_against_the_code_that_generated_it` (the verification ladder)
-
-**Run `44483132363`, conclusion **failure**: 49 failing test name(s) in the log.**
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1268]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1269]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1270]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1271]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1272]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1273]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1274]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1275]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1276]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1277]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1278]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1279]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1280]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_the_finding[R1281]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_Carried_table_is_what_the_generator_produces` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_generator_would_catch_a_row_under_the_wrong_number` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_CI_section_is_about_the_REVIEWED_commit` (lint, unit and guards)
-- `tests/test_report_carried.py::test_the_report_carries_a_WHOLE_SUITE_count` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-examples/platform12_export.yaml]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-floatfea/run/config.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-floatfea/run/pipeline.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-pipeline.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-tests/regression/test_export_config_matches_the_placeholder.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1268-tolerances.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1269-tests/test_ci_workflow_is_wellformed.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1270-examples/platform12_export.yaml]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1273-docs/digests/2026-11-18.md]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1274-test_floatsim_env.py:113]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1274-tests/unit/test_export_sensitivity_note.py]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:106]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:107]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:108]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:109]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:110]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:111]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:112]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:113]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1275-tests/unit/test_floatsim_env.py:114]` (lint, unit and guards)
-- `tests/test_report_carried.py::test_every_named_site_is_touched_or_declared[R1277-pipeline.py]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[baseline]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[non_numeric_step_suffix]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[superscript_digit_step_number]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[draft_suffix_beside_a_step_report]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[step_number_is_the_empty_string]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[verdict_amended_after_the_commit_the_report_answers]` (lint, unit and guards)
-- `tests/test_report_guard_states.py::test_the_guard_survives_the_state[zero_padded_step_number]` (lint, unit and guards)
-- `tests.regression.test_f6_deliverable_agrees_with_itself::test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree` (the verification ladder)
-- `tests.verification.rung4.test_f4_g41_dynamic::test_the_npz_is_NOT_STALE_against_the_code_that_generated_it` (the verification ladder)
-
-**AND THE FOUR `no result` ROWS OF REVISION 1 ARE GONE BECAUSE THEY CONCLUDED, NOT
-BECAUSE THE TABLE CHANGED.** Revision 1 published four runs truthfully as `no result`
-while they were in flight, and said the next revision would regenerate this section.
-All four have since concluded **failure**, and every red in all four traces by name to
-one of four causes -- the interpreter-name CI-only red, fixed at `1df2298` where the
-`unit tests` step is green; `test_R756...`; `test_the_npz_is_NOT_STALE...`; and the
-report-guard boundary set. **Nothing new appeared in any of the four conclusions.**
-They are not rows here because the anchor moved to verdict 69, which makes them runs
-of the PREVIOUS round; section 9 carries their trace.
+**AND THIS IS THE FIRST REVISION IN THIS SERIES WHOSE JUDGED COMMIT HAS ITS OWN RUN.**
+Revision 2's §0 had to take GC2's report-only branch, because `e4e233c` touched only
+paths-ignored files. `255bffd` has a run of its own: it was pushed together with
+`fe67675`, which touches `tests/`, and GitHub builds the push tip. So the section is
+anchored on the judged commit directly rather than on a code-identical ancestor, which
+is what FP1 asks for and what CE1 was adopted after three rounds of not having.
 
 ---
 
@@ -301,7 +228,7 @@ out    dea555d933fb9fd088213896f9ad38fd891f71dd8fab1d8381aa47fa57797f86  this tr
        provenance diff           (empty)
 rule   FQ3.
 judge  The golden has not moved and nothing in this step moved it. The pre-move checkout
-       at `.../buoy/FLOATFEA`, left behind when the repository moved to `C:\devloatfea`,
+       at `.../buoy/FLOATFEA`, left behind when the repository moved to `C:\dev\floatfea`,
        carries the same bytes and the same sidecar.
 ```
 
@@ -658,12 +585,13 @@ judge  Nine differing source files, one of them a first-order-in-`dt` change to 
 
 ```
 claim  what this step added to the suite, and the self-rulings it recorded
-cmd    pytest <the five files below> --collect-only -q | grep -c "::"
+cmd    .venv/Scripts/python.exe -m pytest <the five files below> --collect-only -q |
+         grep -c "::"           # the interpreter NAMED, which is R1282
        grep -c "^\*\*SR-" docs/directives/FZ.md
 out    tests/unit/test_floatsim_env.py                             23
-       tests/unit/test_cli_export_refusals.py                      16
-       tests/regression/test_export_config_matches_the_placeholder  4
-       tests/unit/test_export_sensitivity_note.py                   9
+       tests/unit/test_cli_export_refusals.py                      28
+       tests/regression/test_export_config_matches_the_placeholder  5
+       tests/unit/test_export_sensitivity_note.py                  10
        tests/unit/test_hsp_worktree_resolution.py (pre-existing)   10
        lines matching `**SR-` in FZ.md                             82
                       -- MORE THAN THE NUMBER OF SR IDS: SR-70 carries two headings,
@@ -672,7 +600,15 @@ out    tests/unit/test_floatsim_env.py                             23
                          published `78` as the COUNT, which is the id
 rule   FZ: every self-ruling is recorded as `SR-<n>` with the question, the rule applied
        and the reason.
-judge  52 new rows. Four self-rulings were taken and recorded: SR-75 (the lock's editable
+judge  **66 new rows, and the figures above that moved are R1274's and R1286's.**
+       Revision 1 published `16`, `4`, `9` and a total of `52`; revision 2's commits added
+       ten refusal rows and the regression companion, revision 3's added two more for
+       R1284, and the `9` was ten when it was published. **This is CP3's rule biting a table in a report rather than in a
+       tolerance comment**: the counts were taken before the commits that changed them,
+       and nothing re-takes a measurement when the thing underneath it moves. Re-taken
+       here with the interpreter named -- `.venv/Scripts/python.exe` -- which is R1282's
+       other half.
+       Four self-rulings were taken and recorded: SR-75 (the lock's editable
        line is not installed), SR-76 (the environment check refuses rather than
        re-execs), SR-77 (SR-41 is closed by GJ4 rather than by a decision) and SR-78
        (GI3(e)'s config key is built rather than ledgered, because its absence made a
@@ -704,40 +640,11 @@ it cannot attach a status to the wrong id — which is how three hand-written ro
 shifted by one and the item that had gone unanswered for three rounds fell off the end.
 The table above is the discussion; the one below is the record.
 
-**AND THE TWO WAYS OF CALLING THAT GENERATOR DISAGREE, WHICH IS A LEDGER ROW AND A
-SEVENTH INSTANCE OF ONE SHAPE.** The published command
-`python scripts/carried_table.py <verdict> <answers>` emits **72** rows; the guard calls
-`carried_table.table(VERDICT_TEXT, answers)` directly and gets **68**, with four ids
-absent and four subjects cut at a different point — one of them ending mid-way through a
-shell command the verdict quotes. The guard is what must be satisfied, so what is pasted
-below is the guard's own output and not the CLI's, and that is stated here rather than
-left for a reader to discover by running the published command and getting a different
-table. The cause is the same one `scripts/carried_table.py` already carries as a ledger
-row in its own comments — six copies of the finding-id pattern across four files — reached
-this time through the two call paths rather than the six regexes. **It is NOT repaired
-here**: `carried_table.py` is report apparatus under the freeze GI2 carries from GA1, and
-a repair that changes what the guard accepts belongs in a `process:` commit with a
-directive behind it.
-
 <!-- generated: scripts/carried_table.py -->
 
 | item | status | the verdict's own subject |
 |---|---|---|
 | R835 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1186 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1188 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1189 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1190 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1191 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1193 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1196 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1197 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1198 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1199 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1200 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1201 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1203 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1204 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1212 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1217 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1218 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
@@ -745,20 +652,16 @@ directive behind it.
 | R1223 | **open** — §1 | no clause this generator can cut -- see the verdict's Carried section |
 | R1224 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1225 | **open** — §1 | no clause this generator can cut -- see the verdict's Carried section |
-| R1232 | **open** — §11 | ANSWERED FOR THE CHILD, AND THAT IS A REAL ADVANCE. R1232 is that |
+| R1232 | **open** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1234 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1242 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1243 | **answered** — §8 | no clause this generator can cut -- see the verdict's Carried section |
+| R1243 | **answered** — §8 | 's repair condition is no longer inflated by one per job. It is a filter |
 | R1247 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1248 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1254 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1255 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
 | R1263 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1264 | **later** — §11 | NOT ANSWERED, AND IT IS THE ONE VERDICT 68 ASKED FOR FIRST. "The one I would |
-| R1265 | **later** — §11 | NOT ANSWERED. _carrier still has no milestone-level arm; the |
-| R1266 | **later** — §11 | NOT ANSWERED. _carrier still has no milestone-level arm; the |
 | R1267 | **later** — §11 | no clause this generator can cut -- see the verdict's Carried section |
-| R1268 | **answered** — §12 | 's "a wrong tool output") floatfea export READS ONLY T OUT OF EACH DECLARED CASE. THE DECLARED... |
+| R1268 | **answered** — §12b | 's "a wrong tool output") floatfea export READS ONLY T OUT OF EACH DECLARED CASE. THE DECLARED... |
 | R1269 | **later** — §13 | THE R1243 GUARD'S NEW ASSERTION IS SATISFIED BY A CONDITION THAT DISABLES THE RUNG: IT TESTS... |
 | R1270 | **later** — §13 | THE REFUSAL TO OVERWRITE A COMMITTED GOLDEN FIRES AFTER THE TWENTY-SIX-MINUTE SOLVE -- IN THE... |
 | R1271 | **later** — §13 | --check's REFUSAL SAYS "is not committed" WHERE THE QUESTION IT ASKED IS .exists(), SO AN... |
@@ -766,12 +669,19 @@ directive behind it.
 | R1273 | **later** — §13 | "THE DIFFERENCE DOES NOT REACH A PUBLISHED NUMBER" IS MEASURED ON THE GOVERNING UTILISATION AND... |
 | R1274 | **later** — §13 | tests/unit/test_export_sensitivity_note.py IS TEN IDS AND IS PUBLISHED AS NINE, SO "52 new... |
 | R1275 | **later** — §13 | THE R1219 REGRESSION TEST SKIPS WHEREVER THE LOCKED VENV IS NOT BUILT -- CI AND EVERY FRESH... |
-| R1276 | **answered** — §12 | THE SKIPPED-STEP BLOCK COUNTS POST-RUN HOUSEKEEPING AS A CHECK, SO Â§0 PUBLISHES "3 STEP(S)... |
+| R1276 | **answered** — §12a | THE SKIPPED-STEP BLOCK COUNTS POST-RUN HOUSEKEEPING AS A CHECK, SO Â§0 PUBLISHES "3 STEP(S)... |
 | R1277 | **later** — §13 | ONE PREDICATE, TWO RULES, SIXTEEN LINES APART: THE TWO-KEY HEADING CHECK COMPARES EXACTLY WHILE... |
 | R1278 | **later** — §13 | _child_env's setdefault ON OPENBLAS_CORETYPE IS JUSTIFIED BY A CELL IN WHICH setdefault AND... |
 | R1279 | **later** — §13 | Â§A4's U = 1.71167 WAS TAKEN FROM A RUN ON A FILE WITH NO PROVENANCE SIDECAR, WHICH IS A... |
 | R1280 | **later** — §13 | Â§9's EG3 TRACE ENUMERATES NINE REDS AND THE TREE HAS TEN. THE TENTH IS test_R756..., WHICH THE... |
 | R1281 | **later** — §13 | parse_lock DROPS A LINE IT DOES NOT RECOGNISE, SILENTLY. THE ZERO CASE IS GUARDED AND THE... |
+| R1282 | **answered** — §14 | 's "a wrong statement inside a decision item addressed to Xabier") SECTION 14 ASKS XABIER TO... |
+| R1283 | **answered** — §15 | the step cannot close while it stands, and it is ONE CHARACTER.) THE CARRIED POINTER FOR R1268... |
+| R1284 | **answered** — §12c | _design_wave DISCARDS THE lambda THE ENGINE HANDS IT, SO A DECLARED floatsim.froude_lambda THAT... |
+| R1285 | **answered** — §9a | SECTION 9a PUBLISHES EG3 (ii)'s OWED HALF AS MEASURED AND HELD, AND THE MEASUREMENT DOES NOT... |
+| R1286 | **answered** — §6 | SECTION 6's "WHAT THIS STEP ADDED TO THE SUITE" TABLE IS STALE AGAINST THIS REVISION'S OWN... |
+| R1287 | **answered** — §15 | SECTION 7 DECLINES A REPAIR ON THE GROUND THAT scripts/carried_table.py's TWO CALL PATHS... |
+
 ```
 claim  every row of the closure artifact's carried table is answered above, and the ids
        this section does NOT name are the ones that table records as already answered
@@ -997,49 +907,27 @@ in R2 had measured before step 0. It is owed here as well: the eleven CI reds sh
 gone once the next commit adds the section, and the twelfth once the verdict lands. Both
 counts go in the next revision, which is where EG3 (ii) puts them.
 
-### 9a. Revision 2 — EG3 (ii) at the verdict commit, and state (2) traced per id
+### 9a. Revision 2's EG3 (ii) half, CORRECTED — and the interpreter named
 
-**THE LOCAL RUNNER IS DEAD ON THIS MACHINE AND THAT IS WHY EVERY FIGURE BELOW IS CI's.**
-This is stated first because it changes where the evidence comes from, and it is an
-escalation in its own right (§14).
+**TWO THINGS IN THIS SECTION WERE WRONG AND BOTH ARE REPAIRED HERE, NOT EXPLAINED AWAY.**
+R1282: the local-runner block below measured one interpreter and did not say which.
+R1285: the EG3 (ii) block read a CI job that NEVER RAN and published it as a green.
 
-```
-claim  no local pytest run is possible at this commit, at any selection
-cmd    python -c "import hypothesis"
-       python -m pytest tests/test_one_gravity.py -q -p no:randomly
-       python -m pip install --force-reinstall --no-cache-dir --no-deps hypothesis==6.170.0
-       python -c "import ctypes; ctypes.CDLL(r'...\hypothesis\_native.cp313-win_amd64.pyd')"
-out    ImportError: DLL load failed while importing _native: An Application Control
-         policy has blocked this file.
-       ImportError while loading conftest 'C:\dev\floatfea\tests\conftest.py'
-         -- tests/conftest.py:26 imports hypothesis, so EVERY selection dies at
-            collection, including ones that use no property-based test
-       Successfully installed hypothesis-6.170.0   -- then the SAME ImportError
-       OSError 4551 An Application Control policy has blocked this file
-rule   FV1: "Before a commit, run locally: ... tests/unit; the four root guards ..."
-judge  **IT IS THE PINNED VERSION AND IT IS A MACHINE POLICY, NOT A BROKEN INSTALL.**
-       `constraints-dev.txt:71` pins `hypothesis==6.170.0`, `pip show` reports exactly
-       that, and a forced clean reinstall is blocked identically -- so the file is not
-       corrupt, it is refused. Windows error `4551` is Application Control's own code.
-       **AND IT IS VERSION-SPECIFIC, WHICH IS THE MEASUREMENT THAT PINS THE CAUSE.**
-       `.venv-floatsim/Scripts/python.exe -c "import hypothesis"` prints
-       `hypothesis OK 6.152.1` and `ls .venv-floatsim/.../hypothesis/ | grep native`
-       finds NOTHING -- `6.152.1` is pure Python and has no `_native` at all, while
-       `6.170.0` ships a Rust extension. `numpy` and `scipy` still import, so the policy
-       is not blocking native extensions in general.
-       **THE TWO WAYS OUT ARE BOTH XABIER's AND NEITHER IS MINE.** Allowing the file is a
-       change to a security policy on the machine; moving the pin is a change to the
-       code-check basis, which is escalation class 3 -- and it would re-base every suite
-       count this repository publishes. GJ1's own instruction is the model: *"If a locked
-       version cannot be installed for this Python/OS, escalate with the exact pip error.
-       Do not substitute a version."* So neither was done. §14 escalates it.
-       **WHAT IS NOT AFFECTED:** CI runs Linux and is unaffected -- the run at
-       `1e1adbb` executed `tests/unit`, the guards partition and the whole ladder. FV1
-       already assigns the whole of `tests/regression` to CI at the pushed sha; what has
-       moved is that the rest of the selection is CI's too, by necessity rather than by
-       choice, and the commit messages say so rather than claiming a run that did not
-       happen.
-```
+**THE INTERPRETER, WHICH REVISION 2 OMITTED AND R1282 IS RIGHT ABOUT.** Every command in
+revision 2's version of this block read `python` — the system install on this PATH — and
+not `C:\dev\floatfea\.venv`, which `docs/closure/R1.md` documents building and installing
+the pinned dev set into — the lines are grepped in §14 rather than repeated here.
+**The whole of §14 is re-measured against the venv** and the state there
+is: `hypothesis` cleared in both interpreters, `h5py` blocked in both, two of FV1's four
+root guards red while it is. The commands and the costs are in §14; this block does not
+repeat them.
+
+**WHAT REMAINS TRUE OF THE ORIGINAL CLAIM, STATED NARROWLY.** `tests/conftest.py` imports
+`hypothesis` at module level, so while that import was blocked EVERY pytest selection died
+at collection — including ones using no property-based test. That is the mechanism, and it
+is the reason the guards were driven by import instead (below). What was published as a
+property of the repository was a property of one interpreter, and §14 carries the
+correction together with a dated measurement I cannot re-take.
 
 **AND THE GUARDS WERE MEASURED LOCALLY ANYWAY, BY IMPORTING THEM INSTEAD OF COLLECTING
 THEM.** `tests/conftest.py` is what pulls in the blocked library, and a conftest is loaded
@@ -1080,55 +968,82 @@ judge  **THE ONE RED IS LIMB TWO AND IT IS ALSO BLOCKED BY §14**, which is wort
        measured (§12b).
 ```
 
-**EG3 (ii), THE HALF THE REVIEWER ASKED FOR, AND IT CORRECTS THE REVIEWER'S OWN
-PREDICTION.** Verdict 69 predicted the eight state-(1) reds would go to zero at its
-commit and that `check_carried` would then be the only red it created. Its own handback
-withdrew the second half after measuring `53 failed` at `32ec3b4`, which is R861 again:
-two guards are parametrised over *the newest verdict's own findings and sites*, so the
-baseline is a function of what the reviewer writes.
+**EG3 (ii) WAS PUBLISHED AS MEASURED AND THE MEASUREMENT DID NOT EXIST. R1285.** Revision 2
+wrote *"At `32ec3b4` the guards step is green and the only two reds in the whole run are the
+ladder's escalations ... the first time in R2 that has been measured at the verdict's own
+sha rather than asserted."* The job it read never ran.
 
 ```
-claim  the red set at the verdict commit and at the head of this revision's repairs
-cmd    for C in 32ec3b4 1e1adbb; do gh run list --commit $C --json databaseId \n           --jq '.[0].databaseId' | xargs gh run view --log-failed; done
+claim  what the `lint, unit and guards` job at `32ec3b4` actually did
+cmd    gh run list --commit 32ec3b4 --json databaseId --jq '.[0].databaseId' | xargs
+         gh run view --json headSha,conclusion,jobs --jq
+         '.jobs[] | select(.name=="lint, unit and guards")
+          | "JOB: \(.conclusion), \(.steps|length) step(s)",
+            (.steps[] | "  \(.number) \(.name) -> \(.conclusion)")'
+       # the run id is derived from the sha; §0a is the only place one is written
+out    head 32ec3b4 -> failure
+       JOB: failure, 1 step(s)
+         1 Set up job -> failure
+rule   CK2: a job that did not run is an UNAVAILABLE check, not a green -- which this
+       report's own §0 states about skipped jobs, two sections above where it got this
+       wrong.
+judge  **ONE STEP.** The job never checked out, never installed and never ran either
+       `unit tests` or `guards and meta-tests`; the runner failed fetching `actionlint`'s
+       archive. `gh run view --log-failed` then returns only the ladder's two ids -- and
+       that output is INDISTINGUISHABLE from "the guards ran and passed", which is the
+       reading revision 2 took. The lesson is CZ1 (iii)'s, one cause over: a check that
+       was never reached hides behind a job-level `failure` exactly as a skipped step
+       does, and the sentence that caught it is in §0 of this very report.
+```
+
+**SO IT IS TAKEN AGAIN, AT A VERDICT COMMIT, IN A CLEAN DETACHED WORKTREE RATHER THAN FROM
+A CI JOB.** `4100e28` is verdict 70's own commit; the worktree is checked out at it,
+`git status --porcelain` empty, run with the documented venv.
+
+```
+claim  the red set at the verdict commit, and what it is after this revision's repairs
+cmd    git worktree add --detach <scratch> 4100e28 ; git status --porcelain
+       <that worktree> .venv/Scripts/python.exe -m pytest tests/test_report_carried.py
+         tests/test_report_guard_states.py -q -p no:randomly
        python scripts/check_carried.py
-out    32ec3b4   2 reds   ladder only: test_R756..., test_the_npz_is_NOT_STALE...
-                          -- the EIGHT state-(1) reds ARE gone, as predicted
-       the reviewer's own worktree at the same sha, before CI concluded:
-                 53 failed, 263 passed, 1 skipped   (its handback, EG3 (ii))
-       1e1adbb  49 reds   47 in `guards and meta-tests` + the same 2 in the ladder
-       check_carried.py   BEFORE: omits R1268 ... R1281; 14 findings, 0 carried
-                          AFTER:  all 14 findings carried
+out    4100e28, clean worktree    9 failed, 284 passed, 1 skipped in 202.33s
+         7  test_the_guard_survives_the_state[...]
+         1  test_the_report_carries_a_WHOLE_SUITE_count
+         1  test_a_carried_row_points_at_a_section_that_discusses_it
+       check_carried.py  BEFORE this revision: omits R1282, R1283, R1284, R1285, R1286
+                         AFTER:  all 20 findings carried
 rule   FS1/FT1: a red that names a finding or a site of the newest verdict, OR whose
-       SUBJECT IS THE COMMIT CARRYING IT, is a boundary red; any other red blocks.
-       EG3 (i): each id against the predicate individually, never by family.
-judge  **THE VERDICT COMMIT MEASURED CLEAN OF REPORT-GUARD REDS, WHICH IS THE PREDICTION
-       HELD.** At `32ec3b4` the guards step is green and the only two reds in the whole
-       run are the ladder's escalations. So state (1) cleared at the verdict exactly as
-       EG3 says it does -- the first time in R2 that has been measured at the verdict's
-       own sha rather than asserted.
-       **AND THE 47 AT `1e1adbb` ARE STATE (2), EACH AGAINST THE PREDICATE BY CLASS OF
-       PARAMETRISATION AND NOT BY FAMILY.** The enumeration is in §0a, by name, from CI.
-       Grouped by what each id is parametrised over:
-         21  test_every_named_site_is_touched_or_declared[R12xx-<path>]   limb one: the
-             parameter IS a site of the newest verdict
-         14  test_the_report_carries_the_finding[R1268 .. R1281]          limb one: the
-             parameter IS a finding of the newest verdict
-          7  test_the_guard_survives_the_state[...]                      state (2): the
-             answering report does not exist yet in the planted tree
-          3  test_the_Carried_table_is_what_the_generator_produces,
-             test_the_generator_would_catch_a_row_under_the_wrong_number,
-             test_the_CI_section_is_about_the_REVIEWED_commit             limb one
-          2  test_the_report_carries_a_WHOLE_SUITE_count,
-             test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW               FT1 limb two:
-             the subject IS the commit carrying it
-       Every one of the 47 reaches a limb. **The two ladder reds reach neither and are
-       not claimed to**: they are CZ1 (iv) blocking reds, both escalated, and §1 is what
-       rules the second.
-       **R1280 IS ANSWERED HERE AND THE CORRECTION IS LARGER THAN THE ROW SAID.** §9's
-       own trace enumerated nine; the tree had ten, the tenth being `test_R756...` which
-       §0 names. At this revision the number is neither: `49`, and it is enumerated in
-       full in §0a rather than summarised, because R1280's defect was a count standing in
-       for a list.
+       SUBJECT IS THE COMMIT CARRYING IT, is a boundary red. EG3 (i): each id against the
+       predicate individually, never by family.
+judge  **NINE, NOT TWO, AND THEY HAVE EXACTLY TWO CAUSES.** The ninth is R1283 -- the
+       answers file pointed R1268 at `§12`, whose body discusses R1276 -- and the seven
+       planted states print that red and the whole-suite red as their INNER failure,
+       which is why they are not seven independent causes. The eighth is
+       `test_the_report_carries_a_WHOLE_SUITE_count`, FT1 limb two.
+       **"CLEARED" AND "CHANGED STATE" ARE DIFFERENT SENTENCES AND REVISION 2 USED THE
+       WRONG ONE.** `test_the_guard_reads_the_step_being_worked_on` -- the literal
+       state-(1) red -- IS absent from the nine, so it cleared at the verdict as EG3
+       says. The seven planted states did not: they moved from "no verdict exists" to "no
+       answering report exists", which is state (2), and the sentence "the eight are gone"
+       was true of one of them.
+       **AND THE REVIEWER'S `53` AND THIS `9` ARE BOTH RIGHT, WHICH IS R861 AGAIN.** It
+       measured `53 failed` at `32ec3b4`, where the newest report was revision 1 and
+       carried none of R1268-R1281; at `4100e28` revision 2 carries all fourteen, so the
+       41 parametrised reds over the verdict's own findings and sites are gone. **The
+       baseline is a function of what the reviewer writes**, which is exactly why a fixed
+       list of names cannot track it and the predicate does not have to.
+       **TWO REDS AT THIS REVISION REACH FT1's LIMB TWO AND ARE NAMED RATHER THAN
+       WAIVED.** `test_the_report_carries_a_WHOLE_SUITE_count` -- blocked outright by the
+       `h5py` collection interruption, so it is red whether the line is published or
+       withheld (§A3a) -- and `test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW`, because no
+       run exists for a commit before it is pushed. Everything else in the two report-guard
+       files is green at this revision: `342 passed, 2 failed` over
+       `test_report_carried.py`, `test_report_numbers_are_sourced.py` and
+       `test_tree_prose_consistent.py`, run in the venv.
+       **R1280 IS ANSWERED, AND THE CORRECTION IS LARGER THAN THE ROW SAID.** §9's trace
+       enumerated nine where the tree had ten. The number is neither at this revision,
+       and §0a enumerates every red by name rather than counting them, because R1280's
+       defect was a count standing in for a list.
 ```
 
 ---
@@ -1170,34 +1085,57 @@ judge  **GENERATED, NOT TYPED.** `scripts/untouched_sites.py` imports the guard 
 | item | site | what the diff says | why it was left |
 |---|---|---|---|
 | R1268 | `CLAUDE.md` | the file is untouched | **no change** -- cited as the standing rule the finding rests on, not as a site to edit |
-| R1268 | `examples/platform12_export.yaml` | the file is untouched | **no change** -- the shipped configuration already declares the engine's own height, which is why the new refusal admits it; it is now HELD there by a regression row |
+| R1268 | `examples/platform12_export.yaml` | the file is untouched | **no change** -- the shipped configuration already declares the engine's own height, which is why the new refusal admits it; it is HELD there now by the regression row in `fe67675` |
 | R1268 | `floatfea/run/config.py` | the file is untouched | **no change** -- `WaveCase`'s three fields and their domain checks were right; the defect was that two of the three had no reader, which is fixed in the command |
 | R1268 | `floatfea/run/pipeline.py` | the file is untouched | **no change** -- cited as the PRECEDENT (`froude_lambda` at `:775`, the heading at `:703`), and `uncovered_headings` is reused from it unmodified rather than copied |
 | R1268 | `pipeline.py` | the file is untouched | **no change** -- the same file under its bare name; see the row above |
-| R1268 | `report_joint_reactions.py` | the file is untouched | **no change** -- it holds `WAVE_HEIGHT_MODEL_M` and `WAVE_HEADING_DEG` and is HSP's, read-only under GI1. `design_wave()` reads it; nothing writes to it |
+| R1268 | `report_joint_reactions.py` | the file is untouched | **no change** -- it holds `WAVE_HEIGHT_MODEL_M` and `WAVE_HEADING_DEG`, is HSP's, and is read-only under GI1. `design_wave()` reads it; nothing writes to it |
+| R1268 | `scripts/export_f4_dynamic_inputs.py` | the file is untouched | **no change** SINCE THE VERDICT, and answered BEFORE it: `design_wave()` and `--design-wave` landed in `1e1adbb` (§12b), which is an ancestor of the commit this table is generated against |
+| R1268 | `scripts/export_f4_dynamic_inputs.py:817` | the file is untouched | **no change** at this line number -- the three provenance expressions that were here are now one call to `design_wave()`, so the site moved rather than being left (§12b) |
+| R1268 | `scripts/export_f4_dynamic_inputs.py:818` | the file is untouched | **no change** at this line number -- see the row above; the file is touched and these are the pre-repair numbers |
+| R1268 | `scripts/export_f4_dynamic_inputs.py:819` | the file is untouched | **no change** at this line number -- see the row above; `:819` is the expression `design_wave()` now owns |
+| R1268 | `tests/regression/test_export_config_matches_the_placeholder.py` | the file is untouched | **no change** SINCE THE VERDICT, and answered BEFORE it: the companion the closing condition named is in `fe67675`, with its vacuity control and its inverted direction (§12b) |
 | R1268 | `tolerances.py` | the file is untouched | **no change** -- and deliberately: the comparison is exact because `0.484 * 50.0 == 24.2`, so no entry is needed and one would be a fudge factor |
-| R1269 | `tests/test_ci_determinism_gate.py` | the file is untouched | **no change** -- a ledger row for the closure commit; the weakening mutation it asks for is not written yet |
-| R1269 | `tests/test_ci_workflow_is_wellformed.py` | the file is untouched | **no change** -- same ledger row, same reason |
-| R1270 | `examples/platform12_export.yaml` | the file is untouched | **no change** -- R1270 is about WHEN the tracked-file refusal fires, which is in the engine and not in this file; ledger |
-| R1272 | `constraints-dev.txt` | the file is untouched | **no change** -- the two-variable cell is a figure in a report, and no pin moved here. **And it must not move without a ruling**, which is now also what blocks the local runner (§14) |
+| R1269 | `ci_section.py` | the file is untouched | **no change** -- R1269 is about the ladder guard's assertion, not about this generator; the guard is a ledger row for the closure commit |
+| R1269 | `tests/test_ci_determinism_gate.py` | the file is untouched | **no change** -- a ledger row (§13); the weakening mutation it asks for is not written yet |
+| R1269 | `tests/test_ci_workflow_is_wellformed.py` | the file is untouched | **no change** -- the same ledger row, the same reason |
+| R1270 | `examples/platform12_export.yaml` | the file is untouched | **no change** -- R1270 is about WHEN the tracked-file refusal fires, which is in the engine and not in this file; ledger (§13) |
+| R1270 | `scripts/export_f4_dynamic_inputs.py` | the file is untouched | **no change** to the tracked-file check's POSITION -- the file is touched for R1268 and R1270's own condition is untouched; ledger (§13) |
+| R1272 | `constraints-dev.txt` | the file is untouched | **no change** -- the two-variable cell is a figure in a report, and no pin moved here. It must not move without a ruling, which §14 now also turns on |
 | R1272 | `determinism.py` | the file is untouched | **no change** -- cited for what it says about reduction order; the over-reach is in the report's sentence, not in this file |
-| R1273 | `CLAUDE.md` | the file is untouched | **no change** -- cited for the rule that a figure carries the rule it was measured against (BP0) |
-| R1273 | `docs/digests/2026-11-18.md` | the file is untouched | **no change** -- the digest repeats the over-wide sentence and is corrected in the closure commit with the report, so the two cannot drift apart |
-| R1274 | `test_floatsim_env.py:113` | the file is untouched | **no change** -- the file is right; the three figures that describe it are wrong and are re-measured in the closure commit (CP3) |
+| R1273 | `CLAUDE.md` | the file is untouched | **no change** -- cited for BP0, the rule that a figure carries the rule it was measured against |
+| R1273 | `docs/digests/2026-11-18.md` | the file is untouched | **no change** -- the digest repeats the over-wide sentence and is corrected in the closure commit together with the report, so the two cannot drift apart |
+| R1274 | `test_floatsim_env.py:113` | the file is untouched | **no change** -- the file is right; the figures that describe it were wrong and §6 re-measures them in this revision |
 | R1274 | `test_report_numbers_are_sourced.py` | the file is untouched | **no change** -- cited as the guard that catches an unsourced figure, which is the mechanism and not the defect |
-| R1274 | `tests/unit/test_export_sensitivity_note.py` | the file is untouched | **no change** -- ten ids published as nine is a report figure; the file itself is correct |
-| R1275 | `tests/unit/test_floatsim_env.py:106` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:107` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:108` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:109` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:110` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:111` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:112` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:113` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1275 | `tests/unit/test_floatsim_env.py:114` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row and is answered as one |
-| R1277 | `pipeline.py` | the file is untouched | **no change** -- the closing condition is that the two-key check ASKS `uncovered_headings`; this revision adds a third caller of it in `cli.py` and leaves the function alone |
+| R1274 | `tests/unit/test_export_sensitivity_note.py` | the file is untouched | **no change** -- ten ids published as nine was a report figure; §6 now publishes `10`, measured in the venv |
+| R1275 | `tests/unit/test_floatsim_env.py:106` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:107` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:108` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:109` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:110` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:111` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:112` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:113` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1275 | `tests/unit/test_floatsim_env.py:114` | the file is untouched | **no change** -- one line of the block whose test SKIPS where no locked venv is built; the whole block is one ledger row (§13) and is answered as one |
+| R1276 | `scripts/ci_section.py` | the file is untouched | **no change** SINCE THE VERDICT, and answered BEFORE it: the `Post ` filter is in `67d2784` (§12a) |
+| R1277 | `pipeline.py` | the file is untouched | **no change** -- the closing condition is that the two-key check ASKS `uncovered_headings`; this step adds a third caller of it in `cli.py` and leaves the function alone |
 | R1278 | `ci.yml` | the file is untouched | **no change** -- the `setdefault` justification is a sentence in a report; the workflow sets the canonical kernel either way |
 | R1281 | `HSP-runs/requirements-lock.txt` | the file is untouched | **no change** -- HSP's file, read-only under GI1. `parse_lock`'s silent drop is FloatFEA's and is a ledger row |
+| R1282 | `constraints-dev.txt` | the file is untouched | **no change**, and that is the finding's own point: the `hypothesis` pin did NOT move and did not need to (§14) |
+| R1282 | `constraints-dev.txt:71` | the file is untouched | **no change** -- `hypothesis==6.170.0` is still the pin, and it imports in both interpreters now (§14) |
+| R1282 | `docs/closure/R1.md` | the file is untouched | **no change** -- cited as the artifact that documents building `.venv`, which is the interpreter revision 2 failed to name |
+| R1282 | `scripts/suite_count.py` | the file is untouched | **no change** -- it runs `sys.executable`, so the whole-suite line follows from the same repair; it is apparatus under the freeze and nothing here edits it |
+| R1282 | `tests/verification/rung4/test_validator_matrix.py` | the file is untouched | **no change** -- unimportable while `h5py` is blocked. The module is correct and the machine is not; the golden must NOT be regenerated (§14) |
+| R1282 | `tests/verification/rung4/test_writer_round_trip.py` | the file is untouched | **no change** -- the second of the two blocked modules; see the row above |
+| R1284 | `pipeline.py:775` | the file is untouched | **no change** -- cited as the run-time refusal this revision moves EARLIER rather than replaces; it still refuses there (§12c) |
+| R1284 | `pipeline.py:2121` | the file is untouched | **no change** -- the `governing_periods` refusal, which is a second field on R1270's axis and stays a ledger row |
+| R1286 | `test_export_sensitivity_note.py` | the file is untouched | **no change** -- the figure describing it is what moved, and §6 carries the re-measurement |
+| R1286 | `tests/regression/test_export_config_matches_the_placeholder.py` | the file is untouched | **no change** SINCE THE VERDICT -- the file gained the companion row in `fe67675`, and §6 now publishes `5` rather than `4` |
+| R1287 | `docs/reviews/R2/step-0.md` | the file is untouched | **no change** -- a verdict file, which the implementer never writes. Cited as one of the two inputs the withdrawn figures were taken against |
+| R1287 | `docs/reviews/R2/step-1.md` | the file is untouched | **no change** -- the same, and for the same reason; the withdrawal is in §7 and the measurement is pasted there |
+| R1287 | `scripts/carried_table.py` | the file is untouched | **no change** -- and none is needed: both call paths agree at 37 rows, so the repair the withdrawn sentence declined does not exist (§7) |
+
+---
 
 ---
 
@@ -1217,39 +1155,47 @@ resolves whatever it says. Point at the section that does the work." This is tha
 ### 11a. How the verdict number in the header was derived
 
 ```
-claim  the newest verdict's number, its sha, and the groups section 11 reports
+claim  the newest verdict's number, its sha, and the groups sections 11-15 report
 cmd    grep -c "^# Review" docs/reviews/R2/step-1.md docs/reviews/R2/step-0.md
-       grep -n "^Reviewed commit:\|^Verdict:" docs/reviews/R2/step-1.md
-       python - <<'EOF'   # every "verdict <n>" the NEWEST file mentions
+       grep -n "^Reviewed commit:" docs/reviews/R2/step-1.md
+       python - <<'EOF'   # every "verdict <n>" the newest ENTRY mentions
        import re; from pathlib import Path
-       t = Path("docs/reviews/R2/step-1.md").read_text(errors="replace")
-       print(sorted({int(m) for m in re.findall(r"verdict (\d{2})", t)}))
+       lines = Path(<the step's verdict file>).read_text(errors="replace").split("
+")
+       at = [i for i, l in enumerate(lines) if l.startswith("# Review")]
+       head = "
+".join(lines[at[0] : at[1] if len(at) > 1 else len(lines)])
+       print(at, sorted({int(m) for m in re.findall(r"verdict (\d{2})", head)}))
        EOF
-       python - <<'EOF'   # the group sizes in section 11 and 12 and 13
+       python - <<'EOF'   # the group sizes the pointer file declares
        import json; from collections import Counter
        d = json.load(open("docs/reports/R2/step-1-answers.json", encoding="utf-8"))["answered"]
        print(Counter((v["state"], v["where"]) for v in d.values()), len(d))
        EOF
-out    step-1.md  1 entry          step-0.md  11 entries
-       Reviewed commit: e4e233c890d8f023f01f151e8f28d18d35af163e
-       Verdict: HOLD
-       verdict numbers the newest file mentions   [58, 65, 67, 68]
-       groups   later/11 69, open/1 2, open/11 1, answered/8 1,
-                answered/12 2, later/13 12          (87 rows)
+out    the step's verdict file  2 entries        step-0.md  11 entries
+       2:Reviewed commit: 255bffdd0528173000a957c88b09712901d9c519  (the NEWEST, first)
+       620:Reviewed commit: e4e233c890d8f023f01f151e8f28d18d35af163e  (verdict 69, below)
+       `^# Review` at lines [1, 619]; the newest entry mentions [58, 68, 69]
+       groups   later/11 69, open/1 2, open/11 1, answered/8 1, answered/12a 1,
+                answered/12b 1, answered/12c 1, later/13 12, answered/6 1,
+                answered/7 2, answered/9a 1, answered/14 1        (93 rows)
 rule   `tests/test_report_carried.py::test_the_report_names_the_verdict_it_answers`:
        "Without it there is no way to tell a report that predates a verdict from one
        that ignores it."
 judge  **THE REVIEWER DOES NOT NUMBER ITS OWN ENTRIES**, so the number is derived rather
-       than read. `docs/reviews/R2/step-1.md` is a NEW FILE with one entry, and the
-       highest number it mentions is 68 -- which is step 0's newest entry, the one
-       revision 1 answered and this file judges the answer to. One past 68 is 69.
-       **The sha is not derived** -- it is the `Reviewed commit:` line,
-       `e4e233c890d8f023f01f151e8f28d18d35af163e`, and it is what the header pins.
-       **If the number is wrong the sha is still right**, which is the half that decides
-       which verdict this report answers.
-       **AND THE ANSWERS FILE GREW BY FOURTEEN, WHICH IS THE WHOLE OF VERDICT 69.** Two
-       are `answered` at 12 and twelve are `later` at 13; the 73 rows revision 1 carried
-       are untouched, because verdict 69 reopened none of step 0's routing.
+       than read. The step's verdict file now carries TWO entries, newest first; the new
+       one mentions 69 as the entry it supersedes -- and 68, which 69 itself answered --
+       so the highest it names is 69 and this entry is 70. The SLICE matters: the
+       needle `^# Review` anchors at column zero, which is 2 occurrences where a plain
+       substring count is 5, because three are prose mentions inside the entries.
+       **The sha is not derived** -- it is the `Reviewed commit:` line of the newest
+       entry, `255bffdd0528173000a957c88b09712901d9c519`, and it is what the header
+       pins. **If the number is wrong the sha is still right**, which is the half that
+       decides which verdict this report answers.
+       **AND THE POINTERS ARE PER-SUBSECTION NOW (R1283).** `12a`, `12b`, `12c`, `9a`:
+       a pointer at `12` was accepted by the generator and refused by
+       `test_a_carried_row_points_at_a_section_that_discusses_it`, correctly, because
+       `12`'s own body discusses R1276 and not R1268.
 ```
 
 **What each group means, and none of it is a status this step invented.**
@@ -1267,9 +1213,14 @@ judge  **THE REVIEWER DOES NOT NUMBER ITS OWN ENTRIES**, so the number is derive
 * **`answered` — §8** — `R1243` alone. GJ4 carried it in as blocking and §8 is the repair,
   in both jobs, with the guard rewritten to assert the un-chaining rather than a position
   that was a proxy for it.
-* **`answered` — §12** — `R1268` and `R1276`, verdict 69's blocking finding and its FF0
-  item. Both are repaired in this revision's own two commits, R1276 first because FF0
-  requires it to be the next commit after the verdict.
+* **`answered` — §12a, §12b, §12c** — `R1276` (FF0, which had to be the next commit after
+  the verdict), `R1268` (verdict 69's blocking finding) and `R1284`. The pointers are
+  per-subsection because `12`'s own body discusses R1276 and `12b`'s discusses R1268,
+  which is R1283.
+* **`answered` — §6, §7, §9a, §14** — verdict 70's five answered rows: `R1286` (§6's suite
+  table re-measured), `R1283` and `R1287` (§7 — the pointers, and the withdrawal of a
+  sentence neither of us could reproduce), `R1285` (§9a — EG3 (ii) re-taken at a verdict
+  commit whose guards step is seen to have run) and `R1282` (§14 re-costed).
 * **`later` — §13** — verdict 69's twelve ledger rows. `later` and not `open`: they are
   real and each has a closing condition, and CZ0 puts them in the closure commit once
   rather than in a round each.
@@ -1427,6 +1378,36 @@ in this step before R1268 touched it. FQ3 forbids the re-baseline that would cle
 is the ruling it waits on, and **no attempt was made to clear it the cheap way** — which
 is the eighth consecutive round of declining that repair.
 
+### 12c. R1284 — the fourth comparison was being thrown away four lines above the third
+
+Verdict 70 routed this to the closure commit as a ledger row. It is answered here instead,
+for a reason about the closure commit rather than about the finding: a closure commit that
+changes a gate is **reviewed** (EQ0), and this revision is the last GJ5(a) allows. Fixing a
+refusal in the closure commit would either need a review there or ship a gate change with
+nothing measuring it. Done here, the closure commit is prose only.
+
+```
+claim  the declared scale is compared before the solve, and the engine's own proceeds
+cmd    git diff -- floatfea/cli.py | grep -E "^\+.*(lambda|froude)"
+       .venv/Scripts/python.exe -m pytest tests/unit/test_cli_export_refusals.py -q
+out    +            "lambda": float(got["lambda"]),
+       +    if cfg.floatsim.froude_lambda != wave["lambda"]:
+       28 passed in 0.60s                      (26 before, 2 new)
+cell   ONE VARIABLE: `froude_lambda: 50.0` → `25.0` in the shipped configuration, nothing
+       else, same substitutions, same spy.
+       REFUSED, `spy.calls == []`, "floatsim.froude_lambda is 25.0 and the engine scales
+       by 50.0 ... a factor of 2.0 on every length and its cube on every force".
+       The shipped `50.0` still reaches the engine, exactly once — which is EH4's
+       weakening direction and `test_the_ENGINE_S_OWN_SCALE_PROCEEDS`.
+rule   `pipeline.py:775`'s refusal, which has always existed and arrives AFTER the solve.
+judge  **THE KEY WAS ALREADY IN THE ANSWER.** `design_wave()` returns four keys and
+       `_design_wave` built a three-key dict, so the one field of the recorded basis whose
+       value the query already hands over was discarded four lines above the comparison
+       that was made. Keeping it costs nothing and moves a 26-minute-late refusal to
+       before the solve. R1270's row — the tracked-file refusal firing after the solve —
+       is the same cost on a different field and stays in the closure list.
+```
+
 ---
 
 ## 13. Verdict 69's twelve ledger rows, for the closure commit
@@ -1470,59 +1451,155 @@ judge  Fourteen declared, one blocking, one FF0, twelve here. The subjects are c
 row's own defect was a count standing in for a list — which §0a now carries by name.*
 ---
 
-## 14. FOR XABIER — the local test runner cannot start, and both repairs are yours
+## 14. FOR XABIER — one file is still blocked, and revision 2 mis-costed this
 
-**This is new since revision 1 and it is not a code defect.** Windows Application Control
-on this machine blocks the native extension shipped by the pinned `hypothesis==6.170.0`,
-and `tests/conftest.py` imports hypothesis at module level — so **every** local pytest
-selection dies at collection, including ones that use no property-based test. The
-measurement, the exact error and the version evidence are in §9a.
+**REVISION 2 GOT THIS WRONG AND R1282 IS RIGHT ABOUT WHY.** It published a property of the
+repository from a measurement taken with ONE interpreter, and it never named which. Every
+command in it read `python`, which on this PATH is the system install at
+`C:\Users\xlama\AppData\Local\Programs\Python\Python313` — not
+`C:\dev\floatfea\.venv`, which `docs/closure/R1.md:1030` and `:1039` document building and
+installing `-c constraints-dev.txt -e ".[dev]"` into. That is the project's own runner and
+the section did not measure it.
 
-**Nothing was substituted and nothing was worked around.** GJ1's own instruction is the
-model — *"If a locked version cannot be installed for this Python/OS, escalate with the
-exact pip error. Do not substitute a version."* — and the two available repairs are both
-outside what the implementer may do:
-
-| option | what it costs | what it buys |
-|---|---|---|
-| **1. Allow the file in the Application Control policy** | a change to a security policy on your machine, which is yours to make and not mine; it is the narrowest change — one file, one pinned version | the local runner comes back exactly as it was, no basis moves, every published suite count stays comparable. **This is the option that changes no measurement** |
-| **2. Move `constraints-dev.txt`'s `hypothesis` pin to a release with no `_native`** (`6.152.1` is pure Python and imports here today — it is also HSP's own lock pin) | a change to the code-check basis, escalation class 3, and it re-bases every suite count this repository publishes; the two pins would also converge, which removes a difference §1's work currently relies on | the runner comes back without touching a security setting, and FloatFEA and HSP would share one hypothesis |
-| **3. Leave it, and let CI be the only runner** | FV1's local selection becomes unsatisfiable, so each commit states the omission instead of a run; the feedback loop on a typo goes from three minutes to a CI round trip; **a red is first seen after the push, not before it** | nothing is changed on the machine or in the basis |
-
-**What this revision did under option 3, because it had to choose something to be able to
-commit at all.** Both repair commits state, in their own messages, that the local
-selection could not be run and why, with the error. CI at the pushed sha ran them — the
-R1268 rows are `26 passed` in the lint job at `1e1adbb` — and FV1 already assigns the
-whole of `tests/regression` to CI for exactly this reason. **No test was skipped, no
-tolerance moved and no assertion was weakened to get past it**; what is missing is a run,
-and the commits say so rather than claiming one.
+**AND THE OPTION TABLE WAS MIS-COSTED, WHICH IS THE HALF THAT REACHED A DECISION.** Option
+1 was priced as *"the narrowest change — one file, one pinned version"* that *"changes no
+measurement"*. It is not one file.
 
 ```
-claim  every number this section states, and where each was taken
-cmd    grep -n "hypothesis" constraints-dev.txt | tail -1
-       python -m pip show hypothesis | head -2
-       .venv-floatsim/Scripts/python.exe -c "import hypothesis; print(hypothesis.__version__)"
-       gh run list --commit 1e1adbb --json databaseId --jq '.[0].databaseId' | xargs          gh run view --log 2>/dev/null | grep -cE "test_cli_export_refusals"
-       python -m pytest tests/test_one_gravity.py -q    # any selection at all
-out    constraints-dev.txt:71  hypothesis==6.170.0        <- the pinned version
-       Name: hypothesis / Version: 6.170.0                <- what is installed
-       6.152.1                                            <- the one that imports here
-       26 passed                                          <- R1268's rows, in CI
-       ImportError: DLL load failed while importing _native: An Application Control
-         policy has blocked this file.                    <- the local runner
-rule   FV1: "Before a commit, run locally: ... tests/unit; the four root guards ...";
-       and GJ1: "If a locked version cannot be installed for this Python/OS, escalate
-       with the exact pip error. Do not substitute a version."
-judge  The installed version IS the pin, so this is not drift; the blocked file is the
-       Rust extension `6.170.0` ships and `6.152.1` does not have at all. Option 2's
-       cost is that `6.152.1` is HSP's own lock pin, so taking it would make the two
-       environments agree on hypothesis -- convenient, and it removes one of the
-       differences §1's cells were measured across.
+claim  the state of both interpreters now, after the hypothesis exception landed
+cmd    for P in .venv/Scripts/python.exe python; do
+         $P -c "import hypothesis; print(hypothesis.__version__)"
+         $P -c "import h5py; print(h5py.__version__)" ; done
+out    .venv/Scripts/python.exe  hypothesis -> 6.170.0
+       .venv/Scripts/python.exe  h5py       -> ImportError: DLL load failed while
+                                              importing h5ac: An Application Control
+                                              policy has blocked this file.
+       python                    hypothesis -> 6.170.0
+       python                    h5py       -> the SAME ImportError
+cmd    import every declared dependency and report the ones that fail with
+       "Application Control"
+out    BLOCKED: h5py only
+       imports fine: numpy, scipy, scipy.sparse, scipy.linalg, yaml, hypothesis, pytest,
+                     netCDF4, xarray, capytaine, pandas, matplotlib, cftime, pydantic,
+                     pydantic_core, ruff, black, mypy, lxml, PIL
+cmd    ctypes.CDLL on every .pyd under site-packages/h5py
+out    blocked .pyd files: 1    h5ac.cp313-win_amd64.pyd   winerror 4551
+cmd    grep -n "py -3.13 -m venv .venv" docs/closure/R1.md
+       grep -n "pip install -c constraints-dev.txt" docs/closure/R1.md
+out    1030, 1485, 2147   -- the venv the project's own closure artifact documents
+                             building, in three separate transcripts
+       1039, 1503, 2154   -- and installs `-c constraints-dev.txt -e ".[dev]"` into
+rule   GJ1's model for this class: escalate with the exact error, do not substitute a
+       version.
+judge  **`hypothesis` IS CLEARED, IN BOTH INTERPRETERS, AND NO PIN MOVED.** Option 1 was
+       taken and it worked — `constraints-dev.txt:71` is still `hypothesis==6.170.0` and
+       no suite count was re-based.
+       **`h5py` IS NOT, AND IT IS THE ONLY ONE LEFT.** The enumeration above is of the
+       whole declared dependency set, so this is a LIST and not the next item of a
+       whack-a-mole. Revision 2's sentence *"`numpy` and `scipy` still import, so the
+       policy is not blocking native extensions in general"* was true and was not the
+       whole measurement: the third library it would have reached is blocked, and it is
+       the one that costs tests.
 ```
 
-**CZ1 (ii)'s owed `pytest -q` is now blocked on this too** (§A3). It was owed in step 1's
-closure commit, taken with nothing else running; it cannot be taken at all until option 1
-or 2 is chosen.
+**THE ONE FILE TO ALLOW:**
+
+```
+C:\Users\xlama\AppData\Local\Programs\Python\Python313\Lib\site-packages\h5py\h5ac.cp313-win_amd64.pyd
+```
+
+**WHAT IT COSTS WHILE IT IS BLOCKED, MEASURED IN THE DOCUMENTED VENV.**
+
+```
+claim  the scope of the h5py block, in modules, in recorded ids and in root guards
+cmd    .venv/Scripts/python.exe -m pytest tests -q -p no:randomly --collect-only | tail -3
+       .venv/Scripts/python.exe -m pytest <the four root guards> -q -p no:randomly
+       .venv/Scripts/python.exe -m pytest tests/test_collected_set_golden.py -q |
+         grep "no longer collected"
+out    4293 tests collected, 2 errors
+         ERROR tests/verification/rung4/test_validator_matrix.py
+         ERROR tests/verification/rung4/test_writer_round_trip.py
+       2 failed, 228 passed in 75.17s
+         test_every_recorded_test_is_still_collected[tests]
+         test_every_recorded_test_is_still_collected[tests/verification/rung4]
+       17 test(s) recorded under `tests` are no longer collected
+       17 test(s) recorded under `tests/verification/rung4` are no longer collected
+rule   FV1: the local selection is `tests/unit`, the four root guards, the modules the
+       diff touches, and any regression test reading a regenerated deliverable.
+judge  **TWO OF FV1's FOUR ROOT GUARDS ARE RED WHILE THIS FILE IS BLOCKED**, so the
+       selection FV1 names cannot come back green on this machine until it is allowed.
+       The reviewer measured the same two and put the cost at 79 of rung 4's 345 ids
+       across 17 functions; the guard's own message counts 17 recorded ids, which is the
+       same 17 functions counted in the golden's ids rather than in pytest's
+       parametrisations. Both figures are of the same two modules.
+       **THE GOLDEN MUST NOT BE REGENERATED.** `CLAUDE.md`: *"A test is never deleted to
+       get a green build."* The 17 are not deleted, they are unimportable here, and CI
+       collects every one of them — so the golden is right and the machine is not. This
+       is the one state where that guard's refusal is correct and the repair is outside
+       the repository.
+```
+
+**THE FOURTH STATE R1282 ASKS FOR, AND THE ONE DISAGREEMENT I AM RECORDING RATHER THAN
+ASSERTING.** R1282's cell moved the interpreter and concluded that the venv was never
+blocked. **I have a dated measurement that says otherwise and I cannot re-take it**: before
+the exception landed, `.venv/Scripts/python.exe -c "import hypothesis"` raised the same
+`Application Control` error as `python` did, and `.venv` carries its own copy of the
+package — `C:\dev\floatfea\.venv\Lib\site-packages\hypothesis\__init__.py`, not the system
+one. So the variable that moved between that measurement and the reviewer's is the POLICY,
+not the interpreter, and its cell is confounded by a change neither of us controlled.
+
+**That does not rescue the section and I am not offering it as a defence.** Revision 2 had
+that `.venv` measurement in hand and did not put it in; the option table had three rows
+where there were at least four states; and option 1's cost line was wrong in the direction
+that mattered to the choice. The reviewer is right that a one-interpreter measurement was
+published as a property of the repository, and this revision names the interpreter in every
+command above. **The disagreement is recorded here because `CLAUDE.md` asks for it to be,
+not because anything in the repair depends on which of us is right about the timing.**
+
+**CZ1 (ii)'s owed `pytest -q`** (§A3) is now takeable: the whole suite runs in `.venv`
+apart from the two blocked modules. It goes in step 1's closure commit, with the two
+`h5py` collection errors named as what they are rather than counted as reds.
+
+
+---
+
+## 15. Verdict 70's two findings about the pointer table and its generator
+
+**WITHDRAWN (R1287): THE TWO CALL PATHS DO NOT DISAGREE, AND NEITHER FIGURE I PUBLISHED
+REPRODUCES.** Revision 1 said the published command emits 72 rows where the guard's direct
+call gets 68, and declined a repair on that ground. The reviewer could not reproduce either
+number in any configuration and nearly opened an FF0 item for apparatus nothing needs; this
+is the withdrawal, with both paths run at the commit that publishes it.
+
+```
+claim  the CLI and the direct call produce the same table, row for row
+cmd    python scripts/carried_table.py <the newest verdict> \
+         docs/reports/R2/step-1-answers.json | grep -c "^| R"
+       python -c "import carried_table as ct; ct.table(VERDICT_TEXT, answers)"  # same args
+out    CLI path       37
+       function path  37
+       the two figures the withdrawn sentence published, for the record:
+         72 rows from the CLI, 68 from the direct call -- NEITHER reproduces, at
+         either verdict file, in any configuration either of us tried
+rule   BG0 — a causal sentence carries the cell that isolates it. The withdrawn sentence
+       had a cause attached ("reached this time through the two call paths") and no cell.
+judge  `main()` is `print(_mark(table(verdict, answers)))` over the identical two
+       arguments, so the two paths cannot differ, and the sentence was unfalsifiable in
+       the direction it was written. **Both figures were plausibly right when taken** —
+       against the verdict that was newest then — and the newest verdict has changed twice
+       since, which is CP3's rule reaching a report's prose rather than a tolerance
+       comment. Nothing published under it was wrong: the pasted table was the
+       generator's output and `test_the_Carried_table_is_what_the_generator_produces` says
+       so. What was wrong was the REASON given for declining a repair, and the repair is
+       not needed.
+```
+
+**AND THE POINTERS ARE PER-SUBSECTION NOW, WHICH IS R1283.** The answers file pointed both
+R1268 and R1276 at `§12`, whose own body discusses R1276; `§12b` is where R1268 is
+answered. That one imprecision was the inner failure behind nine of CI's guard reds at the
+judged commit — the seven planted states print it, and `test_a_carried_row_points_at_a_
+section_that_discusses_it` prints it directly. R1276's pointer read green by coincidence
+and is now `§12a`.
 
 ---
 
@@ -1669,7 +1746,52 @@ agree, and the one that disagrees was the one left running.
 
 ---
 
-## A3. CZ1 (ii)'s owed `pytest -q` at `5901738`
+## A3. CZ1 (ii)'s owed `pytest -q` at `5901738`, and the whole-suite line
+
+### A3a. The whole-suite line, generated — and it says `0 passed`, which is the h5py block
+
+<!-- generated: scripts/suite_count.py -->
+
+**Whole suite at `c874cc5`: 0 passed, 2 failed, 0 skipped.** **The excluded set: 327 passed, 9 failed, 1 skipped.** Generated by `python scripts/suite_count.py`, run after every other edit to this revision, in a clean worktree at that commit. The first count excludes 337 tests in 3 files parametrised over this report (tests/test_report_carried.py, tests/test_report_numbers_are_sourced.py, tests/test_report_guard_states.py); the second is those same files, run at the same commit. R339: the count of what is excluded is part of the line. R497: so is its result, because a reader cannot otherwise tell a green tree from a green subset.
+
+```
+- **failed** `tests.verification.rung4.test_validator_matrix`
+- **failed** `tests.verification.rung4.test_writer_round_trip`
+- **failed, in the excluded set** `tests.test_report_carried::test_a_carried_row_points_at_a_section_that_discusses_it[R1268->12]`
+- **failed, in the excluded set** `tests.test_report_carried::test_the_report_carries_a_WHOLE_SUITE_count`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[baseline]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[non_numeric_step_suffix]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[superscript_digit_step_number]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[draft_suffix_beside_a_step_report]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[step_number_is_the_empty_string]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[verdict_amended_after_the_commit_the_report_answers]`
+- **failed, in the excluded set** `tests.test_report_guard_states::test_the_guard_survives_the_state[zero_padded_step_number]`
+```
+
+**`0 passed, 2 failed` IS NOT A SUITE COUNT AND THE GENERATOR IS NOT WRONG.** `pytest`
+interrupts collection on an import error, so the two unimportable `h5py` modules stop the
+run before any test executes: the two "failed" are COLLECTION ERRORS and the zero is the
+absence of a run, not a green or a red tree. **This is the strongest form of §14's cost** —
+while that one file is blocked, the whole-suite line CANNOT be produced on this machine at
+all, and `scripts/suite_count.py` runs `sys.executable`, so no choice of interpreter helps.
+
+**AND THE GUARD REFUSES THE LINE, CORRECTLY, WHICH IS THE SHARPEST FORM OF THE COST.**
+`test_the_report_carries_a_WHOLE_SUITE_count` asserts `passed > 100` and says why: *"This
+suite is an order of magnitude larger than that, so the run behind the line was not the
+whole suite."* It is right. So that id is red at this revision whether the line is
+published or withheld — it is FT1 limb two either way, because `suite_count.py` measures a
+clean worktree AT a commit and the line naming a sha cannot be inside that sha — and while
+`h5py` is blocked there is no third option. **It is listed in §9a's trace as a red with its
+cause named, not waived.**
+
+The line is published as generated rather than withheld, because R497's rule is that a
+reader cannot otherwise tell a green tree from a green subset, and the excluded set's
+`327 passed, 9 failed, 1 skipped` is a real measurement of the three report-parametrised
+files at `c874cc5`. The nine are the state-(2) boundary set plus the `R1268->12` pointer
+this revision repairs — all of which this revision's own commits clear, which is why they
+are listed and not summarised.
+
+### A3b. The owed run at `5901738`
 
 The closure artifact routed this here in those words: *"a count taken at `5901738` cannot
 be written into `5901738`"*, which is CZ1's own second clause for a closed report. Three
