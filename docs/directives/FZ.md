@@ -1483,4 +1483,58 @@ closing one. It is wrong only about position, and the docstring now states that 
 *The residual, named rather than closed:* a later reader of the identifier alone still gets
 the refuted mechanism. If the corpus references are ever retired by the reviewer, the rename
 becomes free and should be taken.
+**SR-87: SR-86's CONCLUSION STANDS AND ITS REASON IS REPLACED — nine sealed citations, not
+two editable ones. The residual is STRUCK.**
+*Ruling applied:* FZ rule 5 -- a self-found defect is fixed with a named test row -- read
+with FZ rule 7, and applied to SR-86 itself.
+*Why:* SR-86 declined the rename of `_newest_verdict_closes` because two files under
+`tests/corpus/` cite the identifier and the corpus is the reviewer's tree. **That was a
+census of two sites out of eleven.** The reviewer retired those two citations -- correctly,
+since a corpus entry describes a shape and not an identifier, and they were the editable
+ones -- and then censused the whole tree before claiming the rename had become free.
+Measured, mine and the reviewer's independently:
+
+    cmd  grep -rc "_newest_verdict_closes" docs/reviews/ | grep -v ":0"
+    out  docs/reviews/F6b/step-1.md:2
+         docs/reviews/R2/step-0.md:5
+         docs/reviews/R2/step-1.md:2        -- NINE across THREE verdict files
+
+A verdict file accumulates and is never rewritten (DX2: "each round is added and no prior
+round is rewritten or removed"), in the one directory NEITHER party may edit. So the nine
+are a strictly stronger constraint than the two SR-86 named: the two were retirable and the
+nine are retirable by nobody. **SR-86's conclusion -- keep the name, let the docstring carry
+the correction -- is right. Its reason was wrong, and its residual, "if the corpus references
+are ever retired, the rename becomes free and should be taken", is struck: they were retired
+and it did not become free.**
+*The reusable half, and it is the third instance in one family:* R1301 was a census that
+found three sites of six; R1302 was under-scoped from a grep whose own output already showed
+the wider case; SR-86 named two citation sites of eleven. **All three are the same recorded
+shape -- the collection the check inspects cannot contain what it is looking for -- and two
+of the three were committed in the round that wrote up the first.** The repair in every case
+was to widen the check, not to resolve to be careful.
+
+**SR-88: THE R1288 ESCALATION IS WITHDRAWN, AND FZ RULE 7 IS WHY.**
+*Ruling applied:* FZ rule 7 -- ambiguous wording is resolved toward existing conventions,
+and applied WITHOUT asking.
+*Why:* The closure artifact asked Xabier to choose between comparing the declared `hsp_tag`
+against an authority and publishing the authority instead, on two grounds: that any
+normalisation across the shapes would be "a convention invented to make a test pass", and
+that `hsp_tag` is "compared on neither path". **Both were false at a named, reviewed,
+on-the-ladder site** (R1307). `tests/verification/rung4/test_f4_g41_dynamic.py:295` asserts
+`recorded.split()[0] == HSP_TAG` and its own comment documents the rule -- "the PIN is
+matched as a prefix and the directory is reported" -- reviewed at
+`docs/reviews/F4/step-3.md:148-163`. And `data/platform/buoy_centers_ref.json:7`, written
+from `hsp_pin.HSP_TAG` by `scripts/export_buoy_centers_ref.py:209`, is reading 2 already in
+force; `results/F6/floatfea_results_report.md:89-90` publishes the pin and the provenance
+tag as two labelled facts. **With the convention named there is no ambiguity for a ruling to
+settle**, and the two readings are not even exclusive: reading 1 is the comparison, reading
+2 is what the field publishes, and this repository already does both in different files.
+*What remains, and it is not an escalation:* step 2 compares under the shipped `split()[0]`
+rule, publishes the authority in `results/F6`'s two-label shape, re-baselines the three R1
+artifacts with the written reason `CLAUDE.md` asks for, and fixes the two shipped
+configurations whose `floatsim.tag` carries a PROSE POINTER in a field named `tag` -- which
+is the actual defect the shapes were evidence of. No engineering number moves.
+*The reusable half:* **an escalation is a claim about the repository and takes a triple like
+any other.** The two sentences this one rested on were the only two in that section nobody
+had run a command against, and they were the two that reached Xabier.
 

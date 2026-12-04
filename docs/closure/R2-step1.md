@@ -844,6 +844,31 @@ sweep reporting a phantom it cannot fix. The name is also right about WHICH verd
 allows one line, so the verdict carrying it is the closing one. It is wrong only about
 position, and the docstring now says so in full.
 
+**And the review of `cab2426` HELD on one blocking finding and added four rows, R1307–R1311.**
+The HOLD covers **R1307 only** and it is answered above: the R1288 escalation rested on two
+statements that one `git grep` refutes, and both are withdrawn with the shipped convention
+named. **The escalation is withdrawn under FZ rule 7.**
+
+| item | the subject, in one line | disposition |
+|---|---|---|
+| **R1307** | this artifact's R1288 section escalated a choice to Xabier on two statements one `git grep` refutes — the normalisation is shipped at `test_f4_g41_dynamic.py:295`, reviewed, and live; and reading 2 is already in force at `buoy_centers_ref.json:7` | **BLOCKING, answered above.** Both sentences withdrawn, the census row restated under the `deck` row's own domain, the fourth shape named, and **the escalation withdrawn under FZ rule 7** with the reason stated |
+| **R1308** | the new test's needle `grep -n "unreadable" tests/` **cannot fail** — no `-r`, so `grep` exits 2 — and the commit message's `-r` version reported "(empty)" where there are **16 lines in 8 files** | **fixed**: the needle is now `grep -rn "unreadable_lines" tests/ --include=*.py`, which is `0` at `d31eb38`, and both wrong spellings are recorded beside it. The conclusion was right and both spellings of its evidence were wrong |
+| **R1309** | the accounting message's explanatory clause names the mechanism that fired in **3 of 7** reachable shapes; `canonical()` also lower-cases and the message never says so | **ledger.** FR1's first non-blocking class verbatim — the outcome is right and the message's explanation is narrower than its headline |
+| **R1310** | the R1306 identity row evaluates `2 + 0 + 0 == 2`: `_satisfied_lock` is two pin lines with no editable, comment, blank or unreadable, so the row passes with `editables()` ablated | **ledger**, and it is the sharper version of R1306: the identity is asserted on a fixture that exercises one of its three terms |
+| **R1311** | `-e numpy==9.9.9` proceeds — the only cell in 32 where a `name==version` text reaches the reader and is neither compared nor refused | **ledger.** Invalid pip, so no generator emits it |
+
+**R1309 AND R1310 ARE THE SAME DEFECT AS R1306 AND I SHOULD SAY SO RATHER THAN LIST THEM.**
+R1306 was "the figure is unverifiable here"; I answered it with an identity asserted on a
+fixture that exercises one term of three, and wrote a message whose explanation covers three
+of seven shapes. **Both answers were narrower than the thing they answered** — which is the
+same shape as R1301, R1302, SR-86 and R1307, now five deep in one family and three of the
+five mine. The repair is the same every time: widen the check.
+
+**R1306's figure is still owed** from the machine that holds `HSP-runs`, and the reviewer
+owes a whole-suite `pytest -q` at `cab2426` which it started, abandoned at 8% after ~35
+minutes to commit its corpus, and **explicitly declined to substitute the FV1 selection
+for**. Both are recorded as owed rather than as answered.
+
 **And four things that are not verdict findings and still carry:**
 
 | item | what it is | where it goes |
@@ -879,24 +904,78 @@ judge  **A FIELD CALLED `hsp_tag` IN THREE PUBLISHED DELIVERABLES CONTAINS A POI
        these member forces reads a sentence telling them to go and look somewhere else.
        It is honest, which is why R1288 says today's figures are not wrong, and it is not
        a tag.
-       **And it is why a naive comparison cannot be the repair.** `==` against either
-       authority refuses the SHIPPED configuration on its first line, so the tool stops
-       working; and `tag: "floatfea-ref-1"`, which is the right answer, is refused against
-       the sidecar's `'floatfea-ref-1  (HSP-runs)'`. Any normalisation reconciling the
-       three is a convention invented to make a test pass, which `CLAUDE.md` forbids by
-       name.
+       **AND THE HALF OF THIS JUDGEMENT THAT SAID A COMPARISON CANNOT BE THE REPAIR WAS
+       FALSE. IT IS WITHDRAWN (R1307).** It read: *"Any normalisation reconciling the three
+       is a convention invented to make a test pass, which `CLAUDE.md` forbids by name."*
+       **The normalisation is shipped, live, reviewed and on the ladder**, eleven lines
+       above the `deck` loop whose answer this same census quotes:
 ```
 
-**So R1288's two readings are not equal and the second looks right — and it is not mine to
-take.** The `Closed when` offers (1) compare the declaration against an authority and
-refuse a disagreement, or (2) publish the AUTHORITY instead of the declaration, "one line,
-but it is a change to a published deliverable's content and goes through the plan".
-Reading 1 needs a normalisation across three shapes and has nothing to compare when the
-declaration is a prose pointer. Reading 2 makes the shapes irrelevant and is **the only one
-that fixes what is published today**, because reading 1 leaves `hsp_tag` carrying a pointer
-to documentation on every artifact and merely stops it being replaced by a wrong tag.
-FZ's escalation list names "two defensible readings that give different published numbers
-with no convention or test to pick one"; this is that, with content rather than numbers.
+```
+claim  the normalisation this section said would have to be invented already exists
+cmd    sed -n '288,300p' tests/verification/rung4/test_f4_g41_dynamic.py
+out    # ... so the PIN is matched as a prefix and the directory is reported.
+       from floatfea.hsp_pin import HSP_TAG
+       recorded = str(declared.get("hsp_tag", ""))
+       assert recorded, "the provenance records no `hsp_tag`; EX0(a) requires it."
+       assert recorded.split()[0] == HSP_TAG, (
+rule   `docs/reviews/F4/step-3.md:148-163` already measured it -- four injected states
+       refusing, the clean tree passing -- and ruled "IT IS NOT A PREFIX MATCH AND THAT IS
+       WHY IT WORKS ... the code is right ... R731's condition is discharged"
+judge  **`recorded.split()[0] == HSP_TAG` IS the rule, it is documented at its own site,
+       and it is live** -- running that test at `cab2426` fails at `:321` on the escalated
+       staleness blobs, which means `:295` executed and passed. So the three shapes DO
+       reconcile, by a convention this repository adopted and reviewed before R2 began.
+       **The surviving half of the withdrawn sentence stands alone and is the true part**:
+       a declaration that is a PROSE POINTER has nothing to compare, because
+       `'(pinned'.split()[0]` is not a tag under any rule. That is a defect in the two
+       shipped configurations, not an obstacle to the comparison.
+```
+
+```
+claim  and reading 2 is already in force too, in a fourth shape this census missed
+cmd    sed -n '1,10p' data/platform/buoy_centers_ref.json ;
+       sed -n '205,212p' scripts/export_buoy_centers_ref.py
+out    "hsp_tag": "floatfea-ref-1"                      <- the shipped data file
+       "hsp_tag": hsp_pin.HSP_TAG,                      <- its writer, from the AUTHORITY
+rule   FZ rule 7 -- ambiguous wording is resolved toward EXISTING CONVENTIONS, and applied
+       without asking
+judge  **FOUR SHAPES, NOT THREE, AND THE FOURTH IS THE ANSWER.**
+       `data/platform/buoy_centers_ref.json:7` -- a shipped data file and the input to
+       EB6's label-provenance gate -- carries `hsp_tag` written from `hsp_pin.HSP_TAG`,
+       which is reading 2, in force, with its reason at `export_buoy_centers_ref.py:80`.
+       Together with `results/F6/floatfea_results_report.md:89-90`, which publishes the pin
+       and the provenance tag as two labelled facts, that is **two independent sites already
+       doing what this section asked Xabier to authorise.**
+```
+
+**SO THE ESCALATION IS WITHDRAWN, AND THE REASON IS FZ RULE 7 RATHER THAN A CHANGE OF
+MIND.** The section asked Xabier to choose between two readings on the grounds that reading
+1 was unavailable and `hsp_tag` was compared nowhere. **Both grounds were false at a named,
+reviewed, on-the-ladder site**, and with the convention named there is no ambiguity left for
+a ruling to settle: FZ rule 7 resolves toward the existing convention and says to apply it
+without asking. **The two readings are also not exclusive** — reading 1 is the comparison
+and reading 2 is what the field publishes, and this repository already does both, in
+different files.
+
+**What step 2 therefore does, with no ruling needed:** compare the declared tag against the
+authority under `split()[0]`, the shipped rule, refusing before the engine is invoked on the
+export path and before any artifact is written on the run path; publish the authority
+alongside, in `results/F6`'s two-label shape; and **fix the two shipped configurations,
+whose `floatsim.tag` carries a prose pointer in a field named `tag`** — which is the actual
+defect the three shapes were evidence of. The three R1 artifacts' content moves and two
+regression modules read them, so the golden re-baseline carries a written reason;
+`CLAUDE.md` asks for that reason, not for a ruling.
+
+**And this is the fourth narrow census in one family, the worst of the four, and mine.** Its
+`cmd` says "on the export path and on the run path" — and the `deck` row two entries above
+is filled from OUTSIDE that domain, "HELD by rung 4's staleness gate", from the same test
+function whose line `:295` answers `hsp_tag`. **The domain was applied to one row and not to
+its neighbour, and the row it was applied to is the one that produced an escalation.**
+`grep -n "split()\[0\]\|R731" docs/closure/R2-step1.md` was empty while this artifact named
+that very test three times. The census row is restated below under the domain the `deck` row
+uses.
+
 
 **And the axis is BOUNDED, which is what makes the repair finite.**
 
@@ -916,9 +995,19 @@ out    froude_lambda  authority the engine's own `lambda`
                       PARTIAL -- the artifact publishes the real window separately, which
                       is why the reviewer put it in the ledger and not in R1288
        hsp_tag        authority `hsp_pin.HSP_TAG`, and the sidecar's own `hsp_tag`
-                      COMPARED ON NEITHER PATH                    <== R1288
+                      **COMPARED, under the SAME DOMAIN the `deck` row above uses**:
+                      `tests/verification/rung4/test_f4_g41_dynamic.py:295` asserts
+                      `recorded.split()[0] == HSP_TAG` on the SIDECAR's value, reviewed at
+                      `docs/reviews/F4/step-3.md:148-163` and live on the ladder.
+                      NOT compared on the export path, NOT compared on the run path, and
+                      the DECLARED value is compared nowhere at all -- which is R1288, and
+                      is narrower than "compared on neither path" (R1307)
        the other ten  no authority: they ARE the declaration, correctly
-judge  **`froude_lambda` is the template, `hsp_tag` is the gap, and there is no third.**
+judge  **`froude_lambda` is the template, the DECLARED `hsp_tag` is the gap, and there is
+       no third.** The row above said "compared on neither path" and the authority IS
+       compared -- at rung 4, against the sidecar, under the shipped `split()[0]` rule.
+       What is compared nowhere is the value the CONFIGURATION declares, which is the
+       field that reaches the three artifacts.
        R1288 looks like the start of a sweep and it is the end of one, which is worth
        knowing before the repair is written. The repair's POSITION is therefore already
        decided by the neighbour -- refuse before the engine is invoked on the export path,
@@ -937,6 +1026,130 @@ judge  **`froude_lambda` is the template, `hsp_tag` is the gap, and there is no 
        modified one, and the two findings have to be repaired in the same step or the
        authority is weaker than the comparison implies.
 ```
+
+## CZ1 (i)–(iv) for `80763e2`, the artifact commit — complete
+
+*Drafted while the review of `cab2426` is open, so nothing is committed. CZ1 sends these
+four outputs to step 2's first report's `Carried` once the step report is sealed; they are
+recorded here so they are not lost between commits.*
+
+**(i)** the commit exists: `80763e2`, `docs/closure/R2-step1.md` plus four prose files.
+
+**(ii)** at that commit, in a clean detached worktree, nothing else running:
+
+```
+cmd    git worktree add --detach <tmp> 80763e2 ; git status --porcelain   (0 lines)
+       .venv/Scripts/python.exe -m pytest -q -p no:randomly
+       then ruff / black --check / mypy floatfea
+out    10 failed, 4378 passed, 2 warnings in 3627.30s (1:00:27)
+       All checks passed! / 168 files would be left unchanged / no issues in 46 source files
+```
+
+**ALL TEN BY NAME, matched per id (EG3 i): two escalated, one FT1 limb two, seven
+inheriting from that one.**
+
+* `test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree` — R1223, escalated
+* `test_the_npz_is_NOT_STALE_against_the_code_that_generated_it` — R1225, escalated
+* `test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW` — FT1 limb two
+* the seven `test_the_guard_survives_the_state[…]` — each red through the one above
+
+**AND `test_the_report_carries_a_WHOLE_SUITE_count` IS GONE FROM THE LIST**, which is the
+prediction this artifact was written to test: eleven reds at `fe2c56c`, ten here, and the
+one that cleared is the one the artifact carries the line for. **The skip cleared with it**
+— `fe2c56c` had `1 skipped` because `test_a_RED_suite_is_named_in_the_report` abstains with
+no count in the record; with the line present that guard RUNS and passes, 11 named against
+the line's 11 failed.
+
+**And the collected total moved, which is R861 and not drift.**
+
+```
+claim  the suite got four ids larger because the artifact is PARAMETRISED OVER
+cmd    the two whole-suite lines, totalled
+out    at fe2c56c   11 failed + 4372 passed + 1 skipped = 4384
+       at 80763e2   10 failed + 4378 passed + 0 skipped = 4388
+       CI's rung 3  329 collected at fe2c56c -> 333 at 80763e2
+judge  **The baseline is a function of what the record says** — R861's sentence, which it
+       wrote about the reviewer's own verdicts and which applies to the artifact the same
+       way. Guards parametrised over the carried rows and the named sites gain ids when
+       rows are added, so a prose-only commit moves a collected count. Recorded because
+       "the suite grew by four and nothing added a test" is the kind of unexplained
+       figure that gets explained wrongly later.
+```
+
+**(iii)** pushed, and CI run **47293693316** is at `80763e2`'s own sha:
+
+```
+out    lint, unit and guards        FAILURE, 21 steps
+         actionlint, ruff, black --check, mypy    success
+         unit tests                              success
+         guards and meta-tests                   RAN -- 8 failed, 1250 passed
+       the verification ladder      FAILURE
+         rung 1  1276 collected, 0 failed      rung 2    66 collected, 0 failed
+         rung 3   333 collected, 0 failed      rung 5    87 collected, 0 failed
+         rung 6   482 collected, 1 failed  ->  test_R756...
+         rung 4   345 collected, 1 failed  ->  test_the_npz_is_NOT_STALE...
+       CI determinism (both legs)   SKIPPED -- unavailable, NOT green (CK2)
+judge  **`guards and meta-tests` was SEEN TO RUN rather than skipped behind an earlier red**,
+       which is the one question CZ1 (iii) exists for. Its eight are the CI table plus the
+       seven planted states, and **each planted state prints `1 failed, 264 passed`** — one
+       inner id, the CI-table red — so the inheritance account holds on a machine I do not
+       control, and it matches my local trace exactly.
+       **CI's eight are `fe2c56c`'s nine minus the whole-suite guard**: independent
+       confirmation that the artifact cleared it, from the other side.
+```
+
+**(iv)** every red is answered: two are the open escalation and are Xabier's, one is FT1
+limb two and no commit can satisfy it before it is pushed, seven inherit from that one.
+**No red is outside that set, so there is no FF0 item here.**
+
+## And CZ1 (iv) is OPEN for `d31eb38`, `4756ac1` and `cab2426` — on a condition, not a hope
+
+The EQ0 reviewer of `d31eb38` left a forward condition rather than an expectation, which is
+the part that makes it checkable:
+
+> the expectation from the concluded run at `fe2c56c` is rungs 4 and 6 red (R1223/R1225,
+> escalated) and rung 5 green. **If rung 5 comes back red, or if 4 or 6 comes back red
+> naming anything other than `test_the_npz_is_NOT_STALE…` and `test_R756`, that is a red
+> which FAILS the FS1/FT1 predicate — CZ1 (iv), not a boundary red.**
+
+```
+claim  the three ladders are not concluded, so the condition cannot be taken yet
+cmd    gh run view <the run at each sha> --jq the ladder job's status/conclusion
+out    d31eb38  run 47295302006   ladder in_progress
+       4756ac1  run 47300213066   ladder in_progress
+       cab2426  run 47301593988   ladder in_progress
+judge  Three runs queued behind one another and rung 6 alone was ~40 min at `fe2c56c`.
+       **Recorded as NOT CONCLUDED — which is not a pass**, and the condition is taken when
+       they finish, per rung and per id rather than per job conclusion.
+       The only concluded ladders in this closure are `fe2c56c` and `80763e2`, and both
+       are rungs 1/2/3/5 green with 4 and 6 red naming exactly the two escalated ids.
+```
+
+## The loop's own measurement, which two reviewers reached independently
+
+Fifteen ledger rows across the two EQ0 rounds on `fe2c56c` and `d31eb38`. **Every one was
+ruled non-blocking and the FR1 sentence could be written for none.** The EQ0 reviewer's own
+summary, in its words:
+
+> the code was right both times, and what I found was that very little of it was held in
+> place. That is a real finding about the apparatus and a weak one about the product.
+> **R1288 is the item in this milestone that can put a wrong number in front of someone** —
+> a declared `hsp_tag` emitted and never consulted against `HSP_TAG`, which is FR1's second
+> head exactly — and it has outranked everything I wrote in both rounds.
+
+It also made the one call that could have gone the other way and made it the hard way:
+R1294 was the only behaviour change in production code, and it spent the round trying to
+make the new refusal produce a wrong outcome — 22 curated lock forms plus **30 000 random
+ones** — and found it refuses **iff** two pin lines fold to one PEP 503 key, with zero
+legitimate forms refused and the surplus branch unreachable. The residual, R1306, would
+refuse LOUDLY on the first invocation. *Loud is the entire difference.*
+
+**And it under-scoped R1302 in its own round, which it recorded rather than absorbing:** its
+grep returned nothing at all for `unreadable_lines` in `tests/`, and the row went out about
+the new accounting refusal only — so the signal that R1281's refusal was equally unheld was
+in its own output and the carry is what failed. That is R1301's narrow-census defect, in the
+same round that wrote R1301, in its own text. Recorded here in its version rather than mine,
+because the failure was the carry and not the finding.
 
 ## What is escalated, and it is the substance of this step
 

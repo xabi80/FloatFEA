@@ -282,12 +282,21 @@ def test_an_interpreter_that_SATISFIES_the_lock_passes_and_returns_the_pins(
 def test_a_LOCK_LINE_THIS_READER_CANNOT_READ_refuses(tmp_path: Path) -> None:
     """R1302, and it covers R1281's refusal as well as R1294's accounting.
 
-    **BOTH REFUSALS SHIPPED WITH NO TEST.** `grep -n "unreadable" tests/` found nothing at
-    all: `unreadable_lines` and its refusal landed in `fe2c56c` answering R1281, the
-    accounting landed in `d31eb38` answering R1294, and neither had a row. That is the
-    fifth instance of the defect those two commits fixed four of -- a repair that is right
-    and that nothing holds in place -- so the two are held here together rather than the
-    newer one alone.
+    **BOTH REFUSALS SHIPPED WITH NO TEST**, and the needle that shows it is
+    `grep -rn "unreadable_lines" tests/ --include=*.py`, which is **0 at `d31eb38`**.
+    `unreadable_lines` and its refusal landed in `fe2c56c` answering R1281, the accounting
+    landed in `d31eb38` answering R1294, and neither had a row. That is the fifth instance
+    of the defect those two commits fixed four of -- a repair that is right and that
+    nothing holds in place -- so the two are held here together rather than the newer one
+    alone.
+
+    **THIS SENTENCE CARRIED A NEEDLE THAT COULD NOT FAIL (R1308).** It read
+    `grep -n "unreadable" tests/` -- no `-r`, so `grep` answers
+    `grep: tests/: Is a directory` and exits 2, which is CW0's "a triple whose command
+    cannot fail is not a triple" exactly. And the wider needle WITH `-r` is not empty
+    either: `grep -rn "unreadable" tests/` is **16 lines in 8 files at `d31eb38`**, so the
+    commit message that reported it as "(empty)" was false. The conclusion was right and
+    both spellings of the evidence were wrong.
 
     Each form is a line a real generator emits. They are refused because this reader cannot
     read them, NOT because they are illegitimate: a pin in a form the reader does not know

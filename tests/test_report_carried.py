@@ -3101,13 +3101,27 @@ def _newest_verdict_closes() -> str:
     Reads the working copy, because the question is what the record SAYS and not what it
     said at some commit.
 
-    **THE NAME IS LEFT AND THAT IS A DECISION, NOT AN OVERSIGHT (R1301, SR-86).** It says
+    **THE NAME IS LEFT AND THE RENAME IS DECLINED (R1301, SR-86, SR-87).** It says
     "newest verdict" and the entry carrying the line need not be the newest -- right now
-    it is not. Two files under `tests/corpus/` name this identifier, the corpus is the
-    reviewer's and the implementer does not write there, so a rename would leave the
-    reviewer's own record citing a name that no longer resolves and its citation sweep
-    reporting a phantom. The name is also right about WHICH VERDICT: FK1 allows one line,
-    so the verdict that carries it is the closing one. It is wrong only about position.
+    it is not.
+
+    **SR-86's FIRST REASON WAS A NARROW CENSUS OF MY OWN: two citation sites of eleven.**
+    It named the two files under the reviewer's corpus that cite this identifier. The
+    reviewer then RETIRED those two -- so that premise is gone -- and censused the whole
+    tree before claiming the rename had become free. `grep -rc "_newest_verdict_closes"
+    docs/reviews/` is **nine citations across three verdict files** (`F6b/step-1.md` 2,
+    `R2/step-0.md` 5, `R2/step-1.md` 2), in the one directory NEITHER party may edit and
+    which accumulates without rewriting (DX2).
+
+    **AND THE SETTLING REASON IS THE REVIEWER'S, NOT THE COUNT: a record rewritten to
+    track a later rename stops being a record of what was measured.** That holds however
+    many citations there are, which is why it settles the question and the count does not.
+    SR-86's recorded residual -- "if the corpus references are ever retired, the rename
+    becomes free and should be taken" -- is STRUCK: they were retired and it did not.
+
+    The name is also right about WHICH VERDICT: FK1 allows one `Closes:` line, so the
+    verdict carrying it is the closing one. It is wrong only about position, and a name
+    cannot carry a qualification -- which is why this docstring does.
     """
     try:
         text = VERDICT.read_text(encoding="utf-8", errors="replace")
