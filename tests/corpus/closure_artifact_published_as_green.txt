@@ -105,15 +105,28 @@ CZ1's four outputs placed in the artifact while the router reads the report, so 
 #   Reader B -- the `Closes:` line reader in `tests/test_report_carried.py`,
 #   the one `_closure_path()` calls -- was documented as "the `Closes:` line of
 #   the NEWEST entry" and is implemented as `_CLOSES.search(whole_file)`, the
-#   FIRST line anywhere.
-#   NAMED BY ROLE AND FILE RATHER THAN BY IDENTIFIER, RETIRED BY THE REVIEWER
-#   SO THAT SR-86's RENAME IS FREE. A corpus entry describes a SHAPE; an
-#   identifier in one is a dependency this directory has no business imposing
-#   on the code it measures. The surface, the reach and the measurement below
-#   are unchanged -- only the name is gone. The documentation half of the
-#   sentence was corrected by R1297/R1301; it is kept in the past tense here
-#   because the candidates below were measured against the tree that had it. Every FK2 test is synthetic and single-entry, so the
+#   FIRST line anywhere. Every FK2 test is synthetic and single-entry, so the
 #   accumulated case (DX2) is never exercised by any of them.
+#
+#   NAMED BY ROLE AND FILE RATHER THAN BY IDENTIFIER (SR-86/87). A corpus entry
+#   describes a SHAPE; an identifier in one is a dependency this directory has
+#   no business imposing on the code it measures, so the citation was mine to
+#   retire and not the implementer's to work around.
+#
+#   **IT DOES NOT MAKE THE RENAME FREE, WHICH IS WHAT THIS NOTE USED TO CLAIM.**
+#   That sentence was written before I censused the name and was refuted in the
+#   same session: nine citations of it sit in three verdict files under
+#   `docs/reviews/`, which accumulate and are never rewritten (DX2) and which
+#   neither party may edit. The SETTLING reason is narrower than the count --
+#   a record rewritten to track a later rename stops being a record of what was
+#   measured -- and it holds however many citations exist, where the nine do not
+#   settle anything by themselves. SR-86/87 declines the rename; the residual
+#   that said retirement would free it is struck.
+#
+#   The surface, the reach and the measurement of every candidate below are
+#   unchanged -- only the name is gone. The documentation half of the sentence
+#   above is kept in the PAST tense because the candidates were measured
+#   against the tree that still carried it; R1297/R1301 corrected it after.
 # -------------------------------------------------------------------------
 a verdict written AFTER a closing one, carrying no `Closes:` line, which inherits the closing verdict's routing because the search is over the whole file
 the same file after a SECOND increment closes in it, so the first line wins and the older closure routes the newer one's guards

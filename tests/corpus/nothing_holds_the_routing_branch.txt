@@ -12,9 +12,15 @@
 # function of `tests/test_report_carried.py` by its identifier; they now name it
 # by ROLE AND FILE -- "reader B's `Closes:` reader" -- because a corpus entry
 # describes a SHAPE, not a name, and an identifier here was a dependency this
-# directory had no business imposing on the code it measures. SR-86 declined a
-# rename on the strength of these two citations; with them gone the rename is
-# free. **No measurement, reach or verdict below was changed -- only the name.**
+# directory had no business imposing on the code it measures, so the citation was
+# mine to retire. **IT DID NOT MAKE THE RENAME FREE, WHICH IS WHAT THIS NOTE USED
+# TO CLAIM.** SR-86 had declined the rename on the strength of these two
+# citations; with them gone, nine citations of the old name remain in three
+# verdict files under `docs/reviews/`, which accumulate and are never rewritten
+# (DX2). And the settling reason is narrower than the count: a record rewritten
+# to track a later rename stops being a record of what was measured. SR-86/87
+# declines the rename and its residual is struck.
+# **No measurement, reach or verdict below was changed -- only the name.**
 #
 # A PASSING SCAN MEANS: for every line below, the single-line change named is
 # either impossible to write, or some gate in this repository goes RED when it
