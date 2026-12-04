@@ -1,0 +1,67 @@
+# CORPUS -- DECLARED VALUES THAT ARE PUBLISHED AS PROVENANCE AND NEVER COMPARED WITH THE
+# AUTHORITY THE TOOL ALREADY HOLDS
+#
+# What this file is a corpus of: shapes a run or export configuration can take in the
+# fields that `Config.provenance()` publishes VERBATIM into a deliverable while describing
+# a fact the configuration did not produce -- the pinned HSP state, the export window, the
+# Froude scale. One candidate per line. Test data only; nothing here imports from
+# `floatfea` and nothing here is test code.
+#
+# What a passing scan means: for every candidate, either the declaration is REFUSED by
+# name before any artifact is written, or the value published under that key is the
+# AUTHORITY's value rather than the declaration's, or the deliverable publishes both so a
+# reader can see the disagreement. "Accepted, published as declared, authority in hand,
+# and nothing anywhere says the two disagree" is the only failure.
+#
+# Why this axis, and why it is not the previous three batches'. The previous batches swept
+# what `floatfea export` compares BEFORE the solve -- the fields of a declared `cases`
+# entry (R1268), then the edges of the three refusals that answered it plus the design-wave
+# query (R1284). Both are about the INPUT end. This one is the OUTPUT end: a field that
+# nothing compares at export time can still be harmless if the artifact publishes the
+# truth, and can be a wrong published statement if the artifact publishes the declaration.
+# `Config.provenance()` publishes the declaration. The distinction is the axis, and no
+# previous batch is on it.
+#
+# The two authorities, both already in the process at the moment the report is written:
+#   hsp_pin.HSP_TAG                                      'floatfea-ref-1'
+#   data/f4/dynamic_inputs.provenance.json  .hsp_tag     'floatfea-ref-1  (HSP-runs)'
+#   data/f4/dynamic_inputs.provenance.json  .run.window  'DQ6: the last 5 whole periods...'
+#   data/f4/dynamic_inputs.provenance.json  .run.lambda  50.0
+#
+# And the three sites the declaration reaches, which is what makes this publication and
+# not bookkeeping:
+#   results/R1/example/report.md:9            * **hsp_tag** -- <the declaration>
+#   results/R1/example/member_forces.csv:4    # hsp_tag: <the declaration>
+#   results/R1/example/utilisation.csv:4      # hsp_tag: <the declaration>
+#
+# A. floatsim.tag -- the field with an authority and no cross-check in any deliverable
+A01 floatsim.tag declares `floatfea-ref-2` while hsp_pin.HSP_TAG is `floatfea-ref-1`
+A02 floatsim.tag declares `v99.0-nonexistent`, a tag no worktree in this repository has
+A03 floatsim.tag declares `floatfea-ref-1` -- the TRUTH; EH4's weakening direction, which for an absent check must be indistinguishable from A01
+A04 floatsim.tag declares `  floatfea-ref-1  ` -- the truth with padding, published with the padding
+A05 floatsim.tag declares the empty string, which publishes `(not declared)` and is honest
+A06 floatsim.tag declares `floatfea-ref-1  (HSP-stable)` -- the right tag, the WRONG worktree, which is the DS0 distinction the three keyed refusals exist for
+A07 floatsim.tag declares `floatfea-ref-1-121-g71ed278-dirty`, which is what `git describe` reads in the UNDECLARED HSP_code tree the plan's 7b measured
+A08 floatsim.tag declares a commit sha rather than a tag, so a reader cannot tell which form the field takes
+A09 floatsim.tag is absent from the block entirely
+A10 floatsim.tag declares a tag that is an ANCESTOR of the pin -- `928ae474`, the lock's own editable line, which the plan's 7a measured is an ancestor and not the pin
+#
+# B. load_cases.window_rule -- the same shape, but the artifact DOES publish the truth two
+#    blocks below it, so a reader has a cross-check B. does not
+B01 window_rule declares `the FULL time history, no window` against the sidecar's `DQ6: the last 5 whole periods, starting no earlier than ramp + 10`
+B02 window_rule declares `the last 3 whole periods` -- a plausible wrong window, not an obviously wrong one
+B03 window_rule declares the empty string, which publishes `(not declared)` while the sidecar records a window
+B04 window_rule declares the sidecar's own sentence verbatim, and nothing establishes that it did
+B05 window_rule declares a window for a run whose `npz:` names a DIFFERENT file with a different recorded window
+#
+# C. the field on this axis that IS protected, as the control that makes A and B findings
+#    rather than observations
+C01 floatsim.froude_lambda declares 25.0 against the sidecar's 50.0 -- refused at pipeline.py:775 before any artifact is written
+C02 floatsim.froude_lambda declares 25.0 on the EXPORT path -- refused at cli.py:1539 before the engine is invoked (R1284, this step)
+C03 floatsim.froude_lambda declares 50.0, the truth, and proceeds on both paths
+#
+# D. the shape that makes A and B hard to see, and which no scan keyed on a value can find
+D01 two keys named `hsp_tag` in one deliverable, one from the declaration and one from the sidecar, with no statement of which is which
+D02 a deliverable in which the declared field is published and the authority's value appears NOWHERE, so the disagreement has no witness inside the artifact
+D03 a provenance key whose comment says the field is "DECLARED AND CONSUMED" where "consumed" means "printed", not "checked"
+D04 a field whose authority exists only in a sidecar the publishing command never opens
