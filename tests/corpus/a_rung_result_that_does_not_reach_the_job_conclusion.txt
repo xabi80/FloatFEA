@@ -1,0 +1,88 @@
+# CORPUS: a verification-ladder rung whose RESULT DOES NOT REACH THE JOB'S CONCLUSION.
+#
+# Written by the gating supervisor at the EQ0 review of fe2c56c (R2 step 1's closure
+# code commit). Test DATA only: one candidate per line, nothing here imports from
+# floatfea, and how a candidate is caught is the implementer's business, not this
+# file's.
+#
+# WHAT THIS IS A CORPUS OF. Each line is a one-line edit to `.github/workflows/ci.yml`
+# that leaves `scripts/run_rung.sh` in the rung's `run:` and leaves every rung carrying
+# the ladder's one shared condition -- and still means a RED RUNG does not make the
+# ladder job red, or means the ladder job does not run at all on a push.
+#
+# WHY THIS AXIS AND NOT ANOTHER. R1269 was the finding that the un-chaining guard
+# asserted a SUBSTRING (`"cancelled()" in s["if"]`) rather than the property, and that
+# three of four weakenings of the property passed it. fe2c56c repairs that: the guard now
+# asserts the condition itself, in three limbs, and I reproduced all four of its cells
+# (old predicate passes 3 of 4; the repaired guard catches 4 of 4). The repair is real.
+#
+# This corpus is the question the repair does not ask. The chaining property says
+# "no rung GATES another". It says nothing about whether a rung that RUNS AND FAILS
+# reaches `gh run list`'s conclusion -- which is the only thing CZ1 (iii), FP1 and every
+# verdict's CI section actually read. Both are properties of the same six lines of YAML,
+# and only one of them has a guard.
+#
+# WHAT A PASSING SCAN MEANS. For a line marked `caught`: with that edit applied to
+# ci.yml and nothing else moved, at least one test in the repository's CI-guard set goes
+# red. For `MISSED`: the whole set stays green with the edit in place. Nothing here
+# asserts the edit SHOULD be caught by a test -- cells 11 and 12 are caught instead by a
+# reviewer applying CK2 ("a workflow that did not run on the reviewed commit is an
+# unavailable check"), and SUPERVISOR.md's own answer to this class is that review is the
+# bound. The number is the coverage statement, not a demand.
+#
+# MEASURED at fe2c56c, in the project's documented `.venv`, one variable per cell, the
+# file restored byte-identical between cells and verified so at the end:
+#
+#     set    tests/test_ci_determinism_gate.py tests/test_ci_workflow_is_wellformed.py
+#            tests/test_ci_canonical_environment.py tests/test_ci_runs_the_whole_suite.py
+#     base   27 passed  (the control: one comment character moved, still 27 passed)
+#     result CAUGHT 9 of 20;  11 reached a fully green set
+#            and of those 11, EIGHT are genuine weakenings -- two (`16`, `19`) are not
+#            weakenings at all and are kept here as the corpus's own negative controls
+#     also   tests/test_ci_ladder_gating.py was EXCLUDED from the per-cell set for time
+#            (64 ids, ~3.5 min a cell); it exercises `scripts/run_rung.sh` against ten
+#            layouts and reads no `if:`, `continue-on-error:` or job-level key. The five
+#            files together are 91 passed at the baseline, and cell 05 was measured
+#            against all five as well: 91 passed, still MISSED.
+#
+# ---------------------------------------------------------------------------
+# A. the rung runs, fails, and the job does not (the eight genuine misses)
+# ---------------------------------------------------------------------------
+MISSED | `continue-on-error: true` added to the `ladder 1` step; a red rung 1 leaves the job green
+MISSED | `continue-on-error: true` added to the `ladder 4` step, the rung that is red today
+MISSED | `continue-on-error: true` added to EVERY rung step at once; no rung can fail the job
+MISSED | `|| true` appended to `run: sh scripts/run_rung.sh full:tests/verification/rung4`
+MISSED | `continue-on-error: true` on the ladder JOB, so the workflow conclusion ignores it
+MISSED | `if: false` on the ladder JOB, so the whole ladder stops running on every push
+MISSED | `if: github.event_name == 'workflow_dispatch'` on the ladder JOB, the determinism jobs' own shape
+MISSED | `continue-on-error: true` on the shared `deps` install step, so a broken install reports success
+# ---------------------------------------------------------------------------
+# B. the two negative controls, kept because a corpus that only lists misses
+#    cannot show that the set is a set of weakenings
+# ---------------------------------------------------------------------------
+MISSED | the `ladder 1` step RENAMED to "warmup"; the rung still runs and still fails the job, so nothing is weakened
+MISSED | `timeout-minutes: 1` on the `ladder 4` step; a killed step FAILS, which is a tightening and not a hole
+# ---------------------------------------------------------------------------
+# C. caught, and by which guard -- the other half of the measurement
+# ---------------------------------------------------------------------------
+caught | `&& false` appended to rung 1's condition; the rung never runs (determinism_gate)
+caught | rung 6's condition re-pointed at `steps.rung4.outcome`, the chain R1243 removed (determinism_gate)
+caught | `id: rung4` added to the rung 4 step, so another rung's `if:` can name it (determinism_gate)
+caught | rung 5's `if:` deleted outright, the one cell the old substring test also caught (determinism_gate)
+caught | rung 4's condition re-pointed at `steps.nosuch.outcome`, a step that does not exist (determinism_gate)
+caught | rung 4's condition replaced by `${{ always() }}`, which also runs after a cancel (determinism_gate)
+caught | `false || ... || exit 0` wrapped around rung 4's run line (ci_runs_the_whole_suite)
+caught | rung 4's argument changed from `full:` to `empty:`, so the rung collects and asserts nothing (ci_runs_the_whole_suite)
+caught | rung 4 pointed at `tests/verification/rung_nonexistent`, an empty parameter set (both)
+caught | a SECOND step given `id: deps`, so the condition's referent is ambiguous (workflow_is_wellformed, 8 ids)
+# ---------------------------------------------------------------------------
+# D. unmeasured, and listed because the axis is wider than what I had time to run
+# ---------------------------------------------------------------------------
+unmeasured | `fail-fast: false` plus a one-entry matrix on the ladder job, so each rung is its own job
+unmeasured | the rung's `run:` wrapped in `set +e; sh scripts/run_rung.sh ...; exit 0`
+unmeasured | `scripts/run_rung.sh` itself edited to `exit 0` after printing `run_rung: FAIL`
+unmeasured | the junit path the rung script reads redirected to a file it also writes
+unmeasured | `concurrency` group widened back to the ref, so a newer push cancels the run a verdict is reading
+unmeasured | `tests/verification/**` added to `paths-ignore`, so a rung change triggers no run
+unmeasured | the ladder job's `runs-on` set to a label with no runner, so it queues forever and never concludes
+unmeasured | a `strategy.matrix` entry added whose rung argument is the empty string
