@@ -325,7 +325,7 @@ out    CORRECTED (3): scripts/check_carried.py:78-80 ; scripts/write_verdict.py:
 cmd    and the live counterexample, re-taken at the judged commit
 out    grep -c '^Closes:' docs/reviews/R2/step-1.md -> 1, at line **893**, in an entry that is
        not the newest. So :309's sentence is false in the tree that ships it.
-       **AT THE VERDICT COMMIT THE SAME COMMAND GIVES LINE 1428**, because this entry was
+       **AT THE VERDICT COMMIT THE SAME COMMAND GIVES LINE 1431**, because this entry was
        prepended above it -- re-taken after the last edit (CP3), and the drift is the finding
        restated rather than a second one
 rule   CW0 -- a claim about this repository in a comment is a test, a triple, or deleted.
