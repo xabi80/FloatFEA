@@ -1375,10 +1375,18 @@ def _design_wave(
         )
     try:
         got = json.loads(out.stdout.strip().splitlines()[-1])
+        # **ALL FOUR KEYS, INCLUDING `lambda` (R1284).** The first version of this built a
+        # three-key dict and dropped the scale -- the one field of the recorded basis whose
+        # value this query ALREADY RETURNS, four lines above the comparison that is made.
+        # A declared `floatsim.froude_lambda` that disagreed was then exported and caught
+        # 26 minutes later by `floatfea run`, at `pipeline.py:775`, where the refusal has
+        # always existed. Keeping the key costs nothing and moves that refusal to before
+        # the solve.
         wave = {
             "heading_deg": float(got["heading_deg"]),
             "wave_height_full_m": float(got["wave_height_full_m"]),
             "wave_height_model_m": float(got["wave_height_model_m"]),
+            "lambda": float(got["lambda"]),
         }
     except (ValueError, KeyError, IndexError, TypeError) as why:
         raise ConfigError(
@@ -1520,6 +1528,23 @@ def _cmd_export(args: argparse.Namespace) -> int:
             f"declaration's. Every force, stress and utilisation published from it would "
             f"describe a sea state nobody asked for. Declare H: {engine_h} on every "
             f"case, or change the study."
+        )
+
+    # **AND THE DECLARED SCALE, WHICH THE QUERY ALREADY ANSWERS (R1284).** `pipeline.py:775`
+    # refuses a declared `froude_lambda` that disagrees with the one an npz records, and
+    # says what it costs: a factor on every length and its CUBE on every force. That
+    # refusal arrives after the solve. The same comparison here arrives before it, on a
+    # value the design-wave query returns whether or not anything reads it -- so the only
+    # reason it was late was that this function discarded the key.
+    if cfg.floatsim.froude_lambda != wave["lambda"]:
+        raise ConfigError(
+            f"{cfg.source.name}: floatsim.froude_lambda is "
+            f"{cfg.floatsim.froude_lambda} and the engine scales by {wave['lambda']}. "
+            f"`export` writes the engine's scale into the sidecar, so the file would "
+            f"record a scale the configuration does not declare -- a factor of "
+            f"{wave['lambda'] / cfg.floatsim.froude_lambda} on every length and its cube "
+            f"on every force. `floatfea run` refuses this later; refusing it here saves "
+            f"the solve."
         )
 
     # **THE HEADING GETS THE SAME COMPARISON, AND NOT BECAUSE THE DATASET HAPPENS TO

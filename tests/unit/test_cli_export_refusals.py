@@ -85,6 +85,7 @@ ENGINE_WAVE: dict[str, float] = {
     "heading_deg": 0.0,
     "wave_height_full_m": 24.2,
     "wave_height_model_m": 0.484,
+    "lambda": 50.0,
 }
 
 
@@ -405,6 +406,41 @@ def test_TWO_CASES_AT_ONE_PERIOD_are_refused_rather_than_SILENTLY_COLLAPSED(
     assert "more than one case at the period(s) [20.0] s" in message
     assert "would be dropped without a message" in message
     assert spy.calls == []
+
+
+def test_a_DECLARED_SCALE_THE_ENGINE_DOES_NOT_USE_is_refused_BEFORE_the_solve(
+    tmp_path: Path,
+    no_hsp: None,
+    covered_zero: None,
+    engine_wave: None,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys,
+) -> None:
+    """R1284. `pipeline.py:775` has always refused a declared `froude_lambda` that
+    disagrees with an npz's recorded one, naming the factor and its cube on every force.
+    It arrives after the solve. The design-wave query returns `lambda` whether or not
+    anything reads it, and the first version of `_design_wave` discarded the key -- so the
+    cheapest of the four comparisons was thrown away four lines above the one that was
+    made."""
+    spy = _Spy()
+    monkeypatch.setattr(cli.subprocess, "run", spy)
+    cfg = _cfg(tmp_path, [("froude_lambda: 50.0", "froude_lambda: 25.0")], name="lam25.yaml")
+    assert cli.main(["export", str(cfg)]) == REFUSED
+    message = _refusal(capsys)
+    assert "floatsim.froude_lambda is 25.0 and the engine scales by 50.0" in message
+    assert "cube" in message
+    assert spy.calls == [], "the scale refusal must fire BEFORE the engine is invoked"
+
+
+def test_the_ENGINE_S_OWN_SCALE_PROCEEDS(
+    no_hsp: None, covered_zero: None, engine_wave: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """EH4's weakening direction for R1284's repair: the shipped configuration declares
+    `froude_lambda: 50.0`, which is the engine's own, and must still reach the engine."""
+    spy = _Spy()
+    monkeypatch.setattr(cli.subprocess, "run", spy)
+    assert cli.main(["export", str(EXPORT_CFG)]) == 0
+    assert len(spy.calls) == 1
 
 
 def test_the_design_wave_is_ASKED_OF_THE_ENGINE_and_not_carried_here(
