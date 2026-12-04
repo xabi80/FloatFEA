@@ -157,6 +157,33 @@ def parse_lock(text: str) -> dict[str, str]:
     return out
 
 
+def unreadable_lines(text: str) -> list[str]:
+    """Every non-blank, non-comment line of the lock this module cannot read.
+
+    **A LINE THE PARSER DROPS IS A PIN NOBODY IS CHECKING (R1281).** `parse_lock` keeps
+    `name==version` and `editables` keeps `-e ...`; every other line fell through both
+    with no record, so a lock that had gained a `--index-url`, a `--hash=` continuation,
+    a `name>=version` range, or a line mangled by an editor, would parse to a SMALLER pin
+    set and the check would pass on an environment that does not satisfy it. The ZERO
+    case was already guarded -- `parse_lock` returning nothing refuses, and its message
+    says "its FORMAT changed" -- and the dropped-line case is that same defect one line
+    at a time, which is the direction nothing was watching.
+
+    Measured on the pinned worktree's own lock at the commit this landed in: 40 lines,
+    39 pins, 1 editable, 0 unreadable. So the refusal this feeds is not a format this
+    repository has to tolerate; it is a format change nobody told the reader about.
+    """
+    out: list[str] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if _PIN.match(stripped) or _EDITABLE.match(line):
+            continue
+        out.append(stripped)
+    return out
+
+
 def editables(text: str) -> list[str]:
     """Every `-e ...` line of the lock, verbatim.
 
@@ -234,7 +261,27 @@ def refuse_unless_locked(lock_file: Path, *, doing: str) -> dict[str, str]:
             f"{LOCK_NAME}, so without it there is nothing to check this interpreter "
             f"against, and an unchecked environment is what FQ3 was adopted against."
         )
-    lock = parse_lock(lock_file.read_text(encoding="utf-8", errors="replace"))
+    text = lock_file.read_text(encoding="utf-8", errors="replace")
+    # **A LINE THE READER CANNOT READ IS A REFUSAL, NOT A SILENT DROP (R1281).** Before
+    # the pins are compared, because a pin set that is missing entries compares clean and
+    # the whole point of the comparison is that it is exhaustive. `CLAUDE.md`: "Never let
+    # a validation failure degrade to a warning. The reader rejects bad records."
+    unreadable = unreadable_lines(text)
+    if unreadable:
+        shown = "".join(f"  {line}\n" for line in unreadable[:8])
+        more = f"  ... and {len(unreadable) - 8} more\n" if len(unreadable) > 8 else ""
+        raise SystemExit(
+            f"REFUSED: cannot {doing} -- {lock_file} carries {len(unreadable)} line(s) "
+            f"this reader cannot read.\n"
+            f"{shown}{more}"
+            f"`parse_lock` keeps `name==version` and `editables` keeps `-e ...`. Anything "
+            f"else used to be dropped with no record, so the lock would parse to fewer "
+            f"pins than it declares and this check would pass on an environment that does "
+            f"not satisfy them. Either the line is a pin in a form this reader has to "
+            f"learn -- which is a change to `floatfea/floatsim_env.py` and a test row -- "
+            f"or the lock is not the file GJ1 means."
+        )
+    lock = parse_lock(text)
     if not lock:
         raise SystemExit(
             f"REFUSED: cannot {doing} -- {lock_file} parsed to ZERO pins.\n"

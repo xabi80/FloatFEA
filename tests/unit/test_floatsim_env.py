@@ -106,12 +106,42 @@ def test_a_key_that_is_SET_AND_WRONG_refuses_rather_than_falling_through(
 def test_a_RELATIVE_value_resolves_against_the_repo_root_not_the_cwd(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """R1219. The control is that the cwd is moved and the answer does not."""
-    monkeypatch.setenv(fse.VENV_ENV, ".venv-floatsim")
-    monkeypatch.chdir(tmp_path)
-    if not (ROOT / fse.DEFAULT_VENV).is_dir():
-        pytest.skip(f"{fse.DEFAULT_VENV} is not built here, so there is nothing to anchor")
-    assert fse.venv() == (ROOT / fse.DEFAULT_VENV).resolve()
+    """R1219. The control is that the cwd is moved and the answer does not.
+
+    **AND IT BUILDS ITS OWN ANCHOR RATHER THAN SKIPPING (R1275).** This read
+    `if not (ROOT / DEFAULT_VENV).is_dir(): pytest.skip(...)`, so it ran on a machine
+    with the locked venv built and nowhere else -- which is CI and every fresh clone, and
+    which means the R1219 regression was held by nothing in the one place R1219's own
+    repair has to survive. A test that skips where the defect would land is not covering
+    the defect.
+
+    The anchor is constructible: `_repo_root` is the single seam both readers go through,
+    so a repo root under `tmp_path` with a directory of the right NAME inside it is the
+    whole precondition. Nothing here reads the real `.venv-floatsim`, nothing is skipped,
+    and the cwd is moved to a SECOND temporary directory that also holds a decoy of the
+    same name -- so a resolution against the cwd resolves to something that exists and
+    the test still fails, rather than passing because the wrong candidate was absent.
+    """
+    repo = tmp_path / "repo"
+    (repo / fse.DEFAULT_VENV).mkdir(parents=True)
+    elsewhere = tmp_path / "elsewhere"
+    (elsewhere / fse.DEFAULT_VENV).mkdir(parents=True)
+    monkeypatch.setattr(fse, "_repo_root", lambda: repo)
+    monkeypatch.setattr(hsp_pin, "_repo_root", lambda: repo)
+    monkeypatch.setenv(fse.VENV_ENV, fse.DEFAULT_VENV)
+    monkeypatch.chdir(elsewhere)
+
+    got = fse.venv()
+    assert (
+        got == (repo / fse.DEFAULT_VENV).resolve()
+    ), f"a relative value must anchor to the repository root; got {got}"
+    assert got != (elsewhere / fse.DEFAULT_VENV).resolve(), (
+        "and the decoy beside the cwd is what makes that a measurement rather than a "
+        "coincidence of absence"
+    )
+    # AND THE SAME VALUE UNDER `require=True`, because R1214's refusal path resolves
+    # separately and a relative value must anchor there too.
+    assert fse.venv(require=True) == (repo / fse.DEFAULT_VENV).resolve()
 
 
 def test_an_UNSET_key_falls_through_to_the_default_without_refusing(

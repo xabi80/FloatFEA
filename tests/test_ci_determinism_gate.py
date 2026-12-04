@@ -23,6 +23,7 @@ never run the assertion. The controls are the shapes that must stay green.
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 import sys
 import textwrap
@@ -220,15 +221,52 @@ def test_ladder_6_is_not_gated_behind_a_rung_that_is_red_under_Q8() -> None:
     # condition, so a red rung 1 cannot take rungs 2 to 6 with it. Measured on the two
     # runs R1239's repair produced: reordering moved which rung was hidden and hid one
     # either way, `-477` tests on one ordering and `+345` on the other.
+    #
+    # **AND THE ASSERTION IS ON WHAT THE CONDITION IS, NOT ON WHAT IT CONTAINS (R1269).**
+    # It was `"cancelled()" not in s["if"]`, which is satisfied by a condition that
+    # DISABLES the rung -- `!cancelled() && false` contains `cancelled()` and never runs --
+    # and by one that re-chains it, `!cancelled() && steps.rung4.outcome == 'success'`.
+    # So the guard was named for un-chaining and tested for a substring, and every
+    # weakening of the property passed it. The three limbs below are the property itself:
+    #
+    #   (a) each rung's `if:` is the SAME condition, so none of them is special;
+    #   (b) that condition references exactly one step, and it is the shared `install`
+    #       step rather than a rung -- which is what "no rung gates another" means;
+    #   (c) no rung step carries an `id`, so no `if:` CAN name one. The chain is
+    #       unreachable by construction and this limb is what keeps it that way; adding an
+    #       id is permitted the moment the reason is written down beside this test.
     rung_steps = [
         step
         for step in yaml.safe_load(text)["jobs"]["ladder"]["steps"]
         if "run_rung.sh" in str(step.get("run", ""))
     ]
     assert len(rung_steps) >= 6, f"the ladder job runs {len(rung_steps)} rungs"
-    ungated = [str(s.get("name")) for s in rung_steps if "cancelled()" not in str(s.get("if", ""))]
-    assert not ungated, (
-        f"{ungated} run without an `if:` of their own, so a red step above them hides "
-        "them. R1239 tried to fix that by reordering and R1243 measured the cost: "
-        "choosing which rung gets hidden is not a fix, because one is hidden either way."
+    GATE = "${{ !cancelled() && steps.deps.outcome == 'success' }}"
+    conditions = {str(s.get("name")): str(s.get("if", "")) for s in rung_steps}
+    wrong = {n: c for n, c in conditions.items() if c != GATE}
+    assert not wrong, (
+        f"these rung steps do not carry the ladder's one condition: {wrong}. The condition "
+        f"must be {GATE!r} for every rung -- identical, so that no rung is special, and "
+        "dependent only on the shared install step. A substring test for `cancelled()` "
+        "passed `!cancelled() && false`, which never runs, and "
+        "`!cancelled() && steps.rung4.outcome == 'success'`, which is the chain R1243 "
+        "removed, put back (R1269). R1239 tried to fix the hiding by reordering and R1243 "
+        "measured the cost: choosing which rung gets hidden is not a fix, because one is "
+        "hidden either way."
+    )
+    referenced = {m for c in conditions.values() for m in re.findall(r"steps\.(\w+)\.", c)}
+    assert referenced == {"deps"}, (
+        f"the rung conditions reference {sorted(referenced)}; only the shared install step "
+        "may appear. A rung condition naming another step is a rung gating a rung."
+    )
+    ladder_ids = [str(s.get("id")) for s in rung_steps if s.get("id") is not None]
+    assert not ladder_ids, (
+        f"rung steps carry ids {ladder_ids}, so another rung's `if:` can now name them. "
+        "The ids are absent on purpose: it makes the chain unreachable rather than merely "
+        "absent. Adding one needs the reason written beside this test."
+    )
+    deps = [s for s in yaml.safe_load(text)["jobs"]["ladder"]["steps"] if s.get("id") == "deps"]
+    assert len(deps) == 1 and "run_rung.sh" not in str(deps[0].get("run", "")), (
+        "the one step the conditions depend on must exist and must not itself be a rung, "
+        "or the single gate every rung shares is a rung after all"
     )

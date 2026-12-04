@@ -96,21 +96,50 @@ def _carrier(verdict: Path, report: Path) -> Path:
     R1221's filter, R1240's scoping and the touched-line census.
     """
     closes = _closes(verdict)
-    m = re.fullmatch(r"(\w+)/step-?(\d+)", closes.strip()) if closes else None
+    if not closes:
+        return report
     # R1261, THE SIXTH INSTANCE: `tests/test_report_carried.py` checks that `Closes:`
     # names THIS milestone before routing -- `Closes: F7` closes another increment and
     # must not route -- and this reader did not. One predicate, two readers, diverging on
     # a second clause after they were made to agree on the first.
-    if m and m.group(1) != _active_step()[0]:
+    #
+    # **AND THE CLAUSE IS READ OFF THE SPLIT, NOT OFF THE STEP REGEX (R1265).** It used to
+    # be `if m and m.group(1) != ...`, so the milestone was only checked for a value that
+    # had already matched the STEP form -- which is why a bare `Closes: R2` fell past both
+    # arms to the step report while `cz1_record` sent the same value to the artifact. This
+    # function now has `cz1_record`'s own shape: milestone clause, then the step form, then
+    # the milestone-level fallback that `_closure_path`'s docstring has described all
+    # along -- "anything else falls back to `docs/closure/<MILESTONE>.md`, which is the
+    # milestone-level convention and what every pre-R2 closure used".
+    #
+    # The consequence of the divergence was R1250's original defect one form over:
+    # `check_carried` demanding rows in a file EK3 has sealed, which is a guard whose only
+    # satisfying action is forbidden. Three of the five FK2 cases write a bare milestone,
+    # so the majority of the suite's own routing cases sat in the cell this reader did not
+    # implement. It failed LOUD -- exit 1 with a message, never a green -- which is why it
+    # was a ledger row and not a block.
+    #
+    # Measured over ELEVEN `Closes:` values against both readers, one variable each: six
+    # agreed before and ten agree after, and the eleventh is the row below.
+    if closes.split("/", 1)[0] != _active_step()[0]:
         return report
+    m = re.fullmatch(r"(\w+)/step-?(\d+)", closes.strip())
     if m:
-        artifact = ROOT / "docs" / "closure" / f"{m.group(1)}-step{int(m.group(2))}.md"
         # R1256, SECOND READER. `if artifact.is_file(): return artifact` else the report
         # meant an ABSENT artifact fell back to the step report and the gate went green
         # about a file the closed step can no longer change. When `Closes:` names this
         # increment the artifact is OWED, so its absence is the absence of the record.
-        return artifact
-    return report
+        return ROOT / "docs" / "closure" / f"{m.group(1)}-step{int(m.group(2))}.md"
+    # **THE EIGHTH INSTANCE, FOUND BY EXTENDING THE GRID RATHER THAN RE-RUNNING IT.**
+    # `Closes: R2/step-x` names this milestone in a step form the regex cannot read. With
+    # the arm above alone, reader A sent it here to the step report and reader B sent it to
+    # `docs/closure/R2.md`, so repairing R1265's cell would have left its neighbour
+    # diverging -- `CLAUDE.md`: "half of an item is not the item". Falling through to the
+    # milestone-level artifact is what the other reader does, so that is what this does.
+    # It is not a value `scripts/write_verdict.py` can emit; it is the cell a malformed
+    # hand-written line lands in, and a malformed line routing two ways is how the previous
+    # seven instances each began.
+    return ROOT / "docs" / "closure" / f"{closes.split('/', 1)[0]}.md"
 
 
 def _newest_report_carried(report: Path) -> tuple[str, set[str]]:

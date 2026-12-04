@@ -1473,15 +1473,37 @@ def _cmd_export(args: argparse.Namespace) -> int:
     # describing one quantity is two readers of one predicate, so they are compared rather
     # than one of them being ignored: a config asking for `headings: [0]` while its cases
     # sit at 45 deg would export six files at 0 deg under a configuration that reads as 45.
-    declared = sorted({c.heading_deg for c in cfg.load_cases.cases})
-    asked = sorted(set(cfg.load_cases.headings))
-    if declared and declared != asked:
-        raise ConfigError(
-            f"{cfg.source.name}: load_cases.headings is {asked} deg but the declared "
-            f"cases sit at {declared} deg. `export` runs the cases and labels the file "
-            f"with the heading, so the two cannot disagree -- one of them would be a "
-            f"false label on a published file."
-        )
+    declared = tuple(sorted({c.heading_deg for c in cfg.load_cases.cases}))
+    asked = tuple(sorted(set(cfg.load_cases.headings)))
+    # **AND IT ASKS `uncovered_headings`, IN BOTH DIRECTIONS (R1277).** `declared !=
+    # asked` on raw degrees was a SECOND reader of a predicate this repository already
+    # has one rule for. R1100 ruled the comparison modulo 360 and R872 ruled that `360`
+    # names the direction `0` names, so `cases: 360.0` beside `headings: [0.0]` is ONE
+    # heading and the exact test refused it -- while `-0.0` beside `0.0` passed only
+    # because `-0.0 == 0.0` happens to hold, which is the same rule arrived at by
+    # accident. Two checks of one question is the shape where one of them quietly stops
+    # being the one that runs, and the exact one was the stricter, so it refused where
+    # the modulo reader accepts and never the reverse -- loud, and still wrong.
+    # BOTH DIRECTIONS, because the question is whether the two sets name the same
+    # directions: a case run at a heading nobody asked for is as false a label as a
+    # heading asked for that no case runs.
+    if declared:
+        unasked = uncovered_headings(declared, asked)
+        unrun = uncovered_headings(asked, declared)
+        if unasked or unrun:
+            parts = []
+            if unasked:
+                parts.append(f"{list(unasked)} deg is run by a case and not asked for")
+            if unrun:
+                parts.append(f"{list(unrun)} deg is asked for and no case runs it")
+            raise ConfigError(
+                f"{cfg.source.name}: load_cases.headings is {list(asked)} deg but the "
+                f"declared cases sit at {list(declared)} deg -- " + "; ".join(parts) + ". "
+                "`export` runs the cases and labels the file with the heading, so the "
+                "two cannot disagree -- one of them would be a false label on a "
+                "published file. The comparison is modulo 360 deg, so 0 and 360 are "
+                "one heading."
+            )
 
     periods = sorted({c.period_s for c in cfg.load_cases.cases})
     if not periods:

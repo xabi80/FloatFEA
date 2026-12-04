@@ -644,26 +644,6 @@ def main(argv: list[str] | None = None) -> int:
     prov_path = out_dir / PROVENANCE.name
     periods = args.period or list(g41.T_FULL)
 
-    cases = [export_case(p, args.dt) for p in periods]
-
-    flat: dict[str, np.ndarray] = {}
-    for i, c in enumerate(cases):
-        for key, value in c.items():
-            flat[f"case{i}/{key}"] = np.asarray(value)
-    flat["fe_bodies"] = np.array(list(g41.FE_BODIES))
-    flat["periods_full_s"] = np.array([c["period_full_s"] for c in cases], dtype=np.float64)
-    flat["mass_eps"] = np.array(g41.MASS_EPS, dtype=np.float64)
-    # THE SCALE TRAVELS WITH THE ARRAYS (FO1, answering R805). The provenance sidecar has
-    # always carried `run.lambda`, and that was the only record -- so a reader had to find
-    # a second file, and a copy that left it behind took the scale with it. `floatfea run`
-    # prefers this key and falls back to the sidecar.
-    #
-    # R805 is why it matters: the joint reactions in `lam` are at MODEL scale and the
-    # consumer multiplies by `lambda^3` on force and `lambda^4` on the locked moment. A
-    # file whose scale is not recorded beside its data is a file whose loads cannot be
-    # used without an assumption, and the assumption was wrong by 8x and 16x.
-    flat["froude_lambda"] = np.array(g41.LAMBDA, dtype=np.float64)
-
     # **A COMMITTED GOLDEN IS NOT OVERWRITTEN WITHOUT SAYING SO (R2 step 1).** Without
     # this, `floatfea export <the export config>` -- whose `outputs.directory` is the
     # committed location, because that is what makes `--check` compare against the golden
@@ -687,6 +667,53 @@ def main(argv: list[str] | None = None) -> int:
             "    that explanation, is the same error as widening a tolerance."
         )
         return 1
+    # **AND IT FIRES BEFORE THE SOLVE, NOT AFTER IT (R1270).** It stood below the
+    # twenty-six-minute `export_case` loop, so the one input it needs -- whether the
+    # destination is tracked -- was read a hundred times later than it could have been,
+    # and the operator who typed the wrong thing learned it after the whole run. The
+    # check needs `out_dir`, `args.check` and `args.allow_regenerate` and nothing the
+    # solve produces, so there is no reason for it to be downstream of the solve. The
+    # same applies to `--check` with nothing to compare against, just below.
+
+    # **AND THE MESSAGE SAYS WHAT THE CHECK ASKED (R1271).** This read
+    # `"{npz_path} is not committed; nothing to compare"` over a test that is
+    # `.exists()`. The two are different states and this script already tells them
+    # apart four lines up -- `_is_tracked` is the committed question and it shells out
+    # to `git ls-files` -- so an UNTRACKED file that exists was reported as
+    # "not committed" when it was in fact about to be compared, and a file that is
+    # tracked but deleted from the worktree was reported the same way as one that was
+    # never there. A refusal that names the wrong predicate sends the reader to the
+    # wrong repair. It also moves ahead of the solve with its sibling: nothing it reads
+    # is produced by the solve, and it used to fire AFTER `np.savez_compressed` had
+    # already written the `.check.npz` it then refused to use.
+    if args.check and not npz_path.exists():
+        print(
+            f"  REFUSED: {_recorded_path(npz_path)} does not exist, so `--check` has "
+            f"nothing to compare against. `--check` regenerates and compares; it does "
+            f"not create. Drop `--check` to write the file."
+        )
+        return 1
+
+    cases = [export_case(p, args.dt) for p in periods]
+
+    flat: dict[str, np.ndarray] = {}
+    for i, c in enumerate(cases):
+        for key, value in c.items():
+            flat[f"case{i}/{key}"] = np.asarray(value)
+    flat["fe_bodies"] = np.array(list(g41.FE_BODIES))
+    flat["periods_full_s"] = np.array([c["period_full_s"] for c in cases], dtype=np.float64)
+    flat["mass_eps"] = np.array(g41.MASS_EPS, dtype=np.float64)
+    # THE SCALE TRAVELS WITH THE ARRAYS (FO1, answering R805). The provenance sidecar has
+    # always carried `run.lambda`, and that was the only record -- so a reader had to find
+    # a second file, and a copy that left it behind took the scale with it. `floatfea run`
+    # prefers this key and falls back to the sidecar.
+    #
+    # R805 is why it matters: the joint reactions in `lam` are at MODEL scale and the
+    # consumer multiplies by `lambda^3` on force and `lambda^4` on the locked moment. A
+    # file whose scale is not recorded beside its data is a file whose loads cannot be
+    # used without an assumption, and the assumption was wrong by 8x and 16x.
+    flat["froude_lambda"] = np.array(g41.LAMBDA, dtype=np.float64)
+
     target = npz_path if not args.check else npz_path.with_suffix(".check.npz")
     out_dir.mkdir(parents=True, exist_ok=True)
     # `savez_compressed`'s stub takes `allow_pickle` where the arrays go, so a keyword
@@ -705,9 +732,6 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n  wrote {_recorded_path(target)}  ({size_mb:.2f} MiB, {len(flat)} arrays)")
 
     if args.check:
-        if not npz_path.exists():
-            print(f"  REFUSED: {npz_path} is not committed; nothing to compare")
-            return 1
         # CLOSED BEFORE THE UNLINK (FO1). These were left open, and `target.unlink()`
         # below then raised `PermissionError: [WinError 32] ... being used by another
         # process` on Windows -- so a `--check` that had just reported

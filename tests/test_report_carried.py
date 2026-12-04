@@ -3159,9 +3159,37 @@ _SUITE = re.compile(
 )
 
 
+def _suite_lines() -> list[tuple[str, int, int, int]]:
+    """EVERY whole-suite line in the CZ1 record, in order.
+
+    **ONE LINE OR NO COUNT (R1267).** `_suite_line` was `_SUITE.search(...)`, which takes
+    the FIRST match, so a line prepended inside the markers answered in the real one's
+    place. The reviewer measured it with two inserted lines and nothing else moved:
+    `_suite_line()` went from `('ce5a84f', 4456, 10, 0)` to `('deadbee', 999, 0, 0)` with
+    `tests/test_report_carried.py` at `446 passed`. Green on every count -- `999 > 100`
+    clears the floor, `deadbee` is not validated as a commit, and `0 failed` empties the
+    domain of `test_a_RED_suite_is_named_in_the_report`, so the ten real reds named below
+    it went unenforced.
+
+    Anchoring to the LAST match instead only moves the shadow to the other end, so this
+    returns ALL of them and the guard refuses anything but exactly one. Two lines in one
+    record is not a disagreement to resolve by position -- it is an ambiguous record, and
+    the honest answer to an ambiguous record is that there is no count in it.
+
+    This does not make the record unforgeable: a single false line still reads as true,
+    which is the class `docs/SUPERVISOR.md` puts outside any gate's reach -- "a gate that
+    reads a record cannot outrank code that writes the record. Review is the bound." What
+    it removes is the case where the TRUE line is present and a second one hides it.
+    """
+    return [
+        (m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4)))
+        for m in _SUITE.finditer(cz1_record())
+    ]
+
+
 def _suite_line() -> tuple[str, int, int, int] | None:
-    m = _SUITE.search(cz1_record())
-    return (m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))) if m else None
+    found = _suite_lines()
+    return found[0] if len(found) == 1 else None
 
 
 def _closes_line(value: str) -> str:
@@ -3284,6 +3312,88 @@ def test_FK2_a_CLOSED_increment_with_NO_BLOCK_reddens(tmp_path, monkeypatch) -> 
     assert "carries no whole-suite line" in str(caught.value)
 
 
+def test_FK2_a_CLOSED_increment_with_NO_ARTIFACT_reddens(tmp_path, monkeypatch) -> None:
+    """FK2, R1256's third limb (R1264). The ABSENT artifact, which had no row at all.
+
+    R1256's closing condition named three limbs: both readers, the inversion in both
+    directions, and a row in the existing FK2 block for the state. The third was neither
+    answered nor mentioned, and the reviewer then measured what held the repair in place:
+    of seventeen single-line mutations of the two readers, FOUR were caught and THIRTEEN
+    reached a fully green tree -- including `cz1_record`'s own `return ""` turned back
+    into `return report`, which is the branch this row exists for.
+
+    The state is the one every future step closes in: `Closes:` names this increment, the
+    artifact is OWED and has not been written yet, and the step report still carries its
+    own older whole-suite line. Falling back to that line is R803 and it failed GREEN.
+    """
+    absent = tmp_path / f"{MILESTONE}-step1.md"
+    assert not absent.exists(), "the point of the cell is that it was never written"
+    verdict = tmp_path / "step-1.md"
+    verdict.write_text(_closes_line(MILESTONE + "/step-1"), encoding="utf-8")
+    monkeypatch.setitem(globals(), "CLOSURE", absent)
+    monkeypatch.setitem(globals(), "VERDICT", verdict)
+    stale = (
+        "# Revision 3"
+        + chr(10) * 2
+        + "**Whole suite at `bbbbbbb`: 4456 passed, 0 failed, 0 skipped.**"
+        + chr(10)
+    )
+    monkeypatch.setattr(sys.modules[__name__], "_newest_revision", lambda _t: stale)
+
+    assert _newest_verdict_closes() == MILESTONE + "/step-1"
+    assert cz1_record() == "", (
+        "a closed increment whose artifact does not EXIST has no CZ1 record either -- the "
+        "absent artifact must reach the same branch as the present-but-empty one, and the "
+        "step report's own older line must not answer in its place (R803, R1256)"
+    )
+    assert _suite_line() is None
+    with pytest.raises(AssertionError) as caught:
+        test_the_report_carries_a_WHOLE_SUITE_count()
+    assert "carries no whole-suite line" in str(caught.value)
+
+
+def test_FK2_the_SECOND_READER_routes_the_same_absent_state(tmp_path) -> None:
+    """FK2 / R1264, the second reader: `scripts/check_carried.py::_carrier`.
+
+    The reviewer's measurement was that `scripts/check_carried.py` is exercised by NO test
+    in this repository and is not run by CI -- its only execution gate is one `Stop`-hook
+    invocation on one tree state -- so ten of its eleven measured mutations reached a green
+    tree, the refusal's own `return 1 -> return 0` among them. This is the row that holds
+    the branch R1250 and R1256 were both about, in the reader that had none.
+
+    Loaded with `spec_from_file_location` because `scripts/` is not a package; the same
+    mechanism `scripts/ci_section.py` is already loaded with above. NOT a new test module,
+    which is refused apparatus -- a row in the FK2 block that already exists (R1264's own
+    closing words).
+    """
+    spec = importlib.util.spec_from_file_location("cc_probe", ROOT / "scripts" / "check_carried.py")
+    assert spec is not None and spec.loader is not None
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+
+    report = ROOT / "docs" / "reports" / MILESTONE / "step-1.md"
+    verdict = tmp_path / "step-1.md"
+
+    verdict.write_text(_closes_line(MILESTONE + "/step-1"), encoding="utf-8")
+    closed = cc._carrier(verdict, report)
+    assert closed.name == f"{MILESTONE}-step1.md" and closed.parent.name == "closure", (
+        "a verdict closing this step routes to the closure artifact whether or not it "
+        f"exists; got {closed}"
+    )
+    assert not closed.is_file() or True  # existence is irrelevant: that is R1256's point
+
+    # THE INVERSION, which is the half EH4 asks for and the half that was missing.
+    verdict.write_text("# Review" + chr(10) + "Verdict: HOLD" + chr(10), encoding="utf-8")
+    assert cc._carrier(verdict, report) == report, (
+        "an interim verdict carries no Closes: line, so the Carried section is read from "
+        "the step report, which is the only file an open step can still change"
+    )
+    verdict.write_text(_closes_line("F999/step-1"), encoding="utf-8")
+    assert (
+        cc._carrier(verdict, report) == report
+    ), "and a Closes: naming ANOTHER increment must not retarget this one's record"
+
+
 def test_FK2_a_WRONG_COUNT_in_the_block_still_reddens(tmp_path, monkeypatch) -> None:
     """FK2. The locator moved the record, not the assertion.
 
@@ -3315,6 +3425,16 @@ def test_FK2_a_WRONG_COUNT_in_the_block_still_reddens(tmp_path, monkeypatch) -> 
 
 def test_the_report_carries_a_WHOLE_SUITE_count() -> None:
     """`CLAUDE.md` asks for "the test counts from your own run"."""
+    every = _suite_lines()
+    # R1267, AND IT IS CHECKED BEFORE THE ABSENCE. Two lines in one record is a different
+    # defect from none, and reporting it as "carries no whole-suite line" would send the
+    # reader to generate another one.
+    assert len(every) <= 1, (
+        f"the CZ1 record carries {len(every)} whole-suite lines: {every}. The first used "
+        "to answer, so a line inserted above the real one reported in its place and the "
+        "reds named below it went unenforced (R1267). One line, or the record has no "
+        "count in it."
+    )
     found = _suite_line()
     assert found is not None, (
         "the newest revision carries no whole-suite line. Seven correct "
