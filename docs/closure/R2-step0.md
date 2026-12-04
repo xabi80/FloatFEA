@@ -407,10 +407,6 @@ value. `scripts/untouched_sites.py` was committed throughout, its docstring alre
 and the two drift."* An ad-hoc script written beside it drifted by that mechanism, in that
 direction, and shipped eight reds.
 
-### Six instances, which is why this is a rule and not an anecdote
-
-
-
 **Use the committed generator. Where one exists, a second implementation is the defect —
 and the one you write will be the lenient one.**
 
@@ -437,10 +433,14 @@ touched".
 ## The honest account of the round
 
 Six reviewer rounds -- three interim checks, which count against no round, and three
-reviewed revisions -- produced **TWELVE findings carrying the `(BLOCKS)` marker, and every one was real** --
-`grep -cE "^\*\*R[0-9]+\.? \(BLOCKS\)" docs/reviews/R2/step-0.md` is 12, counted rather
-than recalled. The "ten" that stood here was the reviewer's figure for an earlier round
-and I carried it forward without re-running the count.** The "five rounds" and "nineteen blocking findings" this paragraph used to
+reviewed revisions -- produced thirteen findings carrying the `(BLOCKS)` marker, and every
+one was real: **R1213, R1214, R1223, R1225, R1226, R1230, R1231, R1237, R1238, R1243,
+R1249, R1250, R1256**. The figure is written as the SET and not as a count, which is the
+exit R1263 offered: a count here is a function of what the reviewer writes (R861), and this
+paragraph had already published three values for it -- nineteen, then ten, then twelve --
+against thirteen measured. The `12` was the reviewer's own figure taken at `5901738`, one
+commit before verdict 67 added R1256 as the thirteenth, carried forward into the paragraph
+whose own subject is carrying a figure forward without re-running it. The "five rounds" and "nineteen blocking findings" this paragraph used to
 carry were both wrong: 3 + 3 is six, and nineteen was a count of RED TEST IDS rather than
 of findings. Two arithmetic errors in one sentence about the step's own cost. The
 implementer's own, recorded because the pattern matters more than any single instance:
@@ -505,6 +505,8 @@ reportable state, so it reports.
 `Closes:` names THIS milestone before routing; `check_carried` did not. Two readers made
 to agree on the first clause and left diverging on the second, one commit after the fifth
 instance. The running list, which is the closure artifact's one reusable rule:
+
+### Six instances, which is why this is a rule and not an anecdote
 
 | | the two readers | what diverged |
 |---|---|---|

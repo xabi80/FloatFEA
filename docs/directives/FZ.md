@@ -1380,3 +1380,89 @@ block, which is smaller than a paragraph explaining a dead branch, and it is wha
 directive asked for in the first place. Held by three rows in
 `tests/unit/test_cli_export_refusals.py`, including the inverted one: a FOURTH key is still
 refused, so a typo like `worktree_run` cannot fall through to the environment.
+
+**SR-79: step 1's closure is TWO commits, because verdict 71's closure list is not prose.**
+*Ruling applied:* FZ rule 7 — ambiguous wording resolved toward existing conventions — read
+with EQ0 and CZ0.
+*Why:* Verdict 71 states that the closure commit "is PROSE ONLY, so EQ0 exempts it from
+review". Six of the twelve ledger rows and three of verdict 68's five close only by changing
+code or a gate assertion — R1264 a test row, R1265 a router arm, R1267 a guard's anchor,
+R1269 a gate assertion, R1270/R1271 refusal positions and a message, R1275 a test's
+construction, R1277 a comparison rule, R1281 a new refusal. Taking the verdict's sentence
+literally would mean deferring nine real repairs to a list, which `CLAUDE.md` permits only
+for items *still open at the cap* and which would also be scaling the work down without
+being asked. Taking its INTENT — "the implementer fixes the whole list once" — means the
+commit touches gates, and EQ0 then makes it reviewable at no round cost (EB4). So: `fe2c56c`
+is the code and is REVIEWED; the artifact commit is prose and is not. The precedent is step
+0, whose closure commits contained gate changes and were reviewed under EQ0 three times.
+
+**SR-80: R1265's repair takes the EIGHTH two-readers instance as well as the seventh.**
+*Ruling applied:* `CLAUDE.md` — "A closing condition that names sites is closed site by
+site ... Half of an item is not the item."
+*Why:* R1265's condition is the milestone-level arm. Adding only that arm left
+`Closes: R2/step-x` — this milestone, a step form the regex cannot read — routing to the
+step report in `_carrier` and to `docs/closure/R2.md` in the other reader. The grid went
+from `agree 6 of 11` to `agree 10 of 11` with that one cell still diverging, and the cell was
+found by EXTENDING the grid rather than re-running the reviewer's eleven values. Giving
+`_carrier` the other reader's whole SHAPE — milestone clause off the split, then the step
+form, then the milestone-level fallback — closes both and is three lines shorter than a
+third arm bolted on. `agree 13 of 13`.
+*The reusable half:* a divergence grid is a set the author chose. Extending it is cheaper
+than the next instance.
+
+**SR-81: R1267 takes NEITHER exit its condition named.**
+*Ruling applied:* FZ rule 5 — a self-found defect is fixed with a named test row — read with
+EK2's repair-not-extend rule.
+*Why:* The condition offered `_SUITE` anchored to the LAST match, or to a marked line.
+Anchoring to the last match only moves the shadow to the other end: a line APPENDED inside
+the markers then answers in the true line's place, which is the same defect with the
+direction reversed. `_suite_lines()` returns every match and the guard refuses anything but
+exactly one, checked BEFORE the absence so two lines are not reported as none. It does not
+make the record unforgeable — one false line still reads as true, and `docs/SUPERVISOR.md`
+puts that class outside any gate's reach — it removes the case where the TRUE line is present
+and hidden.
+
+**SR-82: R1273 and R1279 are answered by a 27-minute re-run, not by the cheaper exit each
+condition offered.**
+*Ruling applied:* FZ rule 1 — what blocks is FR1 only — read with GJ5(b), which makes a wrong
+statement inside a decision item for Xabier a blocking class.
+*Why:* Both conditions offered a prose exit ("the sentence says which file it describes";
+"or the sentence is narrowed"). The sentence in question — *"the difference does not reach a
+published number"* — is the load-bearing claim in §1's escalation, and the whole decision in
+front of Xabier turns on it. A narrowed sentence would have been honest and would have left
+the decision resting on one figure. The re-run cost 26 min 54 s of wall time and produced the
+measurement over all 1280 published rows, plus the `--out` repair verified end to end and a
+provenance sidecar that §A4's run never reached. **A statement in a decision item is worth a
+measurement even when the ledger would accept a sentence.**
+*And the measurement refuted the sentence it was taken to support, which is the point:*
+eight columns across the two CSVs DO differ in their printed digits at `4.6e-17` to
+`8.5e-13` relative, so *"the difference does not reach a published number"* is too strong.
+What it reaches is no DECISION column. The narrowed sentence would have left §1 claiming
+something false; the measurement replaced it with something true and narrower.
+
+**SR-83: R1272's one-variable cell is NOT run, and that is recorded rather than implied.**
+*Ruling applied:* FZ rule 1 and BG0.
+*Why:* Separating numpy `2.5.4` from scipy `1.18.1` needs a throwaway venv and a probe, and
+§1's decision rests on cells E, F and G — the golden is recoverable at numpy `2.4.0` with the
+threads unpinned — not on cell H. The condition's second exit is taken and the sentence now
+says what the cell measured: that PAIR moves the result. The difference from SR-82 is which
+sentence a decision rests on.
+
+**SR-84: the 18 November digest is corrected by a DATED NOTE, not by editing its sentence.**
+*Ruling applied:* FZ rule 7, read with BP0.
+*Why:* R1273 named `docs/digests/2026-11-18.md` as a site because the digest repeats the
+over-wide sentence. A digest is a dated record of what was known that day; editing the
+sentence would make the record say that the measurement existed on 18 November, which is the
+defect BP0 is about pointed the other way. The note carries the date, the measured
+figures, and the sentence *"it did not hold as a measurement on the day this digest was
+written"*.
+
+**SR-85: section 14's escalation is recorded as CLOSED BY THE POLICY CHANGE, not as
+answered.**
+*Ruling applied:* FZ rule 5 and CW0.
+*Why:* `h5py`'s `h5ac.cp313-win_amd64.pyd` now imports and the two rung-4 modules collect
+their 17 ids. Nothing in this repository changed to make that true and no pin moved
+(`constraints-dev.txt:71` is still `hypothesis==6.170.0`). Writing it as "resolved" would
+credit the repository for a change outside it; writing it as "answered" would imply a ruling
+was given. The artifact says which of the three options was taken, by whom in effect, and
+that revision 2's cost line for that option was wrong in the direction that mattered.
