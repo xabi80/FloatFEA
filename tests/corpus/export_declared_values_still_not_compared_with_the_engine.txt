@@ -1,0 +1,72 @@
+# CORPUS -- WHAT `floatfea export` STILL DOES NOT COMPARE WITH THE ENGINE AFTER R1268,
+# AND THE EDGES OF THE THREE REFUSALS R1268 ADDED
+#
+# What this file is a corpus of: shapes an export run configuration can take at the
+# boundary of the three refusals `1e1adbb` added -- declared height against the engine's,
+# declared heading against the engine's, two cases at one period -- plus the declared
+# values that still have no reader at export time. One candidate per line. Test data only;
+# nothing here imports from `floatfea` and nothing here is test code.
+#
+# What a passing scan means: for every candidate, `floatfea export` either produces a file
+# at the declared value, or REFUSES by name BEFORE the engine is invoked, or the value is
+# compared somewhere that fires before a number is published. "Accepted, exported at
+# something else, and nothing refuses anywhere" is the only failure. A refusal that arrives
+# at `floatfea run` instead of at `floatfea export` is a PASS for this corpus and a
+# separate row about WHEN it fires -- R2 step 0 measured one iteration at 26 minutes.
+#
+# Why this axis, and why it is not the previous batch's. The previous batch
+# (`export_config_fields_not_read.txt`) swept the fields of a declared `cases` entry and
+# its measurement was R1268: `H` and the heading had no reader. The repair gave both a
+# reader and gave the engine a single one (`design_wave()`), which closes that axis. What
+# is NOT closed is (a) whether the new comparisons behave at their own boundaries, since
+# `!=` on a float and `% 360.0` on an angle each have edges, (b) the declared fields
+# OUTSIDE `cases` -- `froude_lambda` is the sharpest, because the engine's own
+# `--design-wave` answer CARRIES `lambda` and `_design_wave` drops it four lines before the
+# comparison that would have used it -- and (c) the query itself, which is a new subprocess
+# and therefore a new failure surface: `json.loads(out.stdout.strip().splitlines()[-1])`.
+#
+# Measured by the reviewer at 255bffd, in its own worktree, one candidate per cell, with
+# `hsp_pin.worktree` and `floatsim_env.interpreter` substituted so no HSP checkout or venv
+# is needed, `cli._covered_headings` returning `(0.0,)` unless a row says otherwise, and
+# `subprocess.run` spied. CAUGHT means a non-zero exit AND no `--period` call; REACHED means
+# the engine was invoked. SIXTEEN of the 24 candidates carry a measurement: 10 CAUGHT by the new
+# refusals, 3 REACHED and CORRECTLY so (an adjacent double, a signed zero, the end-to-end
+# query), 2 REACHED and compared at RUN time instead (E1, E2, each naming the line that
+# compares it), and 1 REACHED through a type the declaration could not have (F4). **No
+# measured candidate reaches a published number with nothing refusing anywhere.**
+#
+# ---------------------------------------------------------------------------------------
+# D. THE EDGES OF THE NEW COMPARISONS
+# ---------------------------------------------------------------------------------------
+D1 | every case's H at 24.200000000000003, one ULP above the engine's 0.484 * 50.0 | measured=CAUGHT | refused, and the message prints the full repr rather than `24.2`, so a reader can see that the two numbers differ in a place the printed form hides. This is the row that says the exactness is deliberate
+D2 | every case's H at 0.484 -- the MODEL-scale height declared where the schema says full scale | measured=CAUGHT | refused; the message names both the declared 0.484 m and the engine's `24.2 m (0.484 m model)`, which is the one pairing a reader needs to see to understand the mistake
+D3 | the T = 20 s case declared twice, byte-identical | measured=CAUGHT | refused by the duplicate-period check. This is the row that shows that check is NOT vacuous after the other two: an exact duplicate agrees with the engine on height and heading, so it reaches a refusal only this one can make
+D4 | two cases at T = 20.0 and T = 20.000000000000004 | measured=REACHED | SEVEN `--period` flags, which is right -- two distinct doubles are two solves -- and it is the boundary on the other side of D3: the duplicate check is `==` on the period, so adjacent doubles are two cases and identical doubles are one
+D5 | heading 720.0 in both keys, with the cases to match | measured=CAUGHT | refused by `HEADING`'s own domain `[0, 360]` in the SCHEMA, before the new check is reached. Recorded because 720 is the same wave direction as 0 and the modulo reader would admit it: the two readers disagree, and the strict one runs first
+D6 | heading -0.0 in both keys and in every case | measured=REACHED | proceeds, and correctly: `-0.0 % 360.0` is `0.0`, which is the engine's heading. The sign axis is on the record as a cell that SHOULD pass
+D7 | heading 0.0 in the cases with `headings: [360.0]` | reach=unmeasured | the two-key check is exact (R1277), so it refuses where the new engine comparison would admit. Strict-first again, and the direction is loud
+D8 | a case whose H is `24.2` and a second whose H is `24.2` with `froude_lambda` moved to 25.0, so the declared full-scale height no longer corresponds to the engine's model-scale constant | reach=unmeasured | the engine's height is a MODEL-scale constant scaled by `LAMBDA`; see E1
+#
+# ---------------------------------------------------------------------------------------
+# E. DECLARED VALUES WITH NO READER AT EXPORT TIME
+# ---------------------------------------------------------------------------------------
+E1 | `floatsim.froude_lambda: 25.0`, everything else as shipped | measured=REACHED | the engine is invoked and writes a sidecar recording `lambda: 50.0`. The declared scale is compared at RUN time (`pipeline.py:775`, which names the factor and the cube on every force), so no wrong number is published -- but the comparison is 26 minutes late, and `design_wave()` already returns `lambda` while `_design_wave` builds a three-key dict that drops it. The cheapest possible fourth comparison is discarded four lines above the one that is made
+E2 | `governing_periods: [12.5, 14.0, 15.0, 99.0]` against six declared cases | measured=REACHED | exported; refused at run time by `pipeline.py:2121` ("A governing period with no case behind it would silently drop out of the envelope"). Same shape as E1: declared, not produced, caught late
+E3 | `headings: [0.0, 45.0]` with every case at 0.0 | measured=CAUGHT | refused by the covered-set check, which fires before the two-key check and before the engine comparison. The row exists to record WHICH of the three heading readers answers first
+E4 | `window_rule` naming a window the engine does not use | reach=unmeasured | prose field recorded in the sidecar; nothing compares it at either end
+E5 | `--dt 0.02` on the command line against a committed sidecar recording `dt: 0.01` | reach=unmeasured | `dt` is a CLI flag and not a config key, so there is no declaration to disagree with -- and that is the point of the row: the one field of the recorded basis that a user can move without declaring it anywhere
+E6 | `outputs.directory` pointing at a scratch directory that already holds a previous export | reach=unmeasured | R1271's shape from the other side: `--check` asks `.exists()` and reports "is not committed"
+#
+# ---------------------------------------------------------------------------------------
+# F. THE DESIGN-WAVE QUERY, WHICH IS A NEW SUBPROCESS AND THEREFORE A NEW SURFACE
+# ---------------------------------------------------------------------------------------
+F1 | the real `_design_wave` against an engine that answers the shipped JSON | measured=REACHED | the query parses, the three keys are read, the shipped configuration proceeds. The end-to-end control for the query path with nothing in `cli` substituted
+F2 | exit 0, the JSON printed and then one more line on stdout (a numpy or capytaine warning) | measured=CAUGHT | `splitlines()[-1]` reads the WARNING, so the parse fails and the command refuses -- `(Expecting value: line 1 column 1 (char 0))`, with the output quoted. Loud, and the right direction; the row exists because the ORDER of the engine's output is not something this repository controls
+F3 | exit 0, `{"heading_deg": 0.0, "wave_height_full_m": null, "wave_height_model_m": 0.484}` | measured=CAUGHT | `float(None)` raises `TypeError`, which the except clause names: refused with `float() argument must be a string or a real number`. The null case is in the caught set rather than a traceback
+F4 | exit 0, `"wave_height_full_m": "24.2"` as a STRING | measured=REACHED | `float("24.2")` succeeds, so the engine's answer is admitted through a type the DECLARATION could not have -- `_checked` refuses a string on the config side. Benign today because the value is right; the row puts the type axis on the record on the ENGINE side, where the previous batch had it only on the config side
+F5 | exit 0, `"wave_height_full_m": NaN` (which `json.loads` accepts) | measured=CAUGHT | every declared height is refused, because `NaN != h` is True for every h, and the message reads `declares the wave height(s) [24.2] m full scale, and the engine solves at nan m`. The outcome is right and the sentence blames the declaration for the engine's answer -- FR1's first non-blocking class, recorded rather than ignored
+F6 | exit 0 and nothing at all on stdout | measured=CAUGHT | `splitlines()[-1]` raises `IndexError`, which the except clause names: refused with `list index out of range`
+F7 | the query's own exit code non-zero with everything on stderr | measured=CAUGHT | refused: `could not read the sea state the engine solves at (exit 1)`, with both streams quoted. The implementer has a row for this; it is re-measured here rather than taken
+F8 | `WAVE_HEIGHT_MODEL_M` edited to 0.5 in the pinned worktree, nothing else changed | reach=unmeasured | the SHIPPED example configuration should then be refused and the regression row in `test_export_config_matches_the_placeholder.py` should redden against the committed sidecar. The row exists because that is the only state in which the ten-second companion can fail, and nothing has put it in that state
+F9 | two HSP worktrees whose `report_joint_reactions.py` disagree on the constant, with `worktree_runs` pointed at the second | reach=unmeasured | the query answers from the RESOLVED worktree, which is the provenance half: what is refused against must be what the solve uses, and both now come from one function in one tree
+F10 | the query invoked while the locked venv is absent | reach=unmeasured | `floatsim_env.interpreter(..., require=True)` refuses before the query; the row records that the preflight fires first so the query cannot run under the wrong interpreter
