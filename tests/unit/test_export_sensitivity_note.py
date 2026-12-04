@@ -219,3 +219,93 @@ def test_an_OUT_OF_TREE_out_writes_BOTH_files_and_records_the_real_path(
         "the sidecar must name the file it is beside. A literal `data/f4/...` here would "
         "name a file this one is not beside, which is FR1's second head in the provenance."
     )
+
+
+def _engine_with_a_spy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[object, list[float]]:
+    """The engine with the SOLVE replaced by a spy, and the spy's call list.
+
+    The same substitutions as the `--out` test above, minus the solve: `export_case` here
+    RECORDS that it was called instead of pretending to be fast. That is the difference
+    R1295 is about -- a refusal that fires after the solve and one that fires before it
+    produce the same exit code and the same message, and only the call list tells them
+    apart.
+    """
+    import export_f4_dynamic_inputs as ex
+    import numpy as np
+
+    calls: list[float] = []
+
+    def spy(period: float, dt: float) -> dict[str, object]:
+        calls.append(period)
+        return {
+            "period_full_s": float(period),
+            "times": np.zeros(2),
+            "base": np.zeros((2, 3)),
+            "dt": dt,
+        }
+
+    monkeypatch.setattr(ex, "export_case", spy)
+    monkeypatch.setattr(ex, "_hsp_tag", lambda: "floatfea-ref-1  (test)")
+    monkeypatch.setattr(ex, "_import_closure_shas", dict)
+    monkeypatch.setattr(ex.floatsim_env, "lock_path", lambda *a, **k: tmp_path / "lock.txt")
+    monkeypatch.setattr(ex.floatsim_env, "refuse_unless_locked", lambda *a, **k: {"numpy": "0"})
+    monkeypatch.setattr(ex.floatsim_env, "record", lambda **k: {"interpreter": "test"})
+    monkeypatch.setitem(sys.modules, "floatsim", type("m", (), {"__file__": __file__}))
+    return ex, calls
+
+
+def test_a_CHECK_with_NOTHING_TO_COMPARE_refuses_BEFORE_the_solve(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R1295, and R1270/R1271's missing half: the refusal is TIMED, not just worded.
+
+    R1270 moved the tracked-golden refusal above the twenty-six-minute `export_case` loop
+    and R1271 moved the `--check` existence refusal above the WRITE it used to follow. The
+    verdict's own words for R1270 were "the refusal is timed, not just correct" -- and
+    nothing asserted the timing. A refusal that fires after the solve returns the same `1`
+    and prints the same message as one that fires before it, so the exit code cannot
+    distinguish them and neither can the message. **The call list can.**
+    """
+    ex, calls = _engine_with_a_spy(tmp_path, monkeypatch)
+    out = tmp_path / "empty"
+
+    assert ex.main(["--out", str(out), "--period", "10", "--check"]) == 1
+    assert calls == [], (
+        f"`--check` with no file to compare against must refuse BEFORE the solve; "
+        f"export_case was called {len(calls)} time(s) at {calls}"
+    )
+    assert not list(out.glob("*")) if out.is_dir() else True, (
+        "and it must write nothing -- it used to refuse AFTER np.savez_compressed had "
+        "already written the .check.npz it then declined to use"
+    )
+
+
+def test_a_TRACKED_destination_refuses_BEFORE_the_solve_and_writes_NOTHING(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R1295's other path, and the one that costs twenty-six minutes to learn the hard way.
+
+    The committed golden's directory, with neither `--check` nor `--allow-regenerate`. The
+    inverted half is in the control below: with `--allow-regenerate` the solve IS reached,
+    so the refusal is the thing being timed and not a blanket refusal to run.
+    """
+    ex, calls = _engine_with_a_spy(tmp_path, monkeypatch)
+    monkeypatch.setattr(ex, "_is_tracked", lambda path: True)
+    out = tmp_path / "pretend_tracked"
+
+    assert ex.main(["--out", str(out), "--period", "10"]) == 1
+    assert calls == [], (
+        f"a COMMITTED destination must refuse before the solve; export_case was called "
+        f"{len(calls)} time(s)"
+    )
+    assert not out.is_dir() or not list(out.glob("*")), "and must write nothing"
+
+    # THE CONTROL, both directions (EH4): the same destination with the flag that says
+    # "yes, re-baseline" reaches the solve and writes. Without this row the two asserts
+    # above are satisfied by an engine that refuses everything.
+    assert ex.main(["--out", str(out), "--period", "10", "--allow-regenerate"]) == 0
+    assert calls == [10.0], f"the control must reach the solve exactly once; got {calls}"
+    assert (out / "dynamic_inputs.npz").is_file()
+    assert (out / "dynamic_inputs.provenance.json").is_file()

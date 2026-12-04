@@ -70,10 +70,22 @@ def _read(path: Path) -> str:
 
 
 def _closes(verdict: Path) -> str:
-    """What the newest verdict says it CLOSES, or `""` (R1250's router, second reader).
+    """What the verdict file's ONE `Closes:` line says, or `""` (R1250's router, reader A).
 
     `docs/reviews/` is the one record the implementer cannot write, so this signal is
     unsettable by the constrained party and false mid-step, true at closure.
+
+    **IT IS NOT "THE NEWEST VERDICT'S LINE", AND THAT IS WHAT THIS DOCSTRING USED TO SAY
+    (R1297).** `re.search` takes the first match anywhere in the file, and the file
+    accumulates newest-first (DX2) -- so the sentence is true only while the newest entry
+    is the one carrying the line. It is FK1 that makes the reader unambiguous, not the
+    ordering: "a closing verdict must use it, and no other verdict may carry the line", so
+    at most one line exists and `re.search` finds THAT one wherever it sits.
+    **It sits in an older entry right now**: R2 step 1's closing verdict carries it, and the
+    EQ0 verdict of the closure commit was prepended above it carrying none. So the reader
+    answers `R2/step-1` from an entry that is not the newest, which is correct -- the step
+    IS closed -- and is not what the old wording described.
+    `test_the_CLOSES_line_is_read_from_WHICHEVER_entry_carries_it` holds both readers to it.
     """
     found = re.search(r"^Closes:\s*(\S+)\s*$", _read(verdict), re.MULTILINE)
     return found.group(1) if found else ""
@@ -119,8 +131,12 @@ def _carrier(verdict: Path, report: Path) -> Path:
     # implement. It failed LOUD -- exit 1 with a message, never a green -- which is why it
     # was a ledger row and not a block.
     #
-    # Measured over ELEVEN `Closes:` values against both readers, one variable each: six
-    # agreed before and ten agree after, and the eleventh is the row below.
+    # Measured over THIRTEEN `Closes:` values against both readers, one variable each:
+    # `agree 6 of 11` before and `agree 13 of 13` after. **This comment said "eleven ...
+    # six before and ten after" and that was true for one edit (R1298)**: it was written
+    # against the eleven-value grid, and the grid became thirteen when the arm below took
+    # the eighth instance. BI3 and CP3 -- a figure whose rule moved underneath it, in a
+    # comment rather than in a table.
     if closes.split("/", 1)[0] != _active_step()[0]:
         return report
     m = re.fullmatch(r"(\w+)/step-?(\d+)", closes.strip())

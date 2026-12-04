@@ -3083,9 +3083,14 @@ _CZ1_BLOCK = re.compile(
     r"<!--\s*cz1-closure-outputs\s*-->(.*?)<!--\s*/cz1-closure-outputs\s*-->", re.S
 )
 
-# The `Closes:` line of the NEWEST entry. The file accumulates newest-first (DX2), so the
-# first match is the current round's -- the same reason C105 recorded `re.search` as
-# correct for reading one, and the same reason R798's "first means oldest" was withdrawn.
+# The verdict file's ONE `Closes:` line, wherever it sits -- NOT "the newest entry's", which
+# is what this comment used to say (R1297). The file accumulates newest-first (DX2), so the
+# first match is the newest entry's only while the newest entry carries one. What makes
+# `re.search` unambiguous is FK1 -- at most one verdict in the file may carry the line -- and
+# right now the line sits in an OLDER entry: step 1's closing verdict has it and the EQ0
+# verdict above it has none. C105 recorded `re.search` as correct for reading one line and
+# R798's "first means oldest" was withdrawn; neither says the line is the newest entry's.
+# `test_the_CLOSES_line_is_read_from_WHICHEVER_entry_carries_it` holds both readers to it.
 _CLOSES = re.compile(r"^Closes:\s*(\S+)\s*$", re.MULTILINE)
 
 
@@ -3392,6 +3397,157 @@ def test_FK2_the_SECOND_READER_routes_the_same_absent_state(tmp_path) -> None:
     assert (
         cc._carrier(verdict, report) == report
     ), "and a Closes: naming ANOTHER increment must not retarget this one's record"
+
+
+def test_FK2_the_MILESTONE_LEVEL_arm_is_held_in_BOTH_readers(tmp_path, monkeypatch) -> None:
+    """R1292. The arm SR-80 added is the one arm nothing held.
+
+    The reviewer mutated all four of `_carrier`'s arms one at a time: arms 1, 2 and 3 were
+    each caught and **arm 4 reverted to `return report` was MISSED, `7 passed`** -- and that
+    mutation IS the `2bec9f0` behaviour, so the suite could not tell SR-80's repair from its
+    absence. This is R1264's own subject recurring inside the commit that answered R1264: a
+    repair that is right and that nothing holds in place.
+
+    Two values reach arm 4 and both are here: a BARE milestone, which three of the five FK2
+    cases write, and a step form this milestone's own regex cannot read. Reader B gets the
+    same two, because one predicate with two readers is what the previous seven instances
+    were.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "cc_probe_arm4", ROOT / "scripts" / "check_carried.py"
+    )
+    assert spec is not None and spec.loader is not None
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+
+    report = ROOT / "docs" / "reports" / MILESTONE / "step-1.md"
+    verdict = tmp_path / "step-1.md"
+    closure = ROOT / "docs" / "closure"
+
+    for value in (MILESTONE, f"{MILESTONE}/step-x", f"{MILESTONE}/step-"):
+        verdict.write_text(_closes_line(value), encoding="utf-8")
+        got = cc._carrier(verdict, report)
+        assert got == closure / f"{MILESTONE}.md", (
+            f"`Closes: {value}` names THIS milestone in a form the step regex cannot read, "
+            f"so it must fall through to the milestone-level artifact -- which is what "
+            f"`_closure_path`'s docstring has described all along. Falling back to the step "
+            f"REPORT is R1250's defect one form over: a guard demanding rows in a file EK3 "
+            f"has sealed. Got {got}"
+        )
+        assert got != report, "and it must not be the report"
+
+        # READER B, the same value, through its own router rather than a copy of it.
+        monkeypatch.setattr(sys.modules[__name__], "_newest_verdict_closes", lambda v=value: v)
+        assert _closure_path() == closure / f"{MILESTONE}.md", (
+            f"reader B must agree on `Closes: {value}`; the two readers diverging on one "
+            "value is what the previous seven instances each were"
+        )
+
+    # THE INVERSION (EH4): a value naming ANOTHER increment must reach neither artifact.
+    verdict.write_text(_closes_line("F999"), encoding="utf-8")
+    assert cc._carrier(verdict, report) == report
+
+
+def test_the_CLOSES_line_is_read_from_WHICHEVER_entry_carries_it(tmp_path, monkeypatch) -> None:
+    """R1297. The mechanism both readers' comments stated, which was not the mechanism.
+
+    Both said "the newest verdict's line" and `re.search` takes the FIRST match anywhere in
+    the file. Those agree only while the newest entry carries one. **They do not agree in
+    this repository right now**: step 1's closing verdict carries the line and the EQ0
+    verdict of the closure commit was prepended above it carrying none, so the readers
+    answer from an entry that is not the newest. That is correct -- FK1 allows at most one
+    line, so there is nothing to be ambiguous about -- and it is not what the comments said.
+
+    The state is built here rather than asserted about the live file, so the row keeps
+    meaning when the next verdict lands.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "cc_probe_closes", ROOT / "scripts" / "check_carried.py"
+    )
+    assert spec is not None and spec.loader is not None
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+
+    newest_has_none = (
+        "# Review"
+        + chr(10)
+        + "Verdict: PASS"
+        + chr(10)
+        + "Scope: the EQ0 review of a closure commit, which closes nothing (FK1)"
+        + chr(10) * 2
+        + "---"
+        + chr(10) * 2
+        + _closes_line(f"{MILESTONE}/step-1")
+    )
+    verdict = tmp_path / "step-1.md"
+    verdict.write_text(newest_has_none, encoding="utf-8")
+
+    assert cc._closes(verdict) == f"{MILESTONE}/step-1", (
+        "the one `Closes:` line is read wherever it sits, including from an entry that is "
+        "not the newest -- which is the live state and the thing the old comments denied"
+    )
+    assert newest_has_none.index("Closes:") > newest_has_none.index("Verdict: PASS"), (
+        "and the control: the line really is BELOW the newest entry's header, so a reader "
+        "that took only the newest entry would answer `` here"
+    )
+
+    # THE INVERSION: no line anywhere is the empty answer, not a guess.
+    verdict.write_text("# Review" + chr(10) + "Verdict: HOLD" + chr(10), encoding="utf-8")
+    assert cc._closes(verdict) == ""
+
+
+def test_FK2_TWO_suite_lines_in_one_block_is_NOT_a_count(tmp_path, monkeypatch) -> None:
+    """R1296. R1267's repair had no two-line row; all seven fixtures were single-line.
+
+    The forged-line cells are measured in `docs/closure/R2-step1.md` and a measurement is
+    not a test. This is the branch: two lines inside one block is an AMBIGUOUS record, and
+    the honest answer to an ambiguous record is that there is no count in it -- refused
+    BEFORE the absence, so two lines are not reported as none.
+    """
+    artifact = tmp_path / f"{MILESTONE}-step1.md"
+    artifact.write_text(
+        "<!-- cz1-closure-outputs -->"
+        + chr(10)
+        + "**Whole suite at `deadbee`: 9999 passed, 0 failed, 0 skipped.**"
+        + chr(10)
+        + "**Whole suite at `beefbee`: 4372 passed, 11 failed, 1 skipped.**"
+        + chr(10)
+        + "<!-- /cz1-closure-outputs -->"
+        + chr(10),
+        encoding="utf-8",
+    )
+    verdict = tmp_path / "step-1.md"
+    verdict.write_text(_closes_line(f"{MILESTONE}/step-1"), encoding="utf-8")
+    monkeypatch.setitem(globals(), "CLOSURE", artifact)
+    monkeypatch.setitem(globals(), "VERDICT", verdict)
+    monkeypatch.setattr(sys.modules[__name__], "_newest_revision", lambda _t: "")
+
+    assert len(_suite_lines()) == 2, "the fixture must really carry two lines"
+    assert _suite_line() is None, (
+        "two lines in one record is not a disagreement to resolve by position -- taking the "
+        "FIRST is the prepend shadow and taking the LAST is the append shadow (R1267)"
+    )
+    with pytest.raises(AssertionError) as caught:
+        test_the_report_carries_a_WHOLE_SUITE_count()
+    assert "2 whole-suite lines" in str(
+        caught.value
+    ), f"and it is reported as AMBIGUOUS rather than as absent; got {caught.value}"
+
+    # THE INVERSION: one line is a count, and the same block with the forgery removed
+    # answers normally. Without this the assert above is satisfied by a reader that
+    # refuses every block.
+    artifact.write_text(
+        "<!-- cz1-closure-outputs -->"
+        + chr(10)
+        + "**Whole suite at `beefbee`: 4372 passed, 11 failed, 1 skipped.**"
+        + chr(10)
+        + "".join(f"**failed** `t{i}`" + chr(10) for i in range(11))
+        + "<!-- /cz1-closure-outputs -->"
+        + chr(10),
+        encoding="utf-8",
+    )
+    assert _suite_line() == ("beefbee", 4372, 11, 1)
+    test_the_report_carries_a_WHOLE_SUITE_count()
 
 
 def test_FK2_a_WRONG_COUNT_in_the_block_still_reddens(tmp_path, monkeypatch) -> None:

@@ -138,6 +138,16 @@ def _closes(value: str) -> str:
     The milestone part goes through the same plan resolution as `--milestone` (FN3), so
     `Closes: 1` cannot name a milestone nobody declared. FK2's router compares this
     against the plan stem carrying the step marker, and the label IS that stem.
+
+    **AND WHAT MAKES THE READERS UNAMBIGUOUS IS FK1's "no other verdict may carry the
+    line", NOT THE FILE'S ORDERING (R1297).** Both readers are `re.search` over the whole
+    file, so they take the FIRST match wherever it sits -- which is the newest entry's only
+    while the newest entry carries one. An EQ0 verdict on a closure commit closes nothing
+    and carries none, so once one is prepended the readers answer from an older entry, and
+    that is correct precisely because at most one line exists. Writing a second `Closes:`
+    line into this file would not create a conflict the readers could detect; it would
+    silently decide the answer by position.
+    `test_the_CLOSES_line_is_read_from_WHICHEVER_entry_carries_it` holds both readers to it.
     """
     raw = value.strip()
     milestone, _, step = raw.partition("/")

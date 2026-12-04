@@ -288,6 +288,34 @@ def refuse_unless_locked(lock_file: Path, *, doing: str) -> dict[str, str]:
             f"An empty lock would make this check pass on any environment at all, which "
             f"is worse than no check. The file exists, so its FORMAT changed."
         )
+    # **AND EVERY LINE IS ACCOUNTED FOR, NOT JUST EVERY FORM (R1294).** `unreadable_lines`
+    # closes "a form this reader cannot read"; it does not close "a line this reader READS
+    # AND THEN DISCARDS", which is R1281's other half. Two lines naming one canonical
+    # package -- `types-PyYAML==1` and `types_pyyaml==2`, which PEP 503 collapses to one
+    # key -- are both matched by `_PIN`, so `unreadable_lines` is empty and the pin set is
+    # one SHORT, which compares clean for the dropped one. The accounting below is the
+    # complete check and it is one subtraction: every non-blank non-comment line is a pin
+    # KEY, an editable, or unreadable, and if the three do not sum then a line went
+    # somewhere this reader cannot name.
+    body = [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+    accounted = len(lock) + len(editables(text)) + len(unreadable)
+    if accounted != len(body):
+        raise SystemExit(
+            f"REFUSED: cannot {doing} -- {lock_file} has {len(body)} declaration line(s) "
+            f"and this reader accounts for {accounted}.\n"
+            f"  pins (canonical keys) {len(lock)}\n"
+            f"  editables             {len(editables(text))}\n"
+            f"  unreadable            {len(unreadable)}\n"
+            f"A shortfall means two or more lines collapsed to ONE canonical key -- PEP 503 "
+            f"folds `-`, `_` and `.` -- so a pin was read and then discarded and the check "
+            f"above would pass on an environment that does not satisfy it. A surplus means "
+            f"one line was counted twice. Either way the lock does not say what this reader "
+            f"thinks it says. Declare each distribution once."
+        )
     bad = mismatches(lock)
     if bad:
         lines = "".join(

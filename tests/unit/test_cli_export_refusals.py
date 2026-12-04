@@ -734,3 +734,61 @@ def test_the_sweep_does_NOT_remove_a_tmp_FILE_THIS_FILE_DID_NOT_WRITE(
         )
     finally:
         decoy.unlink(missing_ok=True)
+
+
+def test_ONE_KEY_AT_360_AND_THE_OTHER_AT_0_PROCEEDS(
+    tmp_path: Path, no_hsp: None, engine_wave: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R1293. The cell that HOLDS the R1277 loosening, which no row held.
+
+    `test_360_IS_THE_SAME_DIRECTION_AS_0_AND_PROCEEDS` moves BOTH keys to `360`, so
+    `sorted(declared) == sorted(asked)` and the EXACT comparison R1277 replaced passes it
+    too. Measured by the reviewer: with the modulo predicate reverted to `declared !=
+    asked` and the message left byte-identical, `546 passed`. The repair was right and
+    nothing could tell it from its absence.
+
+    One key at `360` and the other at `0` is the cell that separates them: the exact test
+    refuses it and the modulo rule admits it, because `360` names the direction `0` names
+    (R872) and `uncovered_headings` is the one reader of that question (R1100).
+    """
+    monkeypatch.setattr(cli, "_covered_headings", lambda *a, **k: (0.0, 360.0))
+    spy = _Spy()
+    monkeypatch.setattr(cli.subprocess, "run", spy)
+    cfg = _cfg(tmp_path, [("heading: 0.0,", "heading: 360.0,")], name="onekey360.yaml")
+    assert cli.main(["export", str(cfg)]) == 0, (
+        "the cases sit at 360 deg and `headings:` asks for 0 deg, which is ONE direction. "
+        "An exact comparison refuses this and would be wrong to."
+    )
+    assert len(spy.calls) == 1, "and the engine is invoked exactly once"
+
+
+def test_a_HEADING_ASKED_FOR_THAT_NO_CASE_RUNS_is_refused(
+    tmp_path: Path,
+    no_hsp: None,
+    engine_wave: None,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys,
+) -> None:
+    """R1293's second half: the `unrun` branch of the new message, never printed by a test.
+
+    R1277's repair asks `uncovered_headings` in BOTH directions, and only one of them had
+    a row -- a case at a heading nobody asked for. The other direction is a heading asked
+    for that no case runs, and it is unreachable with the shipped BEM dataset because that
+    covers one heading and `refuse_uncovered_headings` refuses an uncovered one first. So
+    the engine's covered set is substituted with TWO headings, which is the smallest
+    configuration in which the branch exists at all.
+    """
+    monkeypatch.setattr(cli, "_covered_headings", lambda *a, **k: (0.0, 90.0))
+    spy = _Spy()
+    monkeypatch.setattr(cli.subprocess, "run", spy)
+    cfg = _cfg(
+        tmp_path,
+        [("headings: [0.0]", "headings: [0.0, 90.0]")],
+        name="unrun.yaml",
+    )
+    assert cli.main(["export", str(cfg)]) == REFUSED
+    err = capsys.readouterr().err
+    assert (
+        "90.0] deg is asked for and no case runs it" in err
+    ), f"the refusal must name the asked-for heading that nothing runs; got {err!r}"
+    assert spy.calls == [], "and it must refuse before the engine is invoked"
