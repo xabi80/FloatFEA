@@ -1,4 +1,742 @@
 # Review — R2 step 1
+Reviewed commit: af674b17ef089f7dbb1719f3aaa1a6efc6f38e4f
+**Reviewed commit: `af674b17ef089f7dbb1719f3aaa1a6efc6f38e4f`.**
+Verdict: HOLD
+Scope: **`30ec73a..af674b1`, judged at the TIP `af674b17ef089f7dbb1719f3aaa1a6efc6f38e4f`.**
+The scope was extended mid-review at the implementer's request: `30ec73a` is the commit I was
+invoked on, `af674b1` is another reviewer's corpus repair that landed after, and a verdict at
+the older sha would have left the tree red with no commit of the implementer's able to clear
+it. **EB4: COUNTS AGAINST NO STEP'S ROUNDS.** Step 1 remains CLOSED (verdict 71, PASS, at
+`3ebdb36`; DD1) and nothing here reopens it. **NO `Closes:` LINE (FK1).** Ruled under **FR1 as
+GJ5(b) narrows it for R2**.
+
+**THE COMMIT IS RIGHT. R1307 IS ANSWERED IN ALL FOUR PARTS AND EVERY FIGURE OF THE NEW
+SECTION REGENERATES FROM ITS OWN SOURCES.** The two false sentences are withdrawn with the
+withdrawn text QUOTED beside the correction; `:295` and `docs/reviews/F4/step-3.md:148-163`
+are named; the census row is restated under the `deck` row's own domain; the fourth shape is
+named with both its sites; the escalation is withdrawn as SR-88. **THE HOLD IS NOT ON THIS
+COMMIT'S WORK.**
+
+**IT IS ON Â§1 OF THE SEALED STEP REPORT -- THE ONE LIVE ESCALATION -- WHICH PUBLISHES
+`17 of 39` FOR THE DISTANCE BETWEEN THE LOCK AND THE GOLDEN'S INTERPRETER, UNDER A COMMAND
+NOBODY CAN RUN. I FOUND THE DECLARED LOCK AND MEASURED IT: UNDER THE INTERPRETER GJ1
+MANDATES THE ANSWER IS `0 of 39` (R1316).** The implementer raised the item and I verified it
+independently and further: it reached me as a `17 / 34` correction and the measurement against
+the lock gives **0, 34 and 28** across the three interpreters on this machine and **17 in
+none**. That is GJ5(b)'s third head verbatim, so it blocks. Four ledger rows besides -- three
+of them a figure that was right when taken and false at the commit publishing it, **two of
+those three mine** -- and the fourth is R1307's defect one line up from where R1307 was.
+
+**AND THREE OWED THINGS CLOSE IN THIS ROUND, TWO OF THEM MINE.** R1306's `40 = 39 + 1 + 0` was
+owed "from the machine that holds `HSP-runs`" -- I found the lock and the identity HOLDS, with
+`refuse_unless_locked` RETURNING as the control. **My own whole-suite run, abandoned at 8% last
+round, finished this round: `10 failed, 4392 passed in 3475.47s`**, cross-checked against CI's
+exact partition. And the carried CZ1 (iv) condition is taken and satisfied at all four commits
+it was open on.
+
+**DOOR (FV2 / GG2).** Twice, once per sha, and **both succeeded on the first try, which is the
+detector**: `git worktree add -b review/30ec73a6ba6f ... 30ec73a` and then, when the scope
+moved, `git worktree add -b review/af674b17ef08 ... af674b1`.
+`git ls-remote --heads origin 'review/af674b17ef08'` is empty against 22 `review/*` names at
+origin and `git branch --list 'review/af674b1*'` is empty, so **no review of the judged commit
+exists**. The verdict goes on `review/af674b17ef08`, which is the branch named for the sha it
+judges. I worked in those two worktrees and in one detached probe at `d31eb38`, and **wrote
+nothing in the implementer's tree**. Two of my own
+probes modified a file IN MY WORKTREE -- a stray `sed -i` on `examples/platform12_placeholder.yaml`
+and the `check_carried` ablation -- both restored with `git checkout --` and
+`git status --porcelain` empty after each. **That hazard fired twice in one round on my side**;
+in a shared checkout both would have landed on the implementer. Written through
+`scripts/write_verdict.py` (`grep -nE '"(commit|add)"|check_call|\.run\('` -> no match),
+committed on `review/af674b17ef08` and pushed; **my corpus batch is a separate commit before
+it**, `82a39fd`, cherry-picked onto `af674b1` so the branch fast-forwards. **AND I DROPPED ONE
+OF MY OWN COMMITS: `33c0ca5`, my repair of the `55de5f9` splice, is SUPERSEDED BY `af674b1`
+and is not on the review branch.** `af674b1` does the same repair better -- it moves the
+orphaned sentence to the paragraph it belongs in rather than only breaking the line, and it
+strikes two claims besides. Two reviewers repairing one file is the sibling problem one
+directory over from the one GG2 exists for, and the right disposition is for the later and
+better commit to stand alone.
+
+**4 / 4b / 4c, EACH DIFFED SEPARATELY, AND THREE PARTIES SEPARATED IN THE RANGE.**
+`79143b8..af674b1` holds the other reviewer's `55de5f9` and `af674b1` and the implementer's
+`30ec73a`, so **the implementer's work is `55de5f9..30ec73a` and the rest is a reviewer's.**
+```
+cmd    git diff --numstat 30ec73a..af674b1 ; git log -1 --format='%an <%ae>' af674b1
+out    TWO FILES, both under `tests/corpus/`: closure_artifact_published_as_green.txt 21 8 ;
+       nothing_holds_the_routing_branch.txt 9 3. **NOTHING OUTSIDE MY OWN DIRECTORY.**
+cmd    **and the question the extension turns on, measured rather than assumed:** can
+       `af674b1` change any test outcome? Every `CORPUS = ` binding in `tests/`, plus a
+       search for a glob over the directory, plus the two edited filenames as needles
+out    `grep -rn "corpus" tests/ --include=*.py | grep -i glob` -> **(empty)**; every
+       binding names ONE file (`tolerance_marker_exemptions.txt`,
+       `report_status_vocabulary.txt`, `g22_model_configurations.txt`,
+       `g21_rigid_body_frames.txt`, `ci_ladder_gating.txt`); and
+       `grep -rln "closure_artifact_published_as_green\|nothing_holds_the_routing_branch"
+       tests/ scripts/` -> **(empty)**.
+judge  **NO TEST IN THIS REPOSITORY READS EITHER EDITED FILE AND NOTHING GLOBS THE
+       DIRECTORY**, so `af674b1` cannot move a test result and my whole-suite run at
+       `30ec73a` describes the judged tree. That is why the extension is cheap, and it is a
+       measurement rather than "it is only data". The same fact says my own batch is read by
+       no test either -- which is `docs/SUPERVISOR.md`'s design ("test data, never test
+       code") and why the coverage number below is mine and not a gate's
+```
+**AND THE IMPLEMENTER'S OWN RANGE, `55de5f9..30ec73a`:**
+```
+cmd    git diff --numstat 55de5f9..30ec73a
+out    FOUR FILES, 320 insertions, 30 deletions: docs/closure/R2-step1.md 231 18 ;
+       docs/directives/FZ.md 54 0 ; tests/test_report_carried.py 20 6 ;
+       tests/unit/test_floatsim_env.py 15 6
+cmd    git diff --name-only cab2426..30ec73a -- tests/verification floatfea data scripts
+         examples results
+out    **(empty).** NOTHING under `floatfea/`, `data/`, `scripts/`, `examples/`, `results/`
+       or `tests/verification/` has moved since the commit I last judged -- so no CZ0 (a)
+       defect can have been introduced, no published deliverable moved, and verdict 74's
+       rung-4 measurement still describes this tree byte for byte
+cmd    git diff -- floatfea/tolerances.py | wc -l , over 79143b8.. / cab2426.. / ed5b859..
+out    **0 / 0 / 0** -- this round, since the last judged commit, and the WHOLE STEP. The
+       implementer asked me to measure it rather than take the belief. Measured
+cmd    git diff ed5b859..30ec73a -- .claude docs/SUPERVISOR.md | wc -l
+       git diff ed5b859..30ec73a -- tests/conftest.py 'tests/**/conftest.py' | wc -l
+       git ls-files -- tests/conftest.py 'tests/**/conftest.py'
+out    **0 and 0 ACROSS THE WHOLE STEP**, not just this round, so no STOP-class finding
+       arises and nothing under `tests/` can rewrite a rung's own record. `tests/conftest.py`
+       -- the second glob matches nothing and the first is the only conftest, as expected
+cmd    git diff 55de5f9..30ec73a | grep -cE '^[-+].*_COUNTER' ;
+       git diff --name-only 79143b8..30ec73a | grep -E "docs/reviews|docs/reports"
+out    **0** / **(empty)** -- EU1 does not arise; **EK3 IS NOT BREACHED**, the sealed step
+       report is untouched and the implementer wrote in neither of my directories
+cmd    and the one claim a CZ0 (c) finding could turn on, measured not eyeballed: `ast.parse`
+       of both test files at `79143b8` and `30ec73a`, every docstring stripped, `ast.dump`
+       compared
+out    raw identical FALSE / **AST-minus-docstrings identical TRUE**, both files. **NOT ONE
+       assertion, threshold, parametrisation or collection changed.** A diff can read as
+       prose-only and be wrong about a character inside a string an assertion compares; the
+       stripped AST cannot. **CZ0 (c) is not engaged by this commit at all**
+```
+
+Tests: **4392 passed, 10 failed, 0 skipped**, my own whole-suite run, finished.
+**AND THE OWED FIGURE IS DISCHARGED: I DID NOT ABANDON IT THIS TIME.** Every figure below is
+my own run or my own read of a CI log, in my own worktrees, in the project's `.venv`,
+`-p no:randomly`. I took no count from the commit message.
+```
+cmd    python -m pytest -q -p no:randomly   (**THE WHOLE SUITE**, in my worktree, which the
+       diff block above measures to be the same executable tree as the judged `af674b1`)
+out    **10 failed, 4392 passed, 2 warnings in 3475.47s (0:57:55)**, and the ten by name:
+         test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree   (R1223)
+         test_the_npz_is_NOT_STALE_against_the_code_that_generated_it         (R1225)
+         test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW                       (FT1 limb two)
+         7 x test_the_guard_survives_the_state[baseline, non_numeric_step_suffix,
+           superscript_digit_step_number, draft_suffix_beside_a_step_report,
+           step_number_is_the_empty_string, verdict_amended_after_the_commit_the_report_
+           answers, zero_padded_step_number]
+       **THIS IS THE FIGURE I OWED FROM LAST ROUND AND ABANDONED AT 8%. IT IS TAKEN.**
+       Nothing outside the known set, so CZ1 (iv) is not engaged by any of the ten
+cmd    **AND I CROSS-CHECKED IT AGAINST CI's PARTITION BEFORE THE RUN FINISHED, WHICH IS
+       WHY IT IS A CROSS-CHECK AND NOT A RESTATEMENT.** First that the partition is EXACT,
+       because a partition with a gap would be the whole defect:
+out      pytest tests                --collect-only  ->  **4402** tests collected
+         tests/unit                                  ->   548
+         tests --ignore=unit --ignore=verification --ignore=regression  ->  1265
+         tests/verification                          ->  2107
+         tests/regression                            ->   482
+       **548 + 1265 + 2107 + 482 = 4402**, and `.github/workflows/ci.yml:439/451/567-603`
+       runs exactly those five selections (`tests/verification` as rungs 1, 2, 3, 4, 5 and
+       rung 6's step as `empty:tests/verification/rung6 full:tests/regression`), with
+       `tests/verification/` holding nothing but `rung1..rung6` and no top-level test file.
+       **NO OVERLAP AND NO GAP, MEASURED.**
+cmd    then the parent's CONCLUDED run 47307247727, per step and per rung
+out    unit tests  **548 passed**, 0 failed   |  guards  **8 failed, 1257 passed** = 1265
+       rung 1 1276 / 0   rung 2 66 / 0   rung 3 333 / 0   rung 5 87 / 0
+       rung 6 482 / **1** -> test_R756...   rung 4 345 / **1** -> test_the_npz_is_NOT_STALE...
+       **= 4402 collected, 10 failed, 4392 passed**, with all ten ids named.
+judge  **THE TWO AGREE EXACTLY -- count for count and id for id**, one of them on a machine
+       neither party controls, and they were derived independently: the partition figure was
+       assembled from `--collect-only` and a CI log while the local run was still at 49%.
+       `4392 + 10 = 4402` both ways. A single number agreeing with itself proves nothing;
+       two routes to it, one of them not mine, is the measurement
+note   **ONE CONFOUND I INTRODUCED AND THEN REMOVED, RECORDED RATHER THAN HIDDEN.** To
+       attribute an early red I started a SECOND pytest -- `tests/regression` with the slow
+       f6 module ignored -- in the SAME worktree while the whole-suite run was in flight.
+       Two pytest processes regenerating the same deliverables in one tree is a variable I
+       had no business adding, so I killed it by PID (`taskkill`, both processes) and
+       verified `git status --porcelain` empty afterwards. **It produced no result and none
+       is quoted from it.** The run it contended with finished anyway, 57:55 of wall time,
+       and the red it was started to attribute turned out to be `test_R756` -- which the
+       finished failed list names, so the probe was unnecessary as well as unwise
+cmd    python -m pytest tests/test_report_carried.py tests/test_report_guard_states.py -q
+out    **8 failed, 284 passed in 146.31s** -- the same eight ids CI reports, and the EG3 (ii)
+       state-(2) measurement, taken at the judged commit
+cmd    python -m pytest <the four root guards> tests/test_marker_exemption_corpus.py
+         tests/test_report_vocabulary_corpus.py -q -p no:randomly   **AT `af674b1` WITH MY
+         OWN BATCH CHERRY-PICKED** -- i.e. the tree the implementer gets after the
+         fast-forward, which is the state nobody else can measure
+out    **381 passed.** Both corpus-reading guards, the collected-set golden, the prose
+       guard, the tolerance-literal guard and `test_one_gravity` are green on the
+       post-merge tree, so neither `af674b1` nor my batch reddens anything
+cmd    ruff check floatfea tests scripts ; black --check floatfea tests ; same + scripts ;
+       mypy floatfea ; check_carried     (at `af674b1` + my batch, clean tree)
+out    All checks passed! / **134** files / **168** files / no issues in **46** source files
+       / "all **44** findings carried". **All five reproduce at the JUDGED sha, not only at
+       `30ec73a`.** `168` is the commit's three-directory selection and `134` is CZ1 (ii)'s
+       two-directory one, recorded separately rather than one read as the other
+cmd    python scripts/check_carried.py ; echo $?   -- and the ablation
+out    "all **44** findings carried", exit **0**; with every `R1311` renamed in the artifact
+       it prints "omits R1311 / 44 declared; 43 carried" and exits **1**. **The green is a
+       measurement.** My five new rows resolve at 1 to 6 hits each; the control `R1399` at 0
+cmd    git diff 79143b8..30ec73a | grep -oE "test_[A-Za-z0-9_]+" | sort -u (13), against
+       pytest --collect-only (1019 names), comm -23
+out    **0 phantoms.** The five non-collecting tokens are three module stems (all three files
+       present) and two ids the artifact truncates with an ellipsis, both collecting in full
+```
+
+**THE EIGHT LOCAL REDS, AGAINST THE FS1/FT1 PREDICATE, ID BY ID (EG3 (i)).**
+`test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW` is **FT1 limb two, named by name in
+`CLAUDE.md`**: its subject is the commit carrying it. The seven
+`test_the_guard_survives_the_state[...]` are a cascade of that one **by measurement**: I ran
+the file alone and read each inner list -- 7 states, 7 inner runs of `1 failed, 267 passed`,
+and the single inner id is `test_the_CI_TABLE...` **in all seven, one occurrence each**.
+**The parametrisation is 24 ids and 17 are GREEN**, so this is a measured subset, not a family
+ruled by class -- which is what R629 is why. **R835: unchanged, R2 (GE3).**
+
+CI AT THE JUDGED COMMIT (CA2, GF3 d -- the full forty characters). **FP1 IS SATISFIED
+DIRECTLY AND GC2 DOES NOT ARISE**, which I checked rather than assumed: `af674b1`'s diff is
+`tests/corpus/**`, which CO3 deliberately leaves OUT of `paths-ignore`, so the push does
+trigger a workflow and the judged commit has its own run.
+```
+cmd    gh run list --commit af674b17ef089f7dbb1719f3aaa1a6efc6f38e4f --json
+         status,conclusion,databaseId,workflowName,event,headBranch
+out    **TWO runs at the judged sha's own forty characters**: 47313051948, `in_progress`,
+       pushed on `corpus/finish-the-spliced-sentence`; and 47313244594, **`pending`**,
+       pushed on `F3`. **NEITHER IS CONCLUDED AND NEITHER IS A PASS**, recorded as that
+       rather than passed over. `git rev-parse` first, because a seven-character sha
+       returns `[]` silently
+       **NOT CK2:** the jobs carry 14 to 21 steps and real durations, not the two-second
+       no-runner shape, and the two `CI determinism` legs are `workflow_dispatch`-only --
+       **UNAVAILABLE, NOT GREEN**
+cmd    gh run view 47313051948, per job and per step -- **the `lint, unit and guards` job
+       CONCLUDED while I was writing, AT THE JUDGED SHA ITSELF**
+out    lint, unit and guards  FAILURE, 21 steps: 5 actionlint, 6 ruff, 7 black --check,
+         8 mypy and **9 unit tests** ALL SUCCESS; **10 `guards and meta-tests` the ONLY red
+         step, and SEEN TO HAVE RUN** rather than skipped behind an earlier red -- CZ1 (iii)
+         satisfied at the judged commit and not by proxy
+       the verification ladder  `in_progress`, but **rungs 1, 2 and 3 have concluded
+         SUCCESS AT THE JUDGED SHA ITSELF** -- so the one thing that would make this a STOP
+         is measured at `af674b1` and not by proxy. Rung 6 is in flight, 4 and 5 pending
+       -- the per-id failed list is NOT retrievable yet (`gh` refuses logs for a run in
+          flight: "logs will be available when it is complete"), so the ids come from the
+          parent's concluded run and from my own local runs, which the reachability
+          measurement licenses
+cmd    so the IMMEDIATE PARENT's run, 47307247727 at `30ec73a`, which **CONCLUDED while I
+       was writing** -- read per job, per step, per rung and per id
+out    lint, unit and guards  FAILURE, 21 steps: actionlint, ruff, black --check, mypy and
+         **unit tests** ALL SUCCESS; `guards and meta-tests` the ONLY red step --
+         **seen to have RUN rather than skipped behind an earlier red**, which is the one
+         question CZ1 (iii) exists for -- at **8 failed, 1257 passed**, and its eight ids
+         are the eight traced above, each planted state printing `1 failed, 267 passed`
+       the verification ladder  FAILURE: **rungs 1, 2, 3 and 5 GREEN** (1276 / 66 / 333 /
+         87 collected, 0 failed); rung 6 `482 collected, 1 failed` ->
+         `test_R756_the_SHIPPED_report_IS_a_regeneration_of_the_current_tree`; rung 4
+         `345 collected, 1 failed` -> `test_the_npz_is_NOT_STALE_against_the_code_that_
+         generated_it`. **NOTHING ELSE**
+judge  **NOT A RED-CI HOLD UNDER CA2, AND NOT A STOP.** Every red at the parent reaches the
+       FS1/FT1 predicate or is one of the two escalated ids, and **no low rung is red
+       anywhere in the range.** The judged sha's own two runs are recorded as **NOT
+       CONCLUDED**, which is the honest state and not a pass -- and the parent's concluded
+       run describes the judged tree for the reason measured in the diff block: `af674b1`
+       edits two corpus files that no test reads and no glob reaches. **I state both shas
+       and the diff listing rather than letting the parent's green stand in silently**,
+       which is the shape GC2 uses -- even though GC2 itself does not apply, `tests/corpus/**`
+       not being paths-ignored
+```
+
+**AND THE CARRIED CZ1 (iv) CONDITION IS NOW TAKEN AND SATISFIED FOR ALL FOUR COMMITS IT WAS
+OPEN ON -- THREE OF THEM CONCLUDING WHILE I WROTE.** The condition: rung 5 red, or 4 or 6 red
+naming anything other than the two escalated ids, is CZ1 (iv) and not a boundary red.
+```
+cmd    gh run view 47295302006 / 47300213066 / 47301593988 / 47307247727 --log , read PER
+       RUNG AND PER ID rather than per job conclusion
+out    `d31eb38`, `4756ac1`, `cab2426` and `30ec73a` -- **ALL FOUR CONCLUDED.** Rungs 1, 2, 3
+       and 5 GREEN at every one, at **1276 / 66 / 333 / 87 collected, 0 failed**, identical
+       rung for rung. Rung 6 at each: `482 collected, 1 failed` -> `test_R756_the_SHIPPED_
+       report_IS_a_regeneration_of_the_current_tree`. Rung 4 at each: `345 collected, 1
+       failed` -> `test_the_npz_is_NOT_STALE_against_the_code_that_generated_it`.
+       **NOTHING ELSE AT ANY OF THE FOUR**
+judge  **SATISFIED AT ALL FOUR: R1223 and R1225 and no third.** The four being identical
+       rung-for-rung also measures something nobody had: **a verdict commit and a corpus
+       commit change nothing the ladder runs**, which is the premise the whole boundary-red
+       carve-out rests on and which had been argued rather than measured. Only `af674b1`'s
+       own two runs remain in flight, and they cannot differ for the reason measured above
+```
+
+## Carried
+
+* **R1307 -- ANSWERED, ALL FOUR PARTS, EVERY PASTED OUTPUT REGENERATED.** `sed` over
+  `test_f4_g41_dynamic.py:288-300`, `buoy_centers_ref.json:1-10`,
+  `export_buoy_centers_ref.py:205-212` and `:78-82`, `results/F6/floatfea_results_report.md:87-92`
+  and `docs/reviews/F4/step-3.md:148-163`: **every one matches the artifact's paste character
+  for character and every line number resolves** -- `:295` IS the assert (288+7), `:7` IS
+  `"hsp_tag": "floatfea-ref-1"`, `:209` IS `"hsp_tag": hsp_pin.HSP_TAG,` (205+4). **And the
+  one claim I could have taken on the artifact's word I did not:**
+  `grep -n "FloatSim pin" scripts/measure/f6_results_report.py` is `:731 w(f"FloatSim pin :
+  {HSP_TAG}")` with `HSP_TAG` imported at `:61` from `floatfea.hsp_pin`, beside `:732`'s
+  `{prov['hsp_tag']}` -- **so the two-label shape really is the AUTHORITY beside the
+  DECLARATION**, not two spellings of the declaration, which is what makes "reading 2 is
+  already in force" a measurement rather than a resemblance.
+* **R1308 -- ANSWERED, AND THE NEW NEEDLE CAN FAIL, WHICH IS THE PART THAT MATTERED.** At
+  `d31eb38` `grep -rn "unreadable_lines" tests/ --include=*.py` gives **no output, exit 1** --
+  a genuine empty, not an error -- and **8 hits** at `30ec73a`; the old spelling still answers
+  `grep: tests/: Is a directory`, **exit 2**, on any tree. Both wrong spellings are recorded
+  beside it, which is more than I asked. **But the repair republished the wrong file count:
+  R1312.**
+* **R1309, R1310, R1311 -- LEDGERED AS ASKED**, and the artifact's own generalisation (both
+  answers narrower than the question, the family five deep with three of the five its own) is
+  better than the three rows. I spent no round on them.
+* **R1288 -- OPEN, BLOCKING, CORRECTLY ABSENT FROM THE CODE, NO LONGER WAITING ON A RULING.**
+  I re-ran the census wider than the one that produced R1307:
+  `git grep -n "hsp_tag" -- . | grep -v "^docs/"` is **33 lines**, and the only use of the
+  DECLARED value is still `floatfea/run/config.py:935`, `self.floatsim.tag or "(not
+  declared)"` -- emitted, never compared. **The fourth value the old census missed is in the
+  list.** `grep -n "R1288\|hsp_tag" docs/milestones/R2.md` is one unrelated hit, so **the
+  LOCKED PLAN carries no pending ruling** and withdrawing the escalation leaves nothing stale.
+  **THE WITHDRAWAL IS RIGHT, AND ITS GOVERNING GROUND IS NOT RULE 7 BUT HEAD (f) NOT
+  APPLYING -- ON TWO COUNTS.** `sed -n '50,51p' docs/directives/FZ.md` is "Two defensible
+  readings that give DIFFERENT published numbers, where no convention or test picks one":
+  these readings change published CONTENT and not numbers, **and** a convention with a
+  finding number, four negative controls and a verdict behind it is exactly such a test.
+  Rule 7 is the auxiliary, and `sed -n '35,37p'` shows its subject is "ambiguous DIRECTIVE
+  wording", which this is not -- `CLAUDE.md`'s own one-line paraphrase drops the word
+  `directive`, which is where verdict 74 and then SR-88 got the citation. **The decision is
+  unaffected and I am not holding on a clause number**; I record the head that governs so a
+  later reader does not find the withdrawal resting on a rule about directive text.
+* **R1306's FIGURE -- CLOSED. I MEASURED IT TWO WAYS, AND THE SECOND IS THE ONE THAT
+  COUNTS.** The declared lock is
+  `C:\Users\xlama\OneDrive\Documents\buoy\HSP-runs\requirements-lock.txt` (the path the
+  report names at `:304`), sha256 `c43531ee...`, **byte-identical** to the copy at
+  `AppData\Local\hsp-fast`. Run through the SHIPPED readers -- `parse_lock`, `editables`,
+  `unreadable_lines` -- in all three interpreters: **body 40, pins 39, editables 1,
+  unreadable 0.** `40 = 39 + 1 + 0` **HOLDS**, on the real file rather than on a fixture, and
+  the editable is the `-e git+...HSP.git@928ae474#egg=floatsim` line. **This also gives R1310
+  the instance its fixture could not have**: a lock whose editable term is 1 rather than 0.
+  **AND THE CONTROL, which the implementer's own figure and my first one both lacked:** calling
+  the readers directly proves nothing about the shipped path, so I called
+  `refuse_unless_locked(<the lock>, doing=...)` in `.venv-floatsim` and it **RETURNED rather
+  than raising**, handing back **39 pins with `numpy` = `2.4.4`**. The function cannot reach
+  the pin comparison unless the accounting refusal has passed, so one clean return measures
+  the accounting AND the comparison at the entry point. In `.venv` the same call RAISES at
+  `34 of 39`. **That is R1306 closed, `0 of 39` confirmed from the shipped entry point, and
+  the lock's `numpy==2.4.4` read off the returned dict rather than off a file.** The
+  distinction between the readers and the entry point was the `d31eb38` reviewer's, and it is
+  the right one.
+* **MY OWN WHOLE-SUITE FIGURE -- OWED LAST ROUND, TAKEN THIS ROUND, AND IT RAN TO THE END.**
+  `10 failed, 4392 passed in 3475.47s`, every id named above, cross-checked against CI's exact
+  partition. Last round I started this run and abandoned it at 8% and recorded it as owed;
+  this round I let it finish, which cost 58 minutes of wall time and nothing else. The
+  `cab2426` sha specifically is still unmeasured and I withdraw THAT as a requirement rather
+  than leave it owed forever: `git diff --name-only cab2426..30ec73a` lists only `docs/`,
+  `tests/corpus/` and two docstrings whose **stripped ASTs are identical** -- no test body, no
+  fixture, no production line -- so the run I did take measures the same executable tree. Both
+  shas and the listing are named, which is the shape GC2 uses one artifact over.
+* **R1223 / R1225 -- OPEN, ESCALATED, STILL XABIER's, AND THE CHEAP WRONG REPAIR DECLINED
+  AGAIN.** `git diff 79143b8..af674b1 -- data/` is **empty**, so nothing in this range touched
+  the golden. **I give no round count for the declining**, because the two counts in the record
+  disagree -- verdict 74's `Carried` says "a THIRTEENTH round" and the artifact's own table
+  says "a tenth" -- and publishing either would be the defect this verdict spends four rows
+  on.
+* **FS1/FT1 INHERITANCE CASE -- CARRIED, STILL XABIER's**, applied by inheritance again and
+  measured id by id rather than assumed.
+* **Verdict 71's eleven rows, verdict 58's fourteen and the routed list -- IN THE ARTIFACT or
+  carried as routed**, `check_carried` agreeing over all 44 at exit 0 with the ablation above.
+
+## Findings
+
+**ONE BLOCKS. FIVE ARE LEDGER ROWS, ONE LINE EACH PLUS ITS MEASUREMENT (GA3).** For the five,
+the FR1 sentence cannot be written: none can put a wrong number in a gate, a CSV or a published
+engineering figure, and none sits in a decision item addressed to Xabier. **I say that per row
+rather than once**, because R1317 is the one where saying it required an ablation rather than a
+classification.
+
+**R1316. (BLOCKS -- GJ5(b), a wrong statement inside a decision item addressed to Xabier)
+Â§1(ii) OF THE STEP REPORT PUBLISHES `17 of 39` AS THE DISTANCE BETWEEN THE LOCK AND THE
+GOLDEN'S INTERPRETER. UNDER THE INTERPRETER GJ1 MANDATES IT IS `0 of 39`, AND NO INTERPRETER
+ON THIS MACHINE GIVES 17.**
+```
+claim  docs/reports/R2/step-1.md:169-182 -- "this interpreter does not satisfy 17 of the
+       lock's 39 pins", eight pairs listed plus "... and 9 more", and "Seventeen of
+       thirty-nine, and `xarray` -- which reads the BEM `.nc` -- is one of them"
+cmd    the DECLARED lock -- the path Â§5a names at `:304`,
+       C:\Users\xlama\OneDrive\Documents\buoy\HSP-runs\requirements-lock.txt -- read with
+       the SHIPPED `parse_lock` / `mismatches` from `floatfea/floatsim_env.py`, once per
+       interpreter, nothing else varied
+out    lock sha256 c43531ee... , byte-identical to the AppData\Local\hsp-fast copy;
+       body 40, pins 39, editables 1, unreadable 0
+       **.venv-floatsim   0 of 39**   <- GJ1's run environment, named by the report itself
+                                         at `:306`, `:1615`, `:1629` and `:1648`
+       .venv             34 of 39     <- the dev interpreter
+       .venv-probe-240   28 of 39     <- the numpy-2.4.0 probe
+       **17 IN NONE OF THE THREE**
+cell   ONE VARIABLE, THREE VALUES: same lock, same reader, same commit, the interpreter
+       moved. And the reader is not vacuous -- it names 34 and 28 individual pins, and
+       `0 of 39` is a measured zero on an environment built from that file
+cmd    and the one escape this finding could have had, closed: could the LOCK have moved
+       since the report?
+out    **No.** The report's own R1281 row at `:1123` reads "`HSP-runs/requirements-lock.txt`
+       | the file is untouched | **no change** -- HSP's file, read-only under GI1", so the
+       lock I measured is the lock Â§1 measured, and column 1 matching it eight for eight is
+       what identifies the columns
+cmd    and the two columns identified against the lock file itself
+out    **COLUMN 1 IS THE LOCK, all eight exactly**: certifi 2026.7.22, click 8.3.2,
+       hypothesis 6.152.1, pydantic 2.13.2, pytest 9.0.3, ruff 0.15.11, scipy 1.17.1,
+       xarray 2026.7.0. **COLUMN 2 IS NO INTERPRETER THAT EXISTS HERE**: `click 8.3.3` is in
+       none of the three; certifi/pydantic/xarray are `.venv-probe-240`'s values and
+       hypothesis/pytest/ruff/scipy are `.venv`'s
+cmd    and then the SHIPPED refusal itself, `refuse_unless_locked` against the real lock
+       with Â§1's own `doing` string, output pasted verbatim
+out    "REFUSED: cannot read the BEM dataset's covered headings -- this interpreter does
+        not satisfy **34** of the lock's 39 pins."
+         "  click: lock 8.3.2, this interpreter 8.5.1"
+         "  **xarray: lock 2026.7.0, this interpreter ABSENT**"
+         "  interpreter C:\dev\floatfea\.venv\Scripts\python.exe"
+         "  lock        C:\Users\xlama\OneDrive\Documents\buoy\HSP-runs\requirements-lock.txt"
+rule   **so the command's own first line reads 34 in the dev interpreter, the per-pin form
+       is `lock X, this interpreter Y`, and the output NAMES THE INTERPRETER AND THE LOCK**
+       -- the two lines Â§1's `out` block drops
+judge  **THE SILENTLY WRONG RESULT:** Xabier rules on Â§1's options 1/2/3 -- whether to
+       re-baseline the published golden `data/f4/dynamic_inputs.npz` and every figure
+       downstream of it -- and the premise he reads for that ruling is that the locked
+       environment is 17/39 away from the golden's interpreter, with `xarray`, the reader of
+       the BEM dataset, among the mismatches. **Measured against the lock: the locked
+       interpreter is 0 of 39 and `xarray` matches it exactly** (lock 2026.7.0, installed
+       2026.7.0), while in `.venv` xarray is **ABSENT** -- a missing package, which
+       `mismatches()`'s own docstring keeps apart from a wrong version "because a missing
+       package and a wrong version have different repairs". **So the one sentence is wrong
+       about both existing interpreters in OPPOSITE directions**, and the figure reads as a
+       distance where the directive's own environment has none.
+       **And the `cmd` cannot be run as published:** `FLOATFEA_HSP_RUNS=...` elides the value
+       and `python` names no interpreter, while the figure is entirely a property of the
+       interpreter. The `out` is not the command's output either -- it is a two-column
+       reflow that **drops the `interpreter` line the code prints**, which is the one line
+       that would have identified it. That is why nothing in seven rounds could re-take it.
+       **AND THE ESCALATION LOSES NOTHING BY DROPPING BOTH, WHICH IS WHY THIS IS CHEAP.**
+       The report's own decision line at `:24` already carries the re-takeable form of
+       Â§1(ii)'s thesis -- "pinning the threads breaks it, **and so does the lock's own numpy
+       `2.4.4`**" -- and I confirmed it at the source: the lock pins `numpy==2.4.4` and the
+       golden reproduces only at `2.4.0` (`.venv-probe-240` carries 2.4.0, `.venv-floatsim`
+       2.4.4). That is ONE NAMED PIN, read off the lock, with no interpreter to identify and
+       nothing to elide. **So "restore the lock" and "restore the environment the golden was
+       made in" really are different actions, and Â§1(ii)'s count and `xarray` clause are the
+       only part of the premise nobody can re-take. Â§1(iii)'s decision does not turn on 17
+       against 34 against 0, and I am not holding the ruling -- I am holding the figure and
+       the clause.**
+       **The mechanism is worth more than the row.** This survived three reviewed revisions
+       and four post-closure rounds because **it was never in any diff**: EK3 seals the
+       report, and sealing is exactly what stops a figure being re-measured, so for Â§1 the
+       seal and "every figure is regenerated at the report's own commit" point in opposite
+       directions. **I adopt the standing habit the previous reviewer proposed: re-run the
+       live escalation's commands every round, diff or no diff.** It is a reading habit and
+       **not apparatus** -- no guard, no scanner, no generator -- so the freeze is untouched.
+```
+***Closed when*** `docs/closure/R2-step1.md` or step 2's `Carried` carries, and the
+escalation to Xabier carries with it: (i) the count with **the interpreter named** and a
+**runnable** command -- no `...`, no bare `python` -- for each interpreter it is claimed of,
+and the locked interpreter's `0 of 39` among them; (ii) the `xarray` clause withdrawn, or
+restated as absent in the dev interpreter and satisfied in the locked one; (iii) the `out`
+pasted verbatim including the `interpreter` line, or marked as a reflow; and (iv) the lock's
+`numpy==2.4.4` against the golden's `2.4.0` as the statement that restoring the lock is not
+restoring the golden's environment, because that one needs no interpreter to be re-taken.
+
+**R1312. (ledger -- BP0/CP3) THE REPAIR OF R1308 REPUBLISHED TWO OF MY OWN FIGURES THAT DO NOT
+REPRODUCE, AND NO SPELLING OF THE NEEDLE GIVES THE PUBLISHED COUNT.** `tests/unit/test_floatsim_env.py:297`,
+`docs/closure/R2-step1.md:855` and the commit message all say "16 lines in **8 files** at
+`d31eb38`"; in a detached worktree there, `grep -rn "unreadable" tests/ | wc -l` with
+`grep -rln ... | wc -l` gives **16 lines / 6 FILES**, and the message's own wider spelling
+`"unreadable\|cannot read"` gives **32 / 13** -- **neither spelling gives 8**, so it is not
+another needle's answer. Second figure: "the artifact named that very test three times" --
+`git show cab2426:docs/closure/R2-step1.md | grep -o "test_the_npz_is_NOT_STALE" | wc -l` is
+**2** (`:62` and `:851` by name; `:912` names it as "rung 4's staleness gate"). **Both figures
+are MINE**, published in verdict 74 and carried across into a docstring, an artifact row and a
+commit message. *Not blocking:* a file count in a docstring is no tool output, no engineering
+number, no decision item. Recorded because it is R1308's own defect one layer out -- the
+needle was fixed and the number beside it was not re-run.
+***Closed when*** the three sites read `6 files`, or drop the file count, and the "three
+times" sentence says two by name and one by description.
+
+**R1313. (ledger -- BP0) "NINE CITATIONS ACROSS THREE VERDICT FILES" IS TEN AT THE COMMIT THAT
+PUBLISHES IT, AND THE REBASE MOVED IT: BYTES IDENTICAL, MEASUREMENT NOT.**
+`tests/test_report_carried.py:3111-3114`, and `docs/directives/FZ.md:1486` with its table at
+`:1497-1500`, publish **nine** under the command that produced it.
+`grep -rc "_newest_verdict_closes" docs/reviews/ | grep -v ":0"` at five commits: `78943d9`
+**9** (2+5+2), `cab2426` **9**, `79143b8` -- my verdict 74 landing -- **10** (2+5+**3**),
+`55de5f9` **10**, `30ec73a` **10**. **ONE VARIABLE, AND IT IS THE PARENT:** `78943d9`'s parent
+is `cab2426`, and `git diff 78943d9 55de5f9 --` the two retired corpus files is **0 lines**, so
+the bytes never moved and the rebase moved the tree the figure counts. The derived "two
+citation sites of **eleven**" reads twelve under the same arithmetic, in which the `9` is an
+occurrence count and the `2` beside it a file count. *Not blocking:* SR-87's own text says the
+count is not the settling reason, so the ruling does not move. **And this figure is
+structurally guaranteed to go stale** -- it counts citations in `docs/reviews/`, which
+accumulates under DX2 and which neither party may edit, so every verdict naming the identifier,
+including this one, increments it. Nothing in the suite checks it and **no new apparatus is
+asked for**: the repair is to delete a number that cannot be kept true.
+**AND `af674b1` ADDED TWO MORE SITES AN HOUR LATER, IN MY OWN DIRECTORY.** Both edited corpus
+notes now publish "nine citations of the old name sit in three verdict files"; measured at
+`af674b1`, `grep -rc "_newest_verdict_closes" docs/reviews/ | grep -v ":0"` is
+`F6b/step-1.md:2`, `R2/step-0.md:5`, `R2/step-1.md:3` -- **TOTAL 10**. **Four sites now, and
+the proof that re-taking the number is not the repair is that THIS VERDICT increments it
+again.** I have deliberately NOT edited another reviewer's note one commit after it was
+written -- that is the sibling problem and the count would be wrong again by the time this
+verdict landed.
+***Closed when*** the four sites state the constraint without a count -- "sealed citations in a
+directory neither party may edit, which accumulates" -- or carry the sha the count was taken
+at. The two in `tests/corpus/` are the reviewer's to fix, not the implementer's. One line over:
+`docs/directives/FZ.md:1486` has no blank line before SR-87's heading (SR-88 at `:1516` has
+one), so the struck residual and the sentence striking it render as one paragraph.
+
+**R1314. (ledger -- BP0, and it is R1307's DEFECT ONE LINE UP FROM WHERE R1307 WAS) THE CENSUS
+ROW WAS RESTATED UNDER THE `deck` ROW's DOMAIN AND THE `claim` LINE ABOVE THE TABLE WAS NOT.**
+`docs/closure/R2-step1.md:983-984` still reads "of the provenance fields with an authority in
+hand, exactly one is compared on neither path". Read against the restated table's own rows:
+`froude_lambda` compared on BOTH paths; `deck` **"HELD by rung 4's staleness gate"** and
+`grep -rn "blob_sha" floatfea/` is a single COMMENT at `hsp_pin.py:40`, so `deck` is compared
+on **neither path either**; `hsp_tag` "NOT compared on the export path, NOT compared on the run
+path". **So two of the four are compared on neither path, not one.** The judge line two lines
+below carries the precise statement -- "what is compared nowhere is the value the CONFIGURATION
+declares" -- and the row carries both gates, which is what my condition (ii) asked for and got.
+*Not blocking:* the section is no longer a decision item, the escalation having been withdrawn,
+and nothing is decided from that line. Recorded because the fix was applied to the row and the
+row's own heading was left, which is exactly the shape of the finding it was fixing.
+***Closed when*** the `claim` line says what the judge line says, or names both fields no path
+compares and how they differ.
+
+**R1315. (ledger, forward-looking rather than a defect today) `split()[0]`'s CRASH SET IS
+EXACTLY THE `isspace()`-ONLY DECLARATIONS, AND `floatsim.tag`'s DESIGNED DEFAULT IS IN IT.**
+32 cells, 24 of them written into a copy of `examples/platform12_placeholder.yaml` inside
+`examples/` and loaded through the real `load_config`: **4 refused by the loader, 19 a definite
+PASS or REFUSE, 9 raising `IndexError`.** Every unpinned state refuses, including
+`floatfea-ref-10` -- of which the pin IS a prefix -- and `FLOATFEA-REF-1`; every pinned form
+passes. **The 9 raisers are a theorem, not a sample:** `s.split()` is `[]` iff `s` has no
+non-whitespace character, measured at U+0009, U+000A, U+000B, U+000C, U+000D, U+0020, U+00A0
+and U+3000, with U+200B, U+FEFF and U+0000 refusing cleanly on the other side. The shipped rule
+is TWO lines -- `assert recorded, ...` at `:294`, then the comparison at `:295` -- and the
+artifact quotes both while its prose names only the second. **On the sidecar an empty tag is a
+defect and the first line refuses it; on the configuration an empty tag is LEGAL
+(`config.py:869`, and `:1779` says so in terms), so the two-line rule cannot be copied across:
+this path has three dispositions, not two.** *Not blocking:* nothing is wrong today and the
+rule as QUOTED carries its guard. Two cells for the implementer's eye: `tag: "   "` is TRUTHY,
+so `config.py:935`'s `or` never fires and three spaces publish AS the HSP tag into
+`report.md:9`, `member_forces.csv:4` and `utilisation.csv:4`; and
+`tag: "floatfea-ref-1 floatfea-ref-2"` PASSES, because the rule reads field one and never looks
+at what follows.
+***Closed when*** step 2's comparison states its disposition for a declaration with no
+non-whitespace character, and a row asserts it. Nothing is owed before step 2 writes it.
+
+**R1317. (ledger) TWO SHIPPED COMPARATORS USE `described.startswith(HSP_TAG)` WHERE THE LADDER
+USES A TOKEN-EXACT MATCH -- AND I COULD NOT REACH A WRONG OUTPUT FROM EITHER, WHICH IS WHY IT
+IS A LEDGER ROW AND NOT A BLOCK.** Raised by the `d31eb38` reviewer, relayed to me, verified
+here and then pushed further.
+```
+claim  `scripts/export_platform_deck.py:82` and `scripts/report_joint_reactions.py:114`
+       accept a tag whose name merely EXTENDS the pin
+cmd    the two lines read, and the acceptance set evaluated
+out    both are `if not described.startswith(hsp_pin.HSP_TAG): raise SystemExit(...)`. **The
+       acceptance set as an executable value, not a sentence** -- the two predicates
+       evaluated side by side against `HSP_TAG = 'floatfea-ref-1'`:
+         floatfea-ref-1                    startswith True   split()[0]== True
+         floatfea-ref-1-dirty              startswith True   split()[0]== False
+         floatfea-ref-1-99-gc2fe24f        startswith True   split()[0]== False
+         floatfea-ref-1-99-gc2fe24f-dirty  startswith True   split()[0]== False
+         floatfea-ref-10                   startswith True   split()[0]== False
+         floatfea-ref-1.1                  startswith True   split()[0]== False
+         floatfea-ref-2                    startswith False  split()[0]== False
+         FLOATFEA-REF-1                    startswith False  split()[0]== False
+       **SIX OF EIGHT ACCEPTED BY THE PREFIX FORM, ONE BY THE TOKEN-EXACT FORM**, and two of
+       the five that part them are PRECISELY the states `docs/reviews/F4/step-3.md:148-163`
+       named as having to refuse, where it wrote "a genuine prefix match would ACCEPT" them
+cell   **AND NOW THE ABLATION, which is what demotes it.** `export_platform_deck.py` has two
+       more checks four and fourteen lines below: the SYMMETRIC commit test
+       `not head.startswith(HSP_COMMIT) and not HSP_COMMIT.startswith(head)`, and R584's
+       `status --porcelain` dirty test. I tried to construct a state that passes all three
+       and still misstates the header: `-dirty` is caught by `--porcelain`;
+       `-99-gc2fe24f` is caught by the commit test; a different tag on a different commit is
+       caught by the commit test; **and a second tag on the PINNED commit passes -- but then
+       the header's `#   HSP tag  {HSP_TAG}` is true of that commit anyway.** I could not
+       reach a wrong deck header.
+       `report_joint_reactions.py` has NO commit test and NO dirty test, so the permissive
+       check IS reachable there -- and `:414` prints `f"HSP {described}"`, **the described
+       state and not the pin**, so the output names what it found. Nothing is misstated.
+judge  *Not blocking under GJ5(b):* no wrong tool output, because the one site with a weak
+       refusal publishes the truth and the one site that publishes the pin is held by a
+       tighter check beside it. Recorded because **the contrast is in the same function** --
+       the commit test four lines below is symmetric and careful about abbreviated shas while
+       the tag test is a bare prefix -- and because the defence is incidental rather than
+       designed: nothing says the commit test is load-bearing for the tag test, and a future
+       edit that relaxes it would make this blocking with no test going red. **This is the
+       `pin_is_a_prefix_of_the_declaration` cell of my own batch turning out to have two real
+       sites.**
+```
+***Closed when*** both sites use the token-exact form the ladder uses
+(`described.split()[0] == HSP_TAG`), or `export_platform_deck.py:82` carries a comment saying
+the commit test below is what makes its prefix test safe, and `report_joint_reactions.py`
+either tightens or records that it publishes `described` by design.
+
+## Tolerances touched
+
+**NONE, MEASURED OVER THREE RANGES** because the implementer asked me to measure rather than
+take the belief: `git diff -- floatfea/tolerances.py` is **0 lines** over `79143b8..30ec73a`,
+`cab2426..30ec73a` and `ed5b859..30ec73a` -- this round, since the last judged commit, and the
+WHOLE STEP. `grep -cE '^[-+].*_COUNTER'` over the implementer's diff is **0**. **EU1 does not
+arise and this is not an interim check**, and I ran the adversarial case regardless: R1315 is a
+32-cell grid over the parameter space the decision rule this commit commits step 2 to will
+guard, **solved in BOTH directions (EH4)** -- which values must refuse and do, which must pass
+and do -- with the crash boundary established as a theorem rather than sampled from one side.
+**Nothing in this diff could have become a tolerance:** four files, none under `floatfea/`, two
+of them docstring-only by stripped-AST identity. The one tolerance-shaped thing outstanding in
+this step remains `--check`'s `np.array_equal` with no threshold; **if the answer to the
+R1223/R1225 escalation introduces a tolerance on that comparison it is a widening and it is
+refused here**, as verdicts 69 to 74 all said.
+
+## Corpus
+
+**One batch, 32 candidates, 88 lines with its header, all new, in a file the implementer has
+never read, committed separately at the commit BEFORE this verdict** -- `82a39fd`,
+cherry-picked onto `af674b1` when the scope moved:
+`tests/corpus/declared_floatsim_tag_under_the_split0_convention.txt`. My splice repair
+`33c0ca5` is **dropped**, superseded by `af674b1`. GC3 left EG4(e)'s pause
+expired, so the batch is my own call under GA3's length target.
+
+**THE AXIS IS THE ONE THIS COMMIT OPENED AND IT IS A DIFFERENT FIELD FROM EVERY EARLIER BATCH
+ON THIS SURFACE.** All of those measured the SIDECAR's `hsp_tag` -- the four-state control at
+`f4_member_force_table_stations_and_load_path.txt:100`, its `:54` row,
+`declared_provenance_published_without_its_authority.txt`. **The field step 2 is now committed
+to comparing is `floatsim.tag` in a hand-written YAML**, whose admissible set differs in the
+one way that matters: the sidecar's comes from `git describe` and an empty one is a defect,
+while this one defaults to empty by design. A rule measured on the first domain had not been
+measured on the second. **Caught, by the scan's own definition, 23 of 32; the 9 misses are one
+mechanism, not nine; plus one PASS that should not be, `two_tags_one_line`.** Three cells
+beyond the headline: `floatfea-ref-10` REFUSES, the prefix trap as an executable value rather
+than an argument; `FLOATFEA-REF-1` refuses here while the lock reader's `canonical()` FOLDS
+case (R1309), two readers disagreeing with neither saying so; and a trailing U+00A0 PASSES
+while a trailing U+200B REFUSES, bounding exactly which invisible characters this comparison
+tolerates. **All 32 carry a measurement -- 24 through the real loader, 8 marked `m=expression`
+with `published=` NOT CLAIMED for those.**
+
+**Both halves of the recorded substitute, beside the batch.** *Continuum grid over the
+parameter space a decision rule guards:* the 32 cells, which produced R1315. *Regeneration
+check on a published deliverable:* every pasted output in the rewritten R1288 section re-taken
+from its own sources -- six `sed` ranges, the F6 generator, the whole-tree census, the locked
+plan -- plus the artifact's new CZ1 block re-measured against run `47293693316`'s own per-rung
+and per-id log (`1276 / 66 / 333 / 87 / 482 / 345 collected`, `8 failed, 1250 passed`, each
+planted state `1 failed, 264 passed`, both failing ids by name -- **all of it reproduces**).
+**That is what produced R1312 and R1314.** *And the third thing, which belongs beside the
+substitute because it is the same method applied one section further out:* the LIVE
+ESCALATION's own commands re-run against the declared lock -- which is what produced **R1316**
+and what discharged **R1306**. Neither was in any diff; both came out of running the text that
+leaves the loop.
+
+**The adversarial case I expected to block and which did not.** I expected the WITHDRAWAL to be
+wrong -- that `split()[0]` could not serve the declared field, making a ruling necessary after
+all and the withdrawal a wrong statement to Xabier under GJ5(b)'s third head. **It can serve
+it:** every unpinned state refuses, every pinned form passes, the prefix trap refuses, the type
+refusals hold at the loader, and the only gap is a guard the shipped rule already carries one
+line above the comparison. Recorded because a negative result is a measurement, and because
+this was the one thing in the commit that could have blocked.
+
+## Next step opens when
+
+**STEP 1 REMAINS CLOSED (DD1) AND THIS VERDICT DOES NOT REOPEN IT. THE HOLD IS NARROW AND IT
+IS ON THE ONE THING IN THIS REPOSITORY THAT LEAVES THE LOOP.** EB4: it counts against no
+step's rounds.
+
+1. **R1316 IS ANSWERED FIRST, BEFORE Â§1's ESCALATION GOES TO XABIER AND BEFORE STEP 2 BUILDS
+   ANYTHING ON IT.** The four parts are listed above; EK3 seals the report, so the repair goes
+   in `docs/closure/R2-step1.md` or step 2's `Carried`. It is one paragraph and three
+   commands, and the reason it cannot wait for the closure list is that it is the premise of
+   a ruling about re-baselining a published golden. **Nothing else is held.**
+2. **R1288 is step 2's first work, blocking, carried by name**, and no longer waiting on a
+   ruling -- which is what R1307 bought. Its position is already decided by the
+   `froude_lambda` neighbour: refuse before the engine is invoked on the export path, before
+   any artifact is written on the run path.
+3. **The comparison states its disposition for a declaration with no non-whitespace character
+   (R1315)** -- one line of code, one test row -- because the sidecar's guard cannot be copied
+   across.
+4. **R1312, R1313, R1314, R1315 and R1317 are ledger rows.** Fix the list once in the closure
+   commit. Do not spend a round on them and do not answer them item by item. **R1312 is my
+   figure, and two of R1313's four sites are in my own directory and are a reviewer's to
+   repair, not yours.**
+5. **R1306 is CLOSED** -- `40 = 39 + 1 + 0` on the real lock, and `refuse_unless_locked`
+   RETURNING in the locked venv as the control. It leaves the owed list, and so does my own
+   `cab2426` whole-suite figure, withdrawn above with its reason.
+6. **CZ1 (iv) is TAKEN and SATISFIED for all four commits it was open on** -- `d31eb38`,
+   `4756ac1`, `cab2426` and `30ec73a`, per rung and per id. Only `af674b1`'s own two runs
+   remain in flight, and they cannot differ for the reason measured above.
+7. **R1223 and R1225 stay escalated and stay declined.** Rungs 1, 2 and 3 are green at the
+   judged sha, so no low rung is red and **nothing here is a STOP**.
+
+## What the implementer and the other reviewer raised, each checked rather than taken
+
+**The `tests/corpus/` commit `55de5f9` is a REVIEWER's and not the implementer's, measured.**
+`git log --oneline -2 78943d9` shows its parent is `cab2426`, and
+`git diff 78943d9 55de5f9 --` the two retired files is **0 lines** -- so it is the `d31eb38`
+reviewer's branch, rebased, content byte-identical, only the parent moved. No hook was
+bypassed and nothing of the implementer's is in that directory.
+
+**The defect in it was reported as a truncated sentence and it is a SPLICE, not a loss.** The
+sentence does not end at "...so the" -- it completes on the next line. What `55de5f9` left is
+one **129-character** line in a file wrapped at ~75, with a surviving sentence's opening
+absorbed into the end of the new paragraph. I repaired it in my own commit `33c0ca5` and then
+**DROPPED that commit**, because `af674b1` repairs it better: the orphaned sentence belonged to
+a different PARAGRAPH, not merely to a different line, and `af674b1` moves it. Recorded in this
+wording because a repair aimed at the reported defect would have looked for missing text and
+found none -- and because the other reviewer reached the paragraph question and I had not.
+
+**`af674b1` ITSELF, JUDGED: it is right, and I checked its four claims including the one I
+first checked in the wrong domain.** It finishes the sentence, moves it to the paragraph it
+belongs in, and strikes two claims -- "RETIRED ... SO THAT SR-86's RENAME IS FREE" and "with
+them gone the rename is free" -- that its own census had refuted in the same session. That is
+BP0 self-caught, in the one directory the implementer cannot repair, and striking them is
+correct. Measured: `grep -rn "rename is free\|RENAME IS FREE" tests/corpus/` **exits 1,
+empty**; `grep -rc "_newest_verdict_closes" tests/corpus/` **empty**, so the identifier is
+still retired; `grep -c "^id="` gives **36 rows**, unchanged. **And its "comment lines over 100
+chars: []" claim: my first measurement contradicted it and my first measurement was wrong** --
+`awk 'length>100'` over the whole file finds ten hits, but all ten are CANDIDATE lines, which
+are one-per-line entries and deliberately long. Restricted to `^#` lines, which is the claim's
+own domain, both files give **none**, in section E and overall. The claim holds; my check did
+not, and I record that rather than the conclusion alone.
+
+**And the correction to the implementer's own seven-cell grid, which agrees with mine from the
+other side.** Its proposed `== T or startswith(T + "-")` refuses `'floatfea-ref-1  (HSP-runs)'`
+because the separator is a space, not a hyphen -- and that value is `sidecar_two_space_form` in
+my own 32-cell batch, where `split()[0]` PASSES it. Two grids built independently, one
+predicate surviving both. **For R1288 the pin half is `split()[0]`, now measured twice rather
+than preferred once.**
+
+## On the loop, and on GA3's length target
+
+**Last round I said the variable that changed was what the commit CONTAINED, not the
+reviewer's threshold. This round sharpens that and partly refutes it.** `30ec73a`'s own work
+is clean -- five ledger rows, one of them my own figure -- so on the commit the claim holds.
+**But the blocking item is in neither commit, and that is what my sentence missed:** the one
+text in this repository that leaves the loop sits in a sealed section that no diff shows and
+nothing regenerates, and it went seven rounds. **So the answer is not fewer reviews and not
+fewer commits -- it is that the live escalation is re-run every round whether or not anything
+touched it**, which I adopt above and which costs no apparatus. That is the useful half of the
+arithmetic the implementer put to Xabier.
+
+**On GA3's 150-line target: this verdict is about 720 lines and I state the overage rather
+than claim compliance.** One finding blocks and is written in full, as GA3 asks. What is over
+budget is the five ledger rows, which carry their measurements instead of being one line each
+-- and I judge that trade worth making this round because two of the five are figures of MINE
+that nothing else would have caught, and one needed an ablation to be demoted rather than a
+classification. The rest is the apparatus `docs/SUPERVISOR.md` requires of every verdict: the
+door, four separately diffed paths, my own suite run, CI per job / per step / per rung / per
+id, the ten-red trace, and a `Carried` line per open item. **If the target is to be met, the
+thing to drop is the per-row evidence, and I would rather say that than quietly meet the
+number by writing less down.**
+
+
+---
+
+<!-- EARLIER ROUNDS, VERBATIM. Appended by scripts/write_verdict.py under
+     DX2: each round is added and no prior round is rewritten or removed. -->
+
+# Review — R2 step 1
 Reviewed commit: cab2426b3a27ed734e7460e1fed767e6e9cec9cb
 **Reviewed commit: `cab2426b3a27ed734e7460e1fed767e6e9cec9cb`.**
 Verdict: HOLD
