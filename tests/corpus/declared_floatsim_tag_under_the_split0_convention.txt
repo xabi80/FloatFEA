@@ -1,0 +1,88 @@
+# CORPUS: THE DECLARED `floatsim.tag`, UNDER THE CONVENTION R1288's REPAIR IS NOW
+# COMMITTED TO.
+#
+# Written by the reviewer at `30ec73a`, judging the commit that WITHDREW the R1288
+# escalation under FZ rule 7 and committed step 2 to comparing the declared tag
+# "under `split()[0]`, the shipped rule" (`docs/closure/R2-step1.md:962`, and
+# `docs/directives/FZ.md`'s SR-88).
+#
+# WHY THIS AXIS IS NEW. Every earlier batch on this surface measured the SIDECAR's
+# `hsp_tag` -- `data/f4/dynamic_inputs.provenance.json`, written by a generator and read
+# by `tests/verification/rung4/test_f4_g41_dynamic.py:295`, controlled four ways at
+# `f4_member_force_table_stations_and_load_path.txt:100` and `:54`. **The field step 2 is
+# about is a DIFFERENT field**: `floatsim.tag`, in a hand-written YAML, which
+# `floatfea/run/config.py:935` publishes into `results/R1/example/report.md:9`,
+# `member_forces.csv:4` and `utilisation.csv:4`. The two fields have different admissible
+# sets -- the sidecar's comes from `git describe` and an empty one is a defect
+# (`:294`, EX0(a)), while `floatsim.tag` DEFAULTS TO EMPTY BY DESIGN (`config.py:869`,
+# and `:1779` says so in terms). A rule measured on the first domain has not been
+# measured on the second.
+#
+# A PASSING SCAN MEANS: for every line below, either the loader REFUSES the
+# configuration, or the declared value reaches the comparison and the comparison returns
+# a definite PASS or REFUSE. **A line that reaches an exception, or that PASSES while
+# declaring something other than the pin, is a measured gap** -- a crash where a refusal
+# was meant, or an acceptance of a declaration the comparison exists to catch.
+#
+# HOW THESE WERE MEASURED, so a later reader re-takes them rather than trusting them.
+# 24 of the 32 carry `m=loader`: the `case` written into a copy of
+# `examples/platform12_placeholder.yaml` INSIDE `examples/` (so its relative `deck:` and
+# `load_cases.npz` still resolve), loaded through the real
+# `floatfea.run.config.load_config`, `provenance()["hsp_tag"]` read off the loaded object,
+# and `str(declared).split()[0] == HSP_TAG` evaluated on the declared value. `HSP_TAG` is
+# `'floatfea-ref-1'` at this commit. Every copy was deleted and `git status --porcelain`
+# verified empty afterwards. The other 8 carry `m=expression`: measured on
+# `s.split()[0]` alone, so their `published=` is NOT MEASURED and is not claimed.
+#
+# THE HEADLINE, AND IT IS A THEOREM RATHER THAN A SAMPLE: `s.split()` returns `[]` IFF
+# `s` has no non-whitespace character, so `split()[0]` raises `IndexError` IFF
+# `not s.strip()`. The crash set is exactly the `isspace()`-only declarations -- Unicode
+# wide, not space-and-tab -- and `floatsim.tag`'s DESIGNED default, the empty string, is
+# in it. The shipped rule at rung 4 carries `assert recorded, ...` one line ABOVE the
+# comparison and is therefore safe; the artifact quotes both lines, and its prose names
+# only `split()[0]`. **On the sidecar that first line REFUSES an empty tag; on the
+# configuration an empty tag is LEGAL, so the two-line rule cannot be copied across --
+# the configuration path needs three dispositions, not two.**
+#
+# COUNT over the 32: 4 refused by the loader (every non-string YAML scalar, which is
+# R825/R834's repair holding), 19 reaching a definite PASS or REFUSE, 9 raising
+# `IndexError`. **Genuine gaps: the 9 raisers, plus `two_tags_one_line`, which PASSES
+# while declaring two different tags.**
+#
+# ---- A. THE FOUR SHAPES THE ARTIFACT'S CENSUS NAMES ----
+id=prose_pointer_SHIPPED case=`tag: "(pinned HSP state; see docs/hsp-coupling.md and floatfea/hsp_pin.py)"` m=loader loads published=the_pointer_verbatim rule=REFUSE tok='(pinned' note=BOTH SHIPPED CONFIGS -- examples/platform12_export.yaml:38 and examples/platform12_placeholder.yaml:19. The refusal is correct, and it is the defect the artifact names: a field called `tag` carrying a sentence
+id=exact_pin case=`tag: "floatfea-ref-1"` m=loader loads published='floatfea-ref-1' rule=PASS tok='floatfea-ref-1' note=the right answer, and the shape `data/platform/buoy_centers_ref.json:7` already publishes from the authority
+id=sidecar_two_space_form case=`tag: "floatfea-ref-1  (HSP-runs)"` m=loader loads published=verbatim_with_two_spaces rule=PASS tok='floatfea-ref-1' note=the sidecar's own form, declared by hand in a config. Passes. The directory half is REPORTED AND NOT COMPARED by design (R731)
+id=authority_as_a_bare_short_sha case=`tag: "c2fe24f  (HSP_code)"` m=loader loads published=verbatim rule=REFUSE tok='c2fe24f' note=one of the four negative controls docs/reviews/F4/step-3.md:148-163 measured on the sidecar, re-measured here on the declaration
+# ---- B. UNPINNED OR CORRUPT STATES THAT MUST REFUSE, AND DO ----
+id=dirty_suffix case=`tag: "floatfea-ref-1-dirty"` m=loader loads published=verbatim rule=REFUSE tok='floatfea-ref-1-dirty' note=the state a `startswith` prefix match would have ACCEPTED; token-exact refuses it
+id=describe_99_commits_past case=`tag: "floatfea-ref-1-99-gc2fe24f-dirty"` m=loader loads published=verbatim rule=REFUSE tok='floatfea-ref-1-99-gc2fe24f-dirty' note=`git describe` 99 commits past the tag. Refuses
+id=wrong_pin_ref2 case=`tag: "floatfea-ref-2"` m=loader loads published=verbatim rule=REFUSE tok='floatfea-ref-2' note=the next pin. Refuses
+id=pin_is_a_prefix_of_the_declaration case=`tag: "floatfea-ref-10"` m=loader loads published=verbatim rule=REFUSE tok='floatfea-ref-10' note=THE PREFIX TRAP as a candidate rather than an argument: `floatfea-ref-1` IS a prefix of `floatfea-ref-10`, and token-exact refuses it. A `startswith` rule would publish a ref-10 run as pinned
+id=upper_case_pin case=`tag: "FLOATFEA-REF-1"` m=loader loads published=verbatim rule=REFUSE tok='FLOATFEA-REF-1' note=case-SENSITIVE, unlike the lock reader's `canonical()` (R1309). Right for a git tag; recorded because two readers in this repository fold case differently and neither says so
+id=UNKNOWN_not_a_git_checkout case=`tag: "UNKNOWN -- not a git checkout"` m=loader loads published=verbatim rule=REFUSE tok='UNKNOWN' note=what `_hsp_tag()` emits with no git. Refuses on the first field
+id=bom_leading case=`tag: "﻿floatfea-ref-1"` m=loader loads published=verbatim rule=REFUSE tok='﻿floatfea-ref-1' note=U+FEFF is NOT whitespace to `str.split()`, so a BOM-prefixed correct tag REFUSES. The lock reader treats a leading U+FEFF as unreadable instead -- two readers, two dispositions, same byte
+id=zero_width_space_only case=`tag: "​"` m=expression published=not_measured rule=REFUSE tok='​' note=U+200B is not whitespace to `str.split()`, so this refuses rather than crashing -- the far side of the boundary in section D
+id=pin_then_zero_width_space case=`tag: "floatfea-ref-1​"` m=expression published=not_measured rule=REFUSE tok='floatfea-ref-1​' note=an invisible character after a correct tag REFUSES, and the refusal prints two strings that look identical. Loud but unreadable
+id=pin_then_NUL case=`tag: "floatfea-ref-1\u0000"` m=expression published=not_measured rule=REFUSE tok='floatfea-ref-1\x00' note=the same shape with NUL
+# ---- C. PASSES WHERE THE DECLARATION IS NOT SIMPLY THE PIN ----
+id=leading_and_trailing_space case=`tag: " floatfea-ref-1 "` m=loader loads published=' floatfea-ref-1 ' rule=PASS tok='floatfea-ref-1' note=passes. The PUBLISHED field keeps both spaces, so the artifact and the comparison disagree about the string by two characters
+id=tab_separated_directory case=`tag: "floatfea-ref-1\t(HSP-runs)"` m=loader loads published=verbatim rule=PASS tok='floatfea-ref-1' note=the sidecar's form with a tab for the two spaces. Passes -- the rule is whitespace-general, which the comment at `:288` does not say
+id=newline_inside_the_value case=`tag: "floatfea-ref-1\n(HSP-runs)"` m=loader loads published='floatfea-ref-1 (HSP-runs)' rule=PASS tok='floatfea-ref-1' note=YAML folds the escape to a space before the reader sees it; passes, and the published value differs from the declared bytes
+id=nbsp_trailing case=`tag: "floatfea-ref-1 "` m=loader loads published='floatfea-ref-1\xa0' rule=PASS tok='floatfea-ref-1' note=U+00A0 IS whitespace to `str.split()`, so a trailing non-breaking space PASSES while U+200B at the same position REFUSES. The boundary, measured from both sides
+id=two_tags_one_line case=`tag: "floatfea-ref-1 floatfea-ref-2"` m=loader loads published=verbatim rule=PASS tok='floatfea-ref-1' note=**A MEASURED GAP.** A declaration naming TWO tags passes, because the rule reads field one and never looks at what follows. On the sidecar the tail is a directory by construction; on a hand-written config it is whatever was typed, and nothing says the tail is free text
+# ---- D. THE CRASH SET: `isspace()`-ONLY DECLARATIONS, WHICH INCLUDE THE DESIGNED DEFAULT ----
+id=empty_quoted case=`tag: ""` m=loader loads published='(not declared)' rule=RAISES_IndexError note=**THE DESIGNED DEFAULT.** `config.py:869` is `tag: str = ""` and `:1779` says `tag` legitimately defaults to empty. Today it publishes `(not declared)`, which is honest. A naive `split()[0]` on this path crashes on the commonest legal value in the set
+id=key_absent_entirely case=the_whole_`tag:`_line_deleted m=loader loads published='(not declared)' rule=RAISES_IndexError note=the same state by a different route -- `block.get("tag", "")`. Measured separately because an absent key and an empty value are different declarations and this rule cannot tell them apart
+id=three_spaces case=`tag: "   "` m=loader loads published='   ' rule=RAISES_IndexError note=**AND THIS ONE IS NOT `(not declared)`:** `"   "` is TRUTHY, so `config.py:935`'s `or` never fires and three spaces are published into `report.md:9`, `member_forces.csv:4` and `utilisation.csv:4` AS the HSP tag -- a blank provenance field that reads as an absent one
+id=tab_only case=`tag: "\t"` m=loader loads published='\t' rule=RAISES_IndexError note=as above, published verbatim
+id=carriage_return_only case=`tag: "\r"` m=expression published=not_measured rule=RAISES_IndexError note=as above for the rule; the publication was not measured
+id=vertical_tab_only case=`tag: "\u000b"` m=expression published=not_measured rule=RAISES_IndexError note=U+000B is in `str.split()`'s whitespace set. Included to show the set is wider than space-and-tab
+id=form_feed_only case=`tag: "\u000c"` m=expression published=not_measured rule=RAISES_IndexError note=as above
+id=nbsp_only case=`tag: " "` m=expression published=not_measured rule=RAISES_IndexError note=a non-breaking space ALONE crashes, while a non-breaking space AFTER the pin passes. Both halves measured
+id=ideographic_space_only case=`tag: "　"` m=expression published=not_measured rule=RAISES_IndexError note=U+3000 too. The crash set is Unicode-wide, which is why the guard has to be `strip()` and not a comparison against `""`
+# ---- E. NON-STRING YAML SCALARS: THE LOADER REFUSES ALL FOUR, WHICH IS R825/R834 HOLDING ----
+id=yaml_no_reads_as_False case=`tag: no` m=loader LOADER_REFUSES published=n/a rule=n/a note=`floatsim.tag: False (bool) is not a string.` -- the exact defect `_require_string`'s docstring at `config.py:431-433` says it was added for. Held
+id=yaml_number case=`tag: 1.0` m=loader LOADER_REFUSES published=n/a rule=n/a note=`floatsim.tag: 1.0 (float) is not a string.` Held
+id=yaml_null case=`tag: ~` m=loader LOADER_REFUSES published=n/a rule=n/a note=`floatsim.tag: None (NoneType) is not a string.` An EXPLICIT null is refused while an ABSENT key loads to `""` -- two spellings of "no tag", two dispositions, and that is correct rather than a gap
+id=yaml_list case=`tag: [floatfea-ref-1]` m=loader LOADER_REFUSES published=n/a rule=n/a note=`floatsim.tag: ['floatfea-ref-1'] (list) is not a string.` Held. FR1's second head -- an input accepted and used other than as declared -- cannot arise through a non-string here
