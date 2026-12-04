@@ -304,17 +304,22 @@ def refuse_unless_locked(lock_file: Path, *, doing: str) -> dict[str, str]:
     ]
     accounted = len(lock) + len(editables(text)) + len(unreadable)
     if accounted != len(body):
+        # **THE MESSAGE DESCRIBES ONE STATE, BECAUSE ONLY ONE CAN HAPPEN (R1303).** It
+        # used to offer a SURPLUS branch -- "a surplus means one line was counted twice" --
+        # and to print `unreadable {n}`. Neither state is reachable here. The three line
+        # sets partition `body` exactly and `len(lock)` counts DISTINCT keys, so
+        # `accounted <= len(body)` identically, measured by the reviewer over 30 000
+        # random locks: partition breaks 0, surplus hits 0. And `unreadable` is always `0`
+        # at this point, because the refusal above returns when it is not. A refusal that
+        # names states it cannot be in sends the reader looking for the wrong thing.
         raise SystemExit(
             f"REFUSED: cannot {doing} -- {lock_file} has {len(body)} declaration line(s) "
-            f"and this reader accounts for {accounted}.\n"
-            f"  pins (canonical keys) {len(lock)}\n"
-            f"  editables             {len(editables(text))}\n"
-            f"  unreadable            {len(unreadable)}\n"
-            f"A shortfall means two or more lines collapsed to ONE canonical key -- PEP 503 "
-            f"folds `-`, `_` and `.` -- so a pin was read and then discarded and the check "
-            f"above would pass on an environment that does not satisfy it. A surplus means "
-            f"one line was counted twice. Either way the lock does not say what this reader "
-            f"thinks it says. Declare each distribution once."
+            f"and this reader accounts for {accounted}: {len(lock)} pin(s) by canonical "
+            f"key and {len(editables(text))} editable(s).\n"
+            f"Two or more lines collapsed to ONE canonical key -- PEP 503 folds `-`, `_` "
+            f"and `.`, so `types-PyYAML` and `types_pyyaml` are one key. A pin was read "
+            f"and then DISCARDED, and the check below would pass on an environment that "
+            f"does not satisfy it. Declare each distribution once."
         )
     bad = mismatches(lock)
     if bad:

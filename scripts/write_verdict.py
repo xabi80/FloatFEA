@@ -305,10 +305,18 @@ def main() -> int:
         f"{anchor}\n"
     )
     # FK0: ONE LINE, INTO THIS ENTRY, AND NOTHING OTHERWISE. It goes in the header so
-    # that a reader of the NEWEST entry finds it beside `Reviewed commit:` -- the file
-    # accumulates newest-first (DX2), so a parser taking the first match gets the
-    # current round's line and not an earlier round's. Nothing else about the tool
-    # changes: the four refusals, the report check and the accumulation are untouched.
+    # that a reader of the entry finds it beside `Reviewed commit:`.
+    #
+    # **THIS COMMENT SAID "a parser taking the first match gets the current round's line
+    # and not an earlier round's", AND THAT IS THE SENTENCE R1297 REFUTED** -- 165 lines
+    # below the paragraph in `_closes` that corrects it, in this same file, which is why
+    # R1297's census found three sites and there were six. A parser taking the first match
+    # gets THE ONE LINE THE FILE CARRIES, wherever it sits, and that is the current
+    # round's only when the current round wrote one. An EQ0 verdict on a closure commit
+    # closes nothing (FK1) and carries none, so after one is prepended the first match is
+    # an EARLIER round's -- correct, because at most one line exists.
+    # Nothing else about the tool changes: the four refusals, the report check and the
+    # accumulation are untouched.
     if args.closes:
         header += f"Closes: {args.closes}\n"
 

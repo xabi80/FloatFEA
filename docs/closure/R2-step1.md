@@ -794,6 +794,56 @@ the EQ0 section above; their disposition is here.
 | **R1299** | SR-79/80/81 are the authority I ruled from and did not exist at the commit; the reviewer ruled from my paraphrase | **answered by THIS commit**, which is the first to carry them — and recorded as an ORDERING defect of mine under FP0, not as a missing file |
 | **R1300** | this commit moved one of the three blob shas the escalated staleness gate compares | **measured here**, properly: the nine array-building lines moved byte-identically and nothing numerical changed, so the gate is red about a sha and not about a number. **The red stands and must** |
 
+**And the EQ0 review of the FOLLOW-ON added six, R1301-R1306.** It PASSED, re-took all four
+of that commit's mutation controls, and answered the three questions I put to it: R1294
+cannot refuse anything `fe2c56c` accepted except a lock naming one distribution twice
+(22 curated forms plus **30 000 random locks**, and the surplus branch measured
+**unreachable**); nothing was removed from `scripts/write_verdict.py`; and R1293's
+two-heading substitution is the file's own existing idiom, at `:235` and `:345`.
+
+| item | the subject, in one line | disposition |
+|---|---|---|
+| **R1302** | the new refusal in `floatfea/floatsim_env.py` is the only behaviour change in production code and **nothing in the repository tested it** — the fifth instance of the defect that commit fixed four of | **fixed first**, and wider than the row: `grep -n "unreadable" tests/` found nothing at all, so **R1281's refusal was untested too**. Three rows, both refusals, each with its own mutation control |
+| **R1301** | R1297's census found three sites and there are **six** — `scripts/write_verdict.py:309` carried the refuted sentence verbatim **165 lines below the paragraph correcting it, in the same file** | **fixed**: all six corrected. **The function NAME is left and that is a decision, not an oversight (SR-86)** |
+| **R1303** | two sentences in the new refusal's message describe states that cannot occur: the surplus branch, and `unreadable {n}`, which is always `0` because the function returns earlier | **fixed**: the message describes one state, and says why only one is reachable |
+| **R1304** | the R1292 block's `out` does not reproduce from its own `cmd` — **CP3 again, in the commit that fixes R1298** | **corrected below.** The conclusion stands and the mutation figure reproduces exactly; the baseline figure was a different selection's |
+| **R1305** | R1296's condition named two assertions and the `test_a_RED_suite_is_named_in_the_report` skip was not asserted | **fixed**: the row now asserts the skip AND that it points at the guard that does report it |
+| **R1306** | `40 = 39 + 1 + 0` is unverifiable from this repository, and under R1294 it stopped being documentation and became production's precondition | **answered as the identity rather than the figure**: a row asserts the three readers partition the declaration lines on a lock built from what is installed, so it holds on any machine. The figure itself still needs the machine that holds `HSP-runs` |
+
+**R1304, corrected with the command that refutes it.**
+
+```
+claim  the R1292 block published `10 passed (8 before)` for `-k "FK2 or MILESTONE_LEVEL"`
+cmd    .venv/Scripts/python.exe -m pytest tests/test_report_carried.py
+         -k "FK2 or MILESTONE_LEVEL" -q -p no:randomly, at each commit
+out    at the tree carrying the repair   9 passed, 259 deselected
+       at `fe2c56c`                      7 passed, 258 deselected
+rule   CP3 — the figure is pasted from the run that produced the artifact it is pasted
+       into, and the pasting is the LAST edit
+judge  **The figures are 9 and 7, not 10 and 8**: `10` and `8` are a different selection's
+       counts, pasted under a `cmd` that does not produce them. **This is the third CP3
+       instance in three consecutive commits** — `fe2c56c`'s `166`, `d31eb38`'s `10`, and
+       the `eight files` in a commit subject — and the third one happened inside the
+       commit written to fix the first. The mutation figures in that block are the
+       load-bearing ones and they reproduce exactly: `1 failed, 8 passed` with arm 4
+       reverted, and the reviewer re-took all four controls independently.
+       **What this says about the discipline, measured rather than asserted:** every one
+       of the three was a BASELINE count — the "before" number next to a mutation — and
+       none was the mutation result. The baseline is the figure taken first and edited
+       around; the mutation result is taken last. CP3's ordering is exactly what
+       distinguishes them, and the baseline is where it keeps failing.
+```
+
+**SR-86, and it is why `_newest_verdict_closes` still carries a name R1297 refuted.** The
+name says "newest verdict" and the entry carrying the one `Closes:` line need not be the
+newest entry — right now it is not. **The rename is declined and the reason is measured:**
+`grep -c _newest_verdict_closes` over `tests/corpus/` is `1` and `2` in two files, the
+corpus is the reviewer's and the implementer does not write there, so a rename would leave
+the reviewer's own record citing an identifier that no longer resolves and its citation
+sweep reporting a phantom it cannot fix. The name is also right about WHICH verdict: FK1
+allows one line, so the verdict carrying it is the closing one. It is wrong only about
+position, and the docstring now says so in full.
+
 **And four things that are not verdict findings and still carry:**
 
 | item | what it is | where it goes |
@@ -802,6 +852,91 @@ the EQ0 section above; their disposition is here.
 | **the GI1 violation** | `run_floatsim_design_waves.py` writes untracked files INTO the pinned worktree, so `git describe --dirty` still reads `floatfea-ref-1` and the sidecar's own tag is weakened | **step 2, and it is a GATE (i) ITEM there rather than a note.** `docs/milestones/R2.md` §3 step 2 (i) requires "every output in FloatFEA's own run folder", which this breaches by name. Reproduced by this closure's own re-run, so it is live rather than historical. It also compounds R1288: one finding weakens the authority, the other means the deliverable never consults it |
 | **R1248** | carried from step 0, unchanged | step 2 |
 | **the FS1 / FT1 inheritance case** | a red whose entire measured cause is a waived red satisfies neither limb on its own; the seven planted states are waived only by INHERITANCE | **for Xabier.** A one-line amendment, and the fifth time this boundary has needed a ruling it does not contain. Not one a closure commit may make |
+
+## R1288, measured before step 2 designs the repair — and it is worse than the finding says
+
+R1288 carries into step 2 as blocking and is step 2's first work. It is not answered here.
+**What is here is the measurement, because the repair has two readings and they are not
+equal, and choosing between them changes the content of three published deliverables.**
+
+```
+claim  the three shapes a tag takes in this repository, and what `results/` carries
+cmd    the `floatsim.tag` of both shipped configs; `hsp_pin.HSP_TAG` and `HSP_COMMIT`; the
+       committed sidecar's own `hsp_tag`; and the `hsp_tag` line of each published artifact
+out    DECLARATION, export config   '(pinned HSP state; see docs/hsp-coupling.md and
+                                     floatfea/hsp_pin.py)'
+       DECLARATION, placeholder     the same string
+       EXPORT authority             'floatfea-ref-1'  + commit '25de7ce'
+       RUN authority (the sidecar)  'floatfea-ref-1  (HSP-runs)'
+       results/R1/example/report.md          * **hsp_tag** - (pinned HSP state; see ...)
+       results/R1/example/member_forces.csv  # hsp_tag: (pinned HSP state; see ...)
+       results/R1/example/utilisation.csv    # hsp_tag: (pinned HSP state; see ...)
+rule   FR1's second head -- an input accepted and used other than as declared. EZ0:
+       anything under `results/` is a published deliverable.
+judge  **A FIELD CALLED `hsp_tag` IN THREE PUBLISHED DELIVERABLES CONTAINS A POINTER TO
+       DOCUMENTATION.** R1288 is stated as a hazard -- "nothing stops the next one" -- and
+       it also describes the present: an engineer auditing which FloatSim state produced
+       these member forces reads a sentence telling them to go and look somewhere else.
+       It is honest, which is why R1288 says today's figures are not wrong, and it is not
+       a tag.
+       **And it is why a naive comparison cannot be the repair.** `==` against either
+       authority refuses the SHIPPED configuration on its first line, so the tool stops
+       working; and `tag: "floatfea-ref-1"`, which is the right answer, is refused against
+       the sidecar's `'floatfea-ref-1  (HSP-runs)'`. Any normalisation reconciling the
+       three is a convention invented to make a test pass, which `CLAUDE.md` forbids by
+       name.
+```
+
+**So R1288's two readings are not equal and the second looks right — and it is not mine to
+take.** The `Closed when` offers (1) compare the declaration against an authority and
+refuse a disagreement, or (2) publish the AUTHORITY instead of the declaration, "one line,
+but it is a change to a published deliverable's content and goes through the plan".
+Reading 1 needs a normalisation across three shapes and has nothing to compare when the
+declaration is a prose pointer. Reading 2 makes the shapes irrelevant and is **the only one
+that fixes what is published today**, because reading 1 leaves `hsp_tag` carrying a pointer
+to documentation on every artifact and merely stops it being replaced by a wrong tag.
+FZ's escalation list names "two defensible readings that give different published numbers
+with no convention or test to pick one"; this is that, with content rather than numbers.
+
+**And the axis is BOUNDED, which is what makes the repair finite.**
+
+```
+claim  of the provenance fields with an authority in hand, exactly one is compared on
+       neither path
+cmd    the fields of `Config.provenance()`; then, per field, a grep for a comparison
+       against its authority on the export path and on the run path
+out    froude_lambda  authority the engine's own `lambda`
+                      COMPARED on both -- `cli.py:1561` (export, before the solve, R1284)
+                      and `pipeline.py:775` (run)
+       deck           authority the sidecar's recorded import-closure blob sha
+                      HELD by rung 4's staleness gate: recorded 90fba65d0c31, tree
+                      90fba65d0c31, and a divergence is what rung 4 is red about for three
+                      other files today
+       window_rule    authority the sidecar's own window
+                      PARTIAL -- the artifact publishes the real window separately, which
+                      is why the reviewer put it in the ledger and not in R1288
+       hsp_tag        authority `hsp_pin.HSP_TAG`, and the sidecar's own `hsp_tag`
+                      COMPARED ON NEITHER PATH                    <== R1288
+       the other ten  no authority: they ARE the declaration, correctly
+judge  **`froude_lambda` is the template, `hsp_tag` is the gap, and there is no third.**
+       R1288 looks like the start of a sweep and it is the end of one, which is worth
+       knowing before the repair is written. The repair's POSITION is therefore already
+       decided by the neighbour -- refuse before the engine is invoked on the export path,
+       before any artifact is written on the run path. **What the neighbour does NOT
+       decide is what `hsp_tag` publishes**, because `froude_lambda`'s declaration and its
+       authority are the same kind of thing, a number, and `hsp_tag`'s are not.
+       **Two notes for the plan.** `_hsp_tag()` in the engine is the better authority --
+       it asks the imported `floatsim` module where it came from and runs
+       `git describe --tags --always --dirty`, so it cannot name the wrong checkout --
+       whereas `hsp_pin.HSP_TAG` is the PIN DECLARATION, what this repository says it is
+       pinned to. Those are different facts and the plan must say which one `hsp_tag`
+       publishes. And **§5a's GI1 violation weakens the better one**, measured in the live
+       worktree: one untracked directory present, `git describe --tags --dirty` still
+       answers `floatfea-ref-1`, `git diff --stat` empty because no TRACKED file changed.
+       So the measurement that cannot name the wrong checkout can still fail to notice a
+       modified one, and the two findings have to be repaired in the same step or the
+       authority is weaker than the comparison implies.
+```
 
 ## What is escalated, and it is the substance of this step
 

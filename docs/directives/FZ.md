@@ -1466,3 +1466,21 @@ their 17 ids. Nothing in this repository changed to make that true and no pin mo
 credit the repository for a change outside it; writing it as "answered" would imply a ruling
 was given. The artifact says which of the three options was taken, by whom in effect, and
 that revision 2's cost line for that option was wrong in the direction that mattered.
+
+**SR-86: `_newest_verdict_closes` KEEPS a name R1297 refuted, and the reason is the corpus.**
+*Ruling applied:* FZ rule 7 -- ambiguous wording resolved toward existing conventions -- read
+with the standing constraint that the implementer does not write under `tests/corpus/`.
+*Why:* The name says "the newest verdict's" and the entry carrying the file's one `Closes:`
+line need not be the newest entry; right now it is not, which is R1297. The rename is
+declined because `grep -c _newest_verdict_closes` over the corpus is `1` in
+`closure_artifact_published_as_green.txt` and `2` in `nothing_holds_the_routing_branch.txt`
+-- the reviewer's own record of two past findings -- and the corpus is the reviewer's tree.
+A rename leaves that record citing an identifier that no longer resolves, and the reviewer's
+citation sweep reporting a phantom it is not permitted to repair. **A rename that breaks
+somebody else's record to fix my own wording is the wrong trade**, and the name is in any
+case right about WHICH verdict: FK1 allows one line, so the verdict carrying it is the
+closing one. It is wrong only about position, and the docstring now states that in full.
+*The residual, named rather than closed:* a later reader of the identifier alone still gets
+the refuted mechanism. If the corpus references are ever retired by the reviewer, the rename
+becomes free and should be taken.
+

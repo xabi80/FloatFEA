@@ -279,6 +279,113 @@ def test_an_interpreter_that_SATISFIES_the_lock_passes_and_returns_the_pins(
     assert fse.mismatches(lock) == []
 
 
+def test_a_LOCK_LINE_THIS_READER_CANNOT_READ_refuses(tmp_path: Path) -> None:
+    """R1302, and it covers R1281's refusal as well as R1294's accounting.
+
+    **BOTH REFUSALS SHIPPED WITH NO TEST.** `grep -n "unreadable" tests/` found nothing at
+    all: `unreadable_lines` and its refusal landed in `fe2c56c` answering R1281, the
+    accounting landed in `d31eb38` answering R1294, and neither had a row. That is the
+    fifth instance of the defect those two commits fixed four of -- a repair that is right
+    and that nothing holds in place -- so the two are held here together rather than the
+    newer one alone.
+
+    Each form is a line a real generator emits. They are refused because this reader cannot
+    read them, NOT because they are illegitimate: a pin in a form the reader does not know
+    is a pin nobody is checking, and a smaller pin set compares CLEAN for the one it
+    dropped.
+    """
+    for form in (
+        "--index-url https://pypi.org/simple",
+        "numpy>=2.4",
+        "numpy == 2.4.4",
+        "    --hash=sha256:deadbeef",
+    ):
+        at = tmp_path / "unreadable.txt"
+        at.write_text(f"numpy=={md.version('numpy')}\n{form}\n", encoding="utf-8")
+        assert fse.unreadable_lines(at.read_text(encoding="utf-8")) == [form.strip()]
+        with pytest.raises(SystemExit) as caught:
+            fse.refuse_unless_locked(at, doing="export the dynamic inputs")
+        message = str(caught.value)
+        assert "line(s) this reader cannot read" in message, message
+        assert form.strip() in message, (
+            f"the refusal must NAME the line it cannot read, or the reader has to guess "
+            f"which of forty it means; got {message}"
+        )
+        assert "export the dynamic inputs" in message
+
+    # THE PASSING DIRECTION (EH4), and it is not vacuous: comments, blanks and the
+    # editable form are read as before, so the refusal above is about the FORM and not
+    # about there being an extra line.
+    at = tmp_path / "readable.txt"
+    at.write_text(
+        f"# a comment\n\nnumpy=={md.version('numpy')}\n"
+        "-e git+https://github.com/xabi80/HSP.git@928ae474#egg=floatsim\n",
+        encoding="utf-8",
+    )
+    assert fse.unreadable_lines(at.read_text(encoding="utf-8")) == []
+    assert fse.refuse_unless_locked(at, doing="export")["numpy"] == md.version("numpy")
+
+
+def test_TWO_LINES_FOLDING_TO_ONE_CANONICAL_KEY_refuses(tmp_path: Path) -> None:
+    """R1302 for R1294's accounting: the line this reader READS AND THEN DISCARDS.
+
+    PEP 503 folds `-`, `_` and `.`, so `types-PyYAML` and `types_pyyaml` are one key.
+    `_PIN` matches both lines, `unreadable_lines` is empty, and `parse_lock` returns ONE
+    entry -- so the pin set is one SHORT and the shortfall compares clean for whichever
+    line lost. That is R1281's defect one step further in: not a form the reader cannot
+    read, but a line it reads and drops.
+
+    The reviewer measured the refusal's domain over 30 000 random locks: it fires **iff**
+    two pin lines fold to one canonical key, and never otherwise, so this row is the whole
+    of what the accounting adds.
+    """
+    at = tmp_path / "folded.txt"
+    at.write_text(
+        f"numpy=={md.version('numpy')}\ntypes-PyYAML==1.0\ntypes_pyyaml==2.0\n",
+        encoding="utf-8",
+    )
+    text = at.read_text(encoding="utf-8")
+    assert (
+        fse.unreadable_lines(text) == []
+    ), "both lines ARE readable, which is why `unreadable_lines` cannot see this"
+    assert len(fse.parse_lock(text)) == 2, "three declaration lines, two canonical keys"
+
+    with pytest.raises(SystemExit) as caught:
+        fse.refuse_unless_locked(at, doing="export the dynamic inputs")
+    message = str(caught.value)
+    assert "3 declaration line(s) and this reader accounts for 2" in message, message
+    assert "collapsed to ONE canonical key" in message, message
+
+    # THE PASSING DIRECTION: the same three distributions declared once each. Without this
+    # the assert above is satisfied by an accounting that refuses every lock.
+    at.write_text(
+        f"numpy=={md.version('numpy')}\npytest=={md.version('pytest')}\n", encoding="utf-8"
+    )
+    assert fse.refuse_unless_locked(at, doing="export")["pytest"] == md.version("pytest")
+
+
+def test_the_ACCOUNTING_SUMS_on_a_lock_this_interpreter_satisfies(tmp_path: Path) -> None:
+    """R1306's shape, asserted here rather than pasted from a machine this repo lacks.
+
+    `40 = 39 + 1 + 0` is the figure the accounting was designed against, and it is a
+    measurement of `HSP-runs`'s lock -- which `lock_path()` cannot resolve in this
+    repository, so no test can check it here. What CAN be checked is the identity the
+    figure is an instance of: every non-blank non-comment line is a pin KEY, an editable or
+    unreadable, and the three sum. Asserted on a lock built from what is installed, so it
+    holds on any machine.
+    """
+    at = _satisfied_lock(tmp_path)
+    text = at.read_text(encoding="utf-8")
+    body = [x.strip() for x in text.splitlines() if x.strip() and not x.strip().startswith("#")]
+    assert (
+        len(fse.parse_lock(text)) + len(fse.editables(text)) + len(fse.unreadable_lines(text))
+    ) == len(body), (
+        "the three readers must partition the declaration lines exactly; a shortfall is a "
+        "dropped pin and a surplus would be a line counted twice"
+    )
+    assert fse.refuse_unless_locked(at, doing="export")
+
+
 def test_ONE_WRONG_VERSION_IS_ENOUGH_TO_REFUSE_and_the_message_names_both(
     tmp_path: Path,
 ) -> None:

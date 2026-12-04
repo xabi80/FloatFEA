@@ -63,6 +63,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import pytest
+from _pytest.outcomes import Skipped
 
 ROOT = Path(__file__).resolve().parents[1]
 _STEP_LINE = re.compile(r"<!--\s*step-under-execution:\s*(\d+)\s*-->")
@@ -3052,7 +3053,7 @@ def test_a_docs_commit_does_not_also_edit_the_guard_that_judges_it() -> None:
 # VERDICT JUDGED; the closure block is about the CLOSURE COMMIT. Two commits, two
 # questions, which is why four other CI guards still read the report and are untouched.
 def _closure_path() -> Path:
-    """The closure artifact the newest verdict's `Closes:` names (R1250).
+    """The closure artifact the verdict file's ONE `Closes:` line names (R1250).
 
     `f"{MILESTONE}.md"` stood here and **the collection it inspects cannot contain the
     artifact it is looking for.** This repository's own convention names a STEP artifact
@@ -3095,10 +3096,18 @@ _CLOSES = re.compile(r"^Closes:\s*(\S+)\s*$", re.MULTILINE)
 
 
 def _newest_verdict_closes() -> str:
-    """What the newest verdict says it CLOSES, or `""`.
+    """The verdict file's ONE `Closes:` line, wherever it sits, or `""`.
 
-    Reads the working copy, because the question is what the newest verdict SAYS and not
-    what it said at some commit.
+    Reads the working copy, because the question is what the record SAYS and not what it
+    said at some commit.
+
+    **THE NAME IS LEFT AND THAT IS A DECISION, NOT AN OVERSIGHT (R1301, SR-86).** It says
+    "newest verdict" and the entry carrying the line need not be the newest -- right now
+    it is not. Two files under `tests/corpus/` name this identifier, the corpus is the
+    reviewer's and the implementer does not write there, so a rename would leave the
+    reviewer's own record citing a name that no longer resolves and its citation sweep
+    reporting a phantom. The name is also right about WHICH VERDICT: FK1 allows one line,
+    so the verdict that carries it is the closing one. It is wrong only about position.
     """
     try:
         text = VERDICT.read_text(encoding="utf-8", errors="replace")
@@ -3108,7 +3117,7 @@ def _newest_verdict_closes() -> str:
     return found.group(1) if found else ""
 
 
-# BOUND HERE AND NOT ABOVE, because `_closure_path` reads the newest verdict's `Closes:`
+# BOUND HERE AND NOT ABOVE, because `_closure_path` reads the file's one `Closes:`
 # line and that reader needs `_CLOSES` and `_newest_verdict_closes` to exist first. The
 # constant is still a module-level value, so every consumer below sees one resolution.
 CLOSURE = _closure_path()
@@ -3117,9 +3126,10 @@ CLOSURE = _closure_path()
 def cz1_record() -> str:
     """The text CZ1's outputs are to be read from (FK2).
 
-    Routes on the `Closes:` line ALONE: the newest verdict closing THIS increment sends
-    the guards to the closure artifact's block; anything else -- no line, a line naming
-    another increment, no artifact -- sends them to the step report.
+    Routes on the `Closes:` line ALONE: a line closing THIS increment sends the guards
+    to the closure artifact's block; anything else -- no line, a line naming another
+    increment, no artifact -- sends them to the step report. The line is the file's one
+    line and not necessarily the newest entry's (R1297).
 
     Returns `""` when this increment is closed and the artifact has no block, so the
     guards fail with their own messages rather than falling back to a step report whose
@@ -3150,7 +3160,7 @@ def cz1_record() -> str:
     # which is R1250's own sentence: "a closure commit that shipped CZ1's outputs nowhere
     # at all would get exactly the same green."
     #
-    # When the newest verdict's `Closes:` names THIS increment, an artifact is OWED. A
+    # When the file's one `Closes:` line names THIS increment, an artifact is OWED. A
     # missing one is the absence of the record, not a reason to read a different file --
     # the same R803 fall-back the docstring above says "failed GREEN".
     if not CLOSURE.exists():
@@ -3532,6 +3542,15 @@ def test_FK2_TWO_suite_lines_in_one_block_is_NOT_a_count(tmp_path, monkeypatch) 
     assert "2 whole-suite lines" in str(
         caught.value
     ), f"and it is reported as AMBIGUOUS rather than as absent; got {caught.value}"
+    # R1305: the condition named TWO assertions and this was the second. With no count
+    # in the record the guard that names the reds has an EMPTY DOMAIN, and it must SKIP
+    # with a pointer rather than pass silently -- a pass here would read as "no red
+    # suite" on a record that says nothing at all.
+    with pytest.raises(Skipped) as skipped:
+        test_a_RED_suite_is_named_in_the_report()
+    assert "test_the_report_carries_a_WHOLE_SUITE_count" in str(
+        skipped.value
+    ), f"the skip must point at the guard that DOES report it; got {skipped.value}"
 
     # THE INVERSION: one line is a count, and the same block with the forgery removed
     # answers normally. Without this the assert above is satisfied by a reader that
