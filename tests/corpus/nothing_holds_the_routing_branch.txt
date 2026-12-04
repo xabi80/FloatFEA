@@ -8,6 +8,14 @@
 # that repaired R1256 and R1261 (judged commit 8fe7fea; the gate changes are in
 # its parent 0464568).
 #
+# IDENTIFIER CITATIONS RETIRED BY THE REVIEWER (SR-86). Two rows below named a
+# function of `tests/test_report_carried.py` by its identifier; they now name it
+# by ROLE AND FILE -- "reader B's `Closes:` reader" -- because a corpus entry
+# describes a SHAPE, not a name, and an identifier here was a dependency this
+# directory had no business imposing on the code it measures. SR-86 declined a
+# rename on the strength of these two citations; with them gone the rename is
+# free. **No measurement, reach or verdict below was changed -- only the name.**
+#
 # A PASSING SCAN MEANS: for every line below, the single-line change named is
 # either impossible to write, or some gate in this repository goes RED when it
 # is written. A line that reaches a fully green tree is a measured coverage gap
@@ -65,10 +73,10 @@ id=A2_milestone_clause_deleted surface=cz1_record case=`if closes.split("/",1)[0
 id=A3_step_regex_loses_the_unhyphenated_form surface=_closure_path case=`step-?(\d+)`_narrowed_to_`step-(\d+)`_so_`Closes: R2/step0`_falls_to_the_milestone_artifact reach=NOT_TAKEN_the_live_line_is_hyphenated expect=RED m=GREEN (+0) 504 passed -- the `step-?` tolerance was measured by the reviewer's own plants in verdict 67 and by no test
 id=A4_router_deleted_always_reads_the_report surface=cz1_record case=an_unconditional_`return report`_at_the_top_of_the_function reach=TAKEN expect=RED m=CAUGHT (+3 failed) -- the only mutation of reader A that the suite catches outright
 id=A5_step_number_not_normalised surface=_closure_path case=`int(m.group(2))`_replaced_by_`m.group(2)`_so_`step-00`_routes_to_R2-step00.md reach=NOT_TAKEN expect=RED m=GREEN (+0) -- `int()`'s normalising role is stated in verdict 67's plant table and asserted nowhere
-id=A6_reads_the_OLDEST_Closes_line surface=_newest_verdict_closes case=`_CLOSES.search`_replaced_by_`findall()[-1]`,_which_is_R798's_withdrawn_reading reach=TAKEN_BUT_DEGENERATE_every_Closes_in_this_file_is_R2/step-0 expect=RED m=GREEN (+0) -- the comment above `_CLOSES` argues for `search` from DX2's ordering; the argument is correct and is the whole defence
+id=A6_reads_the_OLDEST_Closes_line surface=reader_B_Closes_reader_in_tests/test_report_carried.py case=`_CLOSES.search`_replaced_by_`findall()[-1]`,_which_is_R798's_withdrawn_reading reach=TAKEN_BUT_DEGENERATE_every_Closes_in_this_file_is_R2/step-0 expect=RED m=GREEN (+0) -- the comment above `_CLOSES` argues for `search` from DX2's ordering; the argument is correct and is the whole defence
 id=A7_block_markers_regex_made_unanchored surface=_CZ1_BLOCK case=the_marker_pair_replaced_by_`(?s)(.*)`_so_the_whole_artifact_is_the_block reach=TAKEN expect=RED m=CAUGHT (+1 failed)
 id=A8_block_regex_made_greedy surface=_CZ1_BLOCK case=`(.*?)`_to_`(.*)`_so_two_blocks_in_one_file_merge_across_the_prose_between_them reach=TAKEN_ONE_BLOCK_TODAY expect=RED
-id=A9_CLOSURE_bound_before_the_Closes_reader surface=module_import case=`CLOSURE = _closure_path()`_moved_above_`_newest_verdict_closes`_so_import_raises_and_the_module_reports_one_error_instead_of_running reach=TAKEN expect=RED_LOUDLY_R234
+id=A9_CLOSURE_bound_before_the_Closes_reader surface=module_import case=`CLOSURE = _closure_path()`_moved_above_reader_B's_Closes_reader_so_import_raises_and_the_module_reports_one_error_instead_of_running reach=TAKEN expect=RED_LOUDLY_R234
 id=A10_MILESTONE_fallback_changed_from_F2_to_the_empty_string surface=module_import case=the_two_resolvers'_fallbacks_made_to_DIFFER_so_a_tree_with_no_plan_marker_routes_the_two_readers_to_different_files reach=NOT_TAKEN_exactly_one_plan_carries_the_marker expect=RED
 
 # ---- READER B, scripts/check_carried.py: ten mutations, one caught ----

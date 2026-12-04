@@ -102,9 +102,17 @@ CZ1's four outputs placed only in the closure commit's MESSAGE, which no guard a
 CZ1's four outputs placed in the artifact while the router reads the report, so both exist and the one that is checked is the stale one
 # -------------------------------------------------------------------------
 # E. `Closes:` READ FROM AN ACCUMULATED FILE
-#   `_newest_verdict_closes()` is documented as "the `Closes:` line of the
-#   NEWEST entry" and implemented as `_CLOSES.search(whole_file)` -- the FIRST
-#   line anywhere. Every FK2 test is synthetic and single-entry, so the
+#   Reader B -- the `Closes:` line reader in `tests/test_report_carried.py`,
+#   the one `_closure_path()` calls -- was documented as "the `Closes:` line of
+#   the NEWEST entry" and is implemented as `_CLOSES.search(whole_file)`, the
+#   FIRST line anywhere.
+#   NAMED BY ROLE AND FILE RATHER THAN BY IDENTIFIER, RETIRED BY THE REVIEWER
+#   SO THAT SR-86's RENAME IS FREE. A corpus entry describes a SHAPE; an
+#   identifier in one is a dependency this directory has no business imposing
+#   on the code it measures. The surface, the reach and the measurement below
+#   are unchanged -- only the name is gone. The documentation half of the
+#   sentence was corrected by R1297/R1301; it is kept in the past tense here
+#   because the candidates below were measured against the tree that had it. Every FK2 test is synthetic and single-entry, so the
 #   accumulated case (DX2) is never exercised by any of them.
 # -------------------------------------------------------------------------
 a verdict written AFTER a closing one, carrying no `Closes:` line, which inherits the closing verdict's routing because the search is over the whole file
