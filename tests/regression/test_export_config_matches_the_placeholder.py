@@ -131,3 +131,48 @@ def test_the_export_config_declares_the_SIX_PERIODS_THE_NPZ_CARRIES() -> None:
         f"records {recorded}. `--check` compares every array bit-exactly, so a period "
         f"that is not in the file cannot reproduce it."
     )
+
+
+def test_the_export_config_declares_THE_WAVE_HEIGHT_THE_SIDECAR_RECORDS() -> None:
+    """R1268's ten-second companion, and the loop above already had the `H` in hand.
+
+    `_cmd_export`'s new refusal holds a USER's configuration: it asks the engine what sea
+    state it will solve at and refuses any declared height that is not it. This holds the
+    SHIPPED one, which is the other half -- and it refuses in milliseconds where the
+    refusal in the command refuses after the locked venv has been built and queried.
+
+    Against the committed sidecar's own field rather than a number retyped here, for the
+    reason the periods comparison above gives: the artifact the export has to reproduce is
+    the thing to compare with. `run.wave_height_full_m` is written by the engine's
+    `design_wave()`, which is the single reader the command asks.
+
+    EXACT, with no tolerance: `0.484 * 50.0 == 24.2` is True, so the declaration and the
+    engine's expression are the same double and an epsilon here would be a factor
+    introduced to make two numbers agree.
+    """
+    import json
+
+    prov = ROOT / "data" / "f4" / "dynamic_inputs.provenance.json"
+    if not prov.is_file():  # pragma: no cover - the committed sidecar is tracked
+        raise AssertionError(f"{prov} is tracked and must exist for this comparison")
+    recorded = float(json.loads(prov.read_text(encoding="utf-8"))["run"]["wave_height_full_m"])
+    text = EXPORT.read_text(encoding="utf-8")
+    declared = sorted(
+        {
+            float(line.split("H:")[1].split(",")[0].strip())
+            for line in text.splitlines()
+            if line.strip().startswith("- {heading:")
+        }
+    )
+    assert declared, (
+        "no `- {heading: ..., H: ..., T: ...}` line was parsed out of the export "
+        "configuration, so this comparison measured nothing. A needle that matches "
+        "nothing proves nothing (CW0)."
+    )
+    assert declared == [recorded], (
+        f"the export configuration declares the wave height(s) {declared} m full scale "
+        f"and the committed sidecar records {recorded} m. The engine solves at its own "
+        f"constant, so a configuration declaring anything else is refused by "
+        f"`floatfea export` -- and a SHIPPED configuration that declared anything else "
+        f"would make that refusal fire on the repository's own example."
+    )
