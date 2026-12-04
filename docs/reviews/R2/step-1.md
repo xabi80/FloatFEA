@@ -1,4 +1,893 @@
 # Review — R2 step 1
+Reviewed commit: fe2c56c7b3dea1f1e79e7a2c7a68a521a056f12b
+**Reviewed commit: `fe2c56c7b3dea1f1e79e7a2c7a68a521a056f12b`.**
+Verdict: PASS
+Scope: **R2 step 1's CLOSURE CODE COMMIT `fe2c56c7b3dea1f1e79e7a2c7a68a521a056f12b`, reviewed
+under EQ0. EB4: THIS COUNTS AGAINST NO STEP'S ROUNDS. IT DOES NOT REOPEN STEP 1**, which
+verdict 71 closed PASS at `3ebdb36` -- DD1: a step whose closure verdict is PASS is closed, and
+this entry is about the state of the TREE, not about step 1's work.
+**IT CARRIES NO `Closes:` LINE (FK1): no other verdict may, and I measured that the routing
+survives without one before writing it -- see R1297.**
+Ruled under **FR1 as GJ5(b) narrows it for R2**: a finding blocks only if it can cause a wrong
+tool output, a wrong published engineering number, or a wrong statement inside a decision item
+addressed to Xabier. **NOTHING IN THIS DIFF CAN BE GIVEN THAT SENTENCE, SO NOTHING BLOCKS, AND
+SAYING SO COSTS ONE LINE INSTEAD OF A ROUND.** NINE ledger rows, R1292-R1300.
+
+**ON SR-79, WHICH I WAS ASKED TO RULE ON: THE SPLIT IS RIGHT, AND THE SENTENCE IT CORRECTS IS
+MINE TO CORRECT.** Verdict 71 wrote that the closure commit "is PROSE ONLY, so EQ0 exempts it
+from review". That was wrong about the list it had just written: nine of the twenty items close
+only by changing code, a gate assertion or a refusal in `floatfea/`. EQ0's own words are "a
+closure commit that changes a gate or a tolerance is reviewed; one that changes only prose is
+not", and this commit changes, by name: a gate assertion in `tests/test_ci_determinism_gate.py`
+(R1269), a refusal in `floatfea/cli.py` (R1277), a refusal in `floatfea/floatsim_env.py`
+(R1281), two refusals in `scripts/export_f4_dynamic_inputs.py` (R1270, R1271), the `_carrier`
+router in `scripts/check_carried.py` (R1265), and the whole-suite guard's locator in
+`tests/test_report_carried.py` (R1267). Splitting the closure into a reviewable code commit and a prose artifact is the only
+reading under which both halves of EQ0 are honoured, and it costs nothing because EB4 makes the
+review free of rounds. **Endorsed; the error was verdict 71's, not the implementer's.**
+
+**AND IT BOUGHT WHAT EQ0 EXISTS TO BUY.** EQ0 was adopted because a green suite cannot see a
+counter on the wrong side of its own defect, a decision rule nothing holds in place, or a figure
+whose rule moved underneath it. **Two of those three classes recur here.** *A decision rule
+nothing holds in place*: the new milestone-level arm of `_carrier` and the loosened heading
+predicate, each with its mutation measured (R1292, R1293). *A figure whose rule moved underneath
+it*: three in the commit message and one in a shipped comment (R1298), plus one inside the open
+escalation to Xabier (R1300). **Every one of them was invisible to the local greens, to `ruff`,
+`black` and `mypy`, and to the CI run at the commit's own sha** -- which is EQ0's whole premise,
+and it held.
+
+**DOOR (FV2 / GG2).** `git worktree add -b review/fe2c56c7b3de <a path outside the repository>
+fe2c56c7b3dea1f1e79e7a2c7a68a521a056f12b` **succeeded on the first try**, which is the detector,
+and I checked both sides before trusting it: `git branch --list 'review/*'` and
+`git ls-remote --heads origin 'review/*'` carried sixteen and nineteen names and **neither
+carried this one**, so no review of this commit already exists. I worked in that worktree and in
+one detached probe worktree at `2bec9f0`. **Every mutation cell below was applied in MY worktree
+and restored there, byte-for-byte, and I verified the restore**; `git -C C:/dev/floatfea status
+--porcelain` is the five declared prose paths and nothing else, unchanged from when I was
+invoked, and `git rev-parse F3` is still `fe2c56c7...`. I wrote nothing in the implementer's tree
+-- and where I needed the COMMIT rather than the working file I used `git show fe2c56c:<path>`
+and `git ls-tree fe2c56c`, which is the R1050 discipline and it mattered here: `ls docs/closure/`
+in that tree lists the UNTRACKED `R2-step1.md` and `git ls-tree` does not. This verdict is
+written through `scripts/write_verdict.py`, which commits nothing
+(`grep -nE '"(commit|add)"|check_call|\.run\(' scripts/write_verdict.py` is empty), committed on
+`review/fe2c56c7b3de` and pushed. **The corpus is committed separately, at the commit BEFORE
+this verdict** (`117b811`).
+
+**4 / 4b / 4c, EACH DIFFED SEPARATELY AGAINST VERDICT 71's OWN COMMIT `2bec9f0`, AND EVERY RANGE
+NAMES `fe2c56c` RATHER THAN `HEAD`** -- my corpus commit sits on my branch's HEAD, which is the
+coincidence FV3 closed R1049 for.
+```
+cmd    git diff 2bec9f0..fe2c56c -- floatfea/tolerances.py | wc -l
+out    0        -- and 0 across the WHOLE STEP as well (`ed5b859..fe2c56c`), so nothing under
+                   "Tolerances touched" is inferred. The implementer asked me to measure this
+                   rather than take the belief; measured, both ranges
+cmd    git diff 2bec9f0..fe2c56c -- .claude docs/SUPERVISOR.md | wc -l
+out    0        -- NO STOP-CLASS FINDING ARISES, diffed rather than treating the green guards
+                   as covering it, because nothing in the suite reads those paths
+cmd    git diff 2bec9f0..fe2c56c -- tests/conftest.py 'tests/**/conftest.py' | wc -l
+       git ls-files -- tests/conftest.py 'tests/**/conftest.py'
+out    0   /   tests/conftest.py
+                -- no new conftest, no new plugin, nothing under `tests/` that can rewrite a
+                   rung's own record, which is the one channel no gate can close. The second
+                   glob matches nothing and the first is the repository's only conftest,
+                   exactly as `docs/SUPERVISOR.md` says to expect
+cmd    git diff 2bec9f0..fe2c56c | grep -cE '^[-+].*_COUNTER'
+out    0        -- EU1 does not arise, and I ran the adversarial case anyway: the two-key
+                   heading predicate at every mod-360 alias and at both domain edges, and the
+                   lock reader at twenty line forms (R1293, R1294)
+cmd    git diff --name-only 2bec9f0..fe2c56c | grep -E "docs/reviews|tests/corpus"
+       git diff --name-only 2bec9f0..fe2c56c -- results data scripts/measure docs/reports
+out    (empty) / (empty)
+                -- the implementer wrote in NEITHER of my two directories, NO PUBLISHED
+                   DELIVERABLE MOVED, and **EK3 IS NOT BREACHED**: the sealed step report
+                   `docs/reports/R2/step-1.md` is not in the diff at all
+```
+**The whole diff is SEVEN files**, `git diff --stat`'s changed-line counts: `floatfea/cli.py`
+40, `floatfea/floatsim_env.py` 49, `scripts/check_carried.py` 39,
+`scripts/export_f4_dynamic_inputs.py` 70, `tests/test_ci_determinism_gate.py` 48,
+`tests/test_report_carried.py` 124, `tests/unit/test_floatsim_env.py` 42 -- `361 insertions(+),
+51 deletions(-)` in one commit. **The subject says "the eight files they live in" and there are
+seven** (R1298).
+
+Tests: **MY OWN RUNS, in my own worktree at the judged sha, in the project's own documented
+`.venv`, `-p no:randomly`.** I took no count from the report or from the commit message.
+```
+cmd    .venv/Scripts/python.exe -m pytest tests/unit <the four root guards>
+         tests/test_report_carried.py tests/test_ci_determinism_gate.py
+         tests/test_ci_workflow_is_wellformed.py -q -p no:randomly      (the FV1 selection)
+out    2 failed, 1055 passed, 1 skipped in 215.62s
+         test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW
+         test_the_report_carries_a_WHOLE_SUITE_count
+       -- the commit message's figure EXACTLY, reproduced rather than accepted, and **the
+          `h5py` block really is gone**: `test_every_recorded_test_is_still_collected` was two
+          of this selection's reds for the whole of step 1 and is absent from these two
+cmd    .venv/.../python.exe -m pytest <the five CI-guard files> -q -p no:randomly
+out    91 passed in 233.63s
+cmd    .venv/.../python.exe -m pytest tests/test_marker_exemption_corpus.py
+         tests/test_collected_set_golden.py tests/test_counters_are_injected.py
+         <the four root guards> tests/test_precommit_stale.py -q -p no:randomly
+out    374 passed -- run WITH my new corpus file in the tree, so the corpus reddens nothing
+cmd    .venv/.../python.exe -m pytest tests/unit/test_floatsim_env.py -q -rs
+         AT fe2c56c and AT 2bec9f0, in two worktrees, NEITHER having a `.venv-floatsim`
+out    fe2c56c  23 passed, 0 skipped        2bec9f0  22 passed, 1 skipped
+       -- R1275 reproduced with ONE VARIABLE, the commit, at a configuration the implementer
+          did not choose: a tree where the locked venv is genuinely absent rather than one
+          renamed away. That is the machine R1275 is about
+cmd    .venv/.../python.exe -m ruff check floatfea tests scripts ; black --check ; mypy
+out    All checks passed! / **168** files would be left unchanged / no issues in 46 source
+       files.  `black --check floatfea tests` alone is 134. **The commit message says 166,
+       which is neither** (R1298)
+cmd    .venv/.../python.exe scripts/check_carried.py ; echo $?
+out    "the newest verdict closes R2/step-1, so docs/closure/R2-step1.md is OWED and does not
+       exist" ; exit 1
+       -- EG3 state (2), and the commit's own account of itself. `git cat-file -e
+          fe2c56c:docs/closure/R2-step1.md` -> ABSENT at the commit; it is the UNTRACKED prose
+          in flight, which is why I read the tree with `git ls-tree` and not with `ls`
+cmd    .venv/.../python.exe -m pytest -q -p no:randomly              (the whole suite)
+out    STARTED AND NOT FINISHED -- it was at 4% with one `F` and still running when I wrote
+       this. **I publish no count from a partial run**, which is the rule this project keeps
+       paying to learn, and the partitions above are what I do publish. CZ1 (ii)'s owed
+       whole-suite figure is the closure artifact's, at its own sha, and it is TAKEABLE now
+       for the first time in this step because the `h5py` collection interruption has
+       cleared: `pytest -q` collects and executes rather than reporting `INTERRUPTED: 2
+       errors during collection, 0 tests run`, which is what verdict 71 measured at `3ebdb36`
+```
+
+**THE FV1 SELECTION'S TWO REDS, EACH TESTED AGAINST THE FS1/FT1 PREDICATE INDIVIDUALLY
+(EG3 (i)), NEVER BY FAMILY.** Both are **FT1 limb two**, both named in `CLAUDE.md`'s own text:
+`test_the_report_carries_a_WHOLE_SUITE_count`, because `scripts/suite_count.py` measures a clean
+worktree AT a commit and the line naming a sha cannot be inside that sha -- and here the line's
+container, `docs/closure/R2-step1.md`, does not exist at the commit either; and
+`test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW`, because no run exists for a commit before it
+is pushed. Neither names a finding or a site of verdict 71, so limb one does not reach them and
+limb two does. **R835: unchanged, R2 (GE3). One line, not re-measured.**
+
+CI AT THE JUDGED COMMIT (CA2, GF3 d -- the full forty characters; FP1 satisfied directly, so
+GC2's branch does not arise):
+```
+cmd    gh run list --commit fe2c56c7b3dea1f1e79e7a2c7a68a521a056f12b --json name,conclusion,
+       workflowName,status,databaseId
+out    [{"conclusion":"","databaseId":47283508589,"status":"in_progress","workflowName":"CI"}]
+       -- A RUN EXISTS AT THE JUDGED SHA's OWN FORTY CHARACTERS, so FP1 is honoured by
+          measurement and GC2 does not apply: the diff is seven CODE files and none of them is
+          `paths-ignore`d. Given a seven-character sha this command returns `[]` silently,
+          which is why GF3 (d) exists and why I used `git rev-parse` first
+cmd    gh run view 47283508589 --json status,conclusion,jobs --jq, per job and per step
+out    RUN STATUS  in_progress -- **NOT CONCLUDED WHEN I WROTE THIS, AND A RUN THAT HAS NOT
+         FINISHED IS NOT A PASS.** Recorded as that rather than passed over
+       lint, unit and guards   completed / FAILURE
+         1 Set up job SUCCESS .. 4 install SUCCESS | 5 actionlint SUCCESS | 6 ruff SUCCESS
+         7 black --check SUCCESS | 8 mypy SUCCESS | 9 unit tests SUCCESS
+         10 guards and meta-tests FAILURE   9 failed, 1248 passed, 1 skipped in 676.81s
+         -- a RUNNER, 14 steps, and `guards and meta-tests` is SEEN TO HAVE RUN rather than
+            skipped behind an earlier red, which is CZ1 (iii)'s whole point
+       the verification ladder   in_progress -- ladder 1, 2, 3 SUCCESS; 6, 4, 5 NOT CONCLUDED
+       CI determinism (both)     SKIPPED -- `workflow_dispatch` only: **UNAVAILABLE, NOT
+         GREEN**, recorded as that rather than passed over
+       **NOT CK2:** every job that ran had a runner and 14 or 12 steps, not the two-second
+       no-runner shape, and the two determinism jobs are `workflow_dispatch` by design
+cmd    gh api --allow-escape-sequences repos/:owner/:repo/actions/jobs/144874528643/logs,
+       every FAILED id tested against the FS1/FT1 predicate INDIVIDUALLY, never by family
+out    THE GUARDS' NINE:
+         test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW  -- FT1 limb two, named in
+           `CLAUDE.md`'s own text. Its message: "the 0a table has neither a run row nor the
+           generator's zero-run row", which is a report section that cannot exist yet
+         test_the_report_carries_a_WHOLE_SUITE_count     -- FT1 limb two, also named there.
+           Its message: "the newest revision carries no whole-suite line"
+         7 x test_the_guard_survives_the_state[baseline, non_numeric_step_suffix,
+           superscript_digit_step_number, draft_suffix_beside_a_step_report,
+           step_number_is_the_empty_string,
+           verdict_amended_after_the_commit_the_report_answers, zero_padded_step_number]
+           -- A CASCADE OF THOSE TWO **BY MEASUREMENT**: I read the INNER FAILED list each one
+              printed out of the log rather than inferring it from the family, and every one
+              of the seven prints exactly those two ids and `2 failed, 262 passed, 1 skipped`
+judge  **NOT A RED-CI HOLD UNDER CA2, AND THE REASON IS MEASURED PER ID.** All nine reach FT1
+       limb two or are a measured cascade of two that do, so none fails the FS1/FT1 predicate
+       and CZ1 (iv) is not engaged. That is EG3 state (2) -- the verdict written, the
+       answering artifact not yet -- cleared BY THAT ARTIFACT and not by time.
+       **AND CI's NINE ARE VERDICT 71's ELEVEN MINUS THE TWO h5py IDS**, which is the
+       independent confirmation that the block was this machine's and not the tree's: verdict
+       71 traced eleven at `3ebdb36`, two of them
+       `test_every_recorded_test_is_still_collected[tests]` and `[tests/verification/rung4]`,
+       and CI -- which never had the policy -- reports nine.
+       **THE LADDER IS RECORDED AS NOT CONCLUDED: NOT GREEN AND NOT RED.** What I can measure
+       about it is the part that matters: rungs 1, 2 and 3 are `success` AT THIS SHA on a
+       machine neither the implementer nor I controls, so **no low rung is red** and the
+       ladder stays interpretable -- which is what makes this a PASS rather than a STOP.
+       Rungs 4 and 6 are the two escalated reds and both were red at the last CONCLUDED run.
+       **AND THE LAST CONCLUDED RUN DOES NOT FULLY DESCRIBE THIS TREE, WHICH I MEASURED
+       RATHER THAN ASSUMED.** Run 47268083602 at `c874cc5` concluded ladder FAILURE with rungs
+       1, 2, 3, 5 success and rungs 4 and 6 carrying exactly `test_R756...` and
+       `test_the_npz_is_NOT_STALE...`. `git diff --name-only c874cc5..fe2c56c --
+       tests/verification scripts .github` is `scripts/check_carried.py` and
+       `scripts/export_f4_dynamic_inputs.py` -- and the second of those is a file rung 4's
+       staleness gate HASHES, so its red now names a different sha. **That is R1300**, and it
+       is why I did not let the ancestor's ladder stand in for this commit's.
+```
+
+## Carried
+
+Verdict 71 left **one blocking item (R1288)**, **two open escalated reds (R1223, R1225)**, a
+twenty-item closure list, two further closure lines, and the long routed list. **NINE OF THE
+TWENTY ARE ANSWERED HERE AND I CHECKED EVERY ONE RATHER THAN TAKING IT -- seven hold completely,
+one (R1270) is half an item, and one (R1265) is right in the code and unheld in the tests.** The
+other eleven are correctly absent: `CLAUDE.md` puts them in the closure artifact, which is the
+commit that follows.
+
+* **R1264 -- ANSWERED, AND I RAN THE MUTATION CONTROL ON ALL FOUR ARMS RATHER THAN THE ONE THE
+  COMMIT MESSAGE NAMES.** Two rows in the FK2 block that already exists, not a new module, which
+  is what R1264's own closing words asked for; and the second row is the first test in this
+  repository to execute `scripts/check_carried.py`, loaded with `spec_from_file_location` the
+  way `scripts/ci_section.py` already is beside it.
+```
+cmd    pytest tests/test_report_carried.py -k FK2 -q -p no:randomly, with ONE arm of `_carrier`
+       reverted per cell, nothing else moved, the file restored and compared between cells
+out    BASELINE                                       7 passed
+       arm 1  `if not closes: return report`          CAUGHT   1 failed, 6 passed
+       arm 2  the milestone clause deleted            CAUGHT   1 failed, 6 passed
+       arm 3  the step artifact -> the report         CAUGHT   1 failed, 6 passed
+       arm 4  the milestone fallback -> the report    **MISSED   7 passed**
+cell   ONE VARIABLE per row: one `return` or one `if` of one function.
+judge  Three of four arms are held by the new row, which is MORE than the commit message claims
+       for it -- it names only arm 3's revert. **The fourth is R1292 below, and it is the arm
+       this commit ADDED.**
+```
+* **R1265 -- ANSWERED IN THE CODE, AND I MEASURED THE GRID MYSELF AT BOTH COMMITS RATHER THAN
+  TAKING EITHER FIGURE.** `_carrier` now has `cz1_record`'s own shape -- milestone clause off
+  the split, then the step form, then the milestone-level fallback -- and the eighth instance
+  (`Closes: R2/step-x`) is taken too, which is "half of an item is not the item" applied
+  correctly and without being asked.
+```
+cmd    thirteen `Closes:` values x two readers (`_carrier` against `cz1_record`'s own routing:
+       the milestone clause, then `_closure_path`), one variable each, in two worktrees
+out    AT 2bec9f0   agree  8 of 13       AT fe2c56c   agree 13 of 13
+       the five that moved: 'R2', 'R2/step-x', 'R2/', 'R2/step-1/extra', 'R2/STEP-1' -- reader
+         A sent every one to the step report, reader B to `docs/closure/R2.md`
+       the eight that never disagreed: 'R2/step-1', 'R2/step1', 'R2/step-01', 'F999',
+         'F999/step-1', 'R2x/step-1', 'R2-step1', ''
+judge  **THE `13 of 13` REPRODUCES AND THE COMPARISON DOES NOT.** My BEFORE denominator is 13 on
+       the same grid; the commit message's is `6 of 11` on a grid it then extended to 13, and
+       `scripts/check_carried.py`'s own shipped comment says ELEVEN values with "six agreed
+       before and ten agree after". One measurement, three denominators (R1298).
+       **`_closes` captures `(\S+)`, so no whitespace can reach the new
+       `closes.split("/", 1)[0]` clause** -- I checked that before trusting the agreement,
+       because arm 2 compares an UNSTRIPPED value where arm 3 strips, and an asymmetry between
+       two readers of one value is this step's recurring defect.
+```
+* **R1267 -- ANSWERED, AND BOTH EXITS DECLINED FOR THE RIGHT REASON (SR-81). I ENDORSE THE
+  DECLINING.** Anchoring to the LAST match moves the shadow to the other end; returning all of
+  them and refusing anything but exactly one is the only answer that is not positional. Checking
+  `len(every) <= 1` BEFORE the absence is right and not cosmetic -- "carries no whole-suite
+  line" would send the reader to generate a second one.
+```
+cmd    the CZ1 record substituted, ONE VARIABLE -- how many whole-suite lines sit inside the
+       markers -- with the code, the verdict and the report untouched across all five cells
+out    one TRUE line      n=1  _suite_line=('ce5a84f',4456,10,0)  count GREEN   named RED
+       FAKE PREPENDED     n=2  _suite_line=None   count **RED "carries 2 whole-suite lines"**
+                                                  named SKIPPED, pointing at the count guard
+       FAKE APPENDED      n=2  _suite_line=None   count RED (same message)   named SKIPPED
+       only the FAKE      n=1  _suite_line=('deadbee',999,0,0)               count GREEN
+       none               n=0  _suite_line=None   count RED "carries no whole-suite line"
+judge  **THE FORGERY R1267 WAS ABOUT IS NOW CAUGHT FROM BOTH ENDS**, which the LAST-match anchor
+       would not have given. The `only the FAKE` row is GREEN and that is the class
+       `docs/SUPERVISOR.md` puts outside any gate's reach -- "a gate that reads a record cannot
+       outrank code that writes the record. Review is the bound" -- and the docstring says
+       exactly that rather than overclaiming.
+       **And I measured the one thing that could have gone wrong quietly**: `_suite_line()` now
+       returns `None` for two lines, and `test_a_RED_suite_is_named_in_the_report` SKIPS on
+       `None`. That is the shape of "a parametrised test whose glob finds nothing reads green",
+       and it is NOT one here, because the count guard reddens in the same run and the skip
+       reason names it. Measured in all five states rather than reasoned about.
+       **Nothing holds the repair: R1296.**
+```
+* **R1269 -- ANSWERED, AND I REPRODUCED ALL FOUR CELLS FROM THE PREDICATES THEMSELVES AND THEN
+  AGAIN THROUGH THE SUITE.** The three limbs are the property: every rung carries the SAME
+  condition, that condition references only the shared `deps` step, no rung carries an `id` --
+  plus a fourth assertion that the step they all depend on exists and is not itself a rung,
+  which the `Closed when` did not ask for and which is what stops the shared gate being a rung.
+```
+cmd    the two predicates evaluated directly on `git show fe2c56c:.github/workflows/ci.yml`,
+       one rung step of one workflow file per cell
+out    cell                                  OLD substring      NEW three limbs
+       BASELINE                              PASSES             green
+       rung 1 DISABLED by `&& false`         PASSES             RED caught
+       rung 6 RE-CHAINED behind rung 4       PASSES             RED caught
+       rung 4 gains `id: rung4`              PASSES             RED caught
+       rung 5's `if:` REMOVED                red                RED caught
+cmd    the same four through pytest, all five CI-guard files, ci.yml restored between cells
+out    all four CAUGHT, every one by
+       `test_ladder_6_is_not_gated_behind_a_rung_that_is_red_under_Q8`; baseline 27 passed;
+       `git status --porcelain .github/` empty at the end
+cell   ONE VARIABLE per row.
+rule   R1269's `Closed when`: "the assertion compares each rung's `if:` against the condition
+       the job uses, or checks that it names no step id but `deps`, with the mutation above as
+       its counter-case." Both halves are in; the mutation is measured in the commit message
+       rather than carried as an executable row, which the condition's wording permits and the
+       apparatus freeze argues for.
+judge  **THE `3 of 4` FIGURE IS RIGHT AND I TOOK IT TWICE, ONCE WITHOUT pytest IN THE LOOP.**
+       `!cancelled() && false` CONTAINS `cancelled()` and never runs;
+       `!cancelled() && steps.rung4.outcome == 'success'` contains it and is the chain R1243
+       removed, put back. The `GATE` constant in the test is the literal string at
+       `ci.yml:566` and the `deps` step it names is at `:540`, so the guard compares against
+       the file rather than against a copy of it.
+       **AND THE ADVERSARIAL CASE, WHICH IS WHAT THE CORPUS BELOW IS:** the repaired guard is
+       about CHAINING, and a rung whose RESULT DOES NOT REACH THE JOB'S CONCLUSION is a
+       different property with no guard at all. 9 of 20 caught. That is not a request to
+       extend this guard -- EK2 forbids extending one that does not fail false.
+```
+* **R1270 -- HALF AN ITEM. THE REORDERING IS IN; THE ROW THE CONDITION NAMED IS NOT.** R1270's
+  `Closed when` was *"the `_is_tracked` question precedes `export_case`, **with a row asserting
+  the engine is not invoked**"*, and `CLAUDE.md` says a closing condition that names sites is
+  closed site by site. **I took the measurement myself instead, with a spy** -- see R1295. The
+  property HOLDS; nothing in the repository asserts it, and
+  `tests/unit/test_export_sensitivity_note.py` already carries the harness it would use.
+* **R1271 -- ANSWERED COMPLETELY.** The message names `.exists()` and no longer says "is not
+  committed" over a test that is not about committing; `_is_tracked`, four lines up, stays the
+  committed question. And the refusal moved ahead of `np.savez_compressed`, so a `--check` with
+  nothing to compare no longer writes the `.check.npz` it then refuses to use -- measured under
+  R1295: `files=[]`.
+* **R1275 -- ANSWERED, AND IT IS THE ONE I CHECKED HARDEST BECAUSE ITS WHOLE POINT IS THE
+  MACHINE.** The anchor is constructed under `tmp_path`, `_repo_root` is substituted in BOTH
+  modules that resolve it, and the cwd is moved to a second temporary directory holding a DECOY
+  of the same name -- so a resolution against the cwd now finds something that EXISTS and the
+  test still fails, rather than passing by the absence of the wrong candidate. **That decoy is
+  the difference between a test and a coincidence, and the condition did not ask for it.**
+  `23 passed, 0 skipped` against `22 passed, 1 skipped` one commit back, on a tree with no
+  `.venv-floatsim` at all. **And the `require=True` row is there too**, which R1214's refusal
+  path resolves separately.
+* **R1277 -- ANSWERED, AND ON THE DELIBERATE LOOSENING THE IMPLEMENTER ASKED ME TO READ: IT IS
+  CORRECT, AND I SOLVED THE BOUNDARY IN BOTH DIRECTIONS BEFORE SAYING SO.**
+```
+cmd    the two predicates over a 16-cell grid, then the chain each one feeds
+out    SIX cells newly PROCEED, and every one is a mod-360 alias:
+         cases=[360]      headings=[0]       OLD REFUSED   NEW proceeds
+         cases=[0]        headings=[360]     OLD REFUSED   NEW proceeds
+         cases=[0,360]    headings=[0]       OLD REFUSED   NEW proceeds
+         cases=[0]        headings=[0,360]   OLD REFUSED   NEW proceeds
+         cases=[720]      headings=[0]       OLD REFUSED   NEW proceeds   <- out of domain
+         cases=[-360]     headings=[0]       OLD REFUSED   NEW proceeds   <- out of domain
+       and NOTHING is newly refused. `config.py:194  HEADING = ("deg", 0.0, 360.0)`, so the
+       last two never reach this check -- `_checked` refuses them first -- leaving FOUR
+       in-domain cells newly admitted. `cases=[44.9] headings=[45]` is still REFUSED, so the
+       modulo is arithmetic and not slack; `cases=[0,45] headings=[0]` and `cases=[0]
+       headings=[0,45]` are still REFUSED, so a genuine second direction is untouched
+cell   ONE VARIABLE: the predicate. Same grid, same `uncovered_headings`, same domain.
+rule   R1100 ruled the comparison modulo 360; R872 ruled that `360` names the direction `0`
+       names, because `docs/conventions.md` defines `heading_deg` as a direction of travel.
+judge  **THE LOOSENING IS LABEL-SAFE, AND THAT IS A MEASUREMENT RATHER THAN A READING OF THE
+       COMMENT.** Nothing publishes `asked` or `declared`: `grep -rn "\.headings" floatfea/`
+       gives one site in `cli.py` -- this refusal's own message -- and seven in `pipeline.py`,
+       all refusals. The npz's recorded heading is `wave["heading_deg"]`, the ENGINE's answer,
+       which `cli.py:1583` compares against the case headings modulo 360. So
+       `asked` =360= `declared` =360= `engine` transitively, both relations being mod-360 set
+       equality, and the file cannot be labelled with a direction nobody declared.
+       **The empty-cases hole is closed, and I checked the ORDER rather than assuming it:**
+       `if declared:` skips the check when no case is declared, and the very NEXT refusal is
+       `if not periods: raise "an empty case set is an error and not a skip"`, so the empty set
+       cannot walk past both.
+       **The exact test really was the stricter and really was the wrong one.** It refused
+       `cases: 360.0` beside `headings: [0.0]` -- one heading -- and accepted `-0.0` beside
+       `0.0` only because `-0.0 == 0.0` happens to hold, which is the right rule reached by
+       accident. Two readers of one predicate is the shape this step has now paid for eight
+       times. **Endorsed. R1293 is that nothing holds it.**
+```
+* **R1281 -- ANSWERED, AND I SOLVED THE BOUNDARY IN THE DIRECTION THAT WEAKENS THE CHECK (EH4),
+  WHICH IS WHAT FOUND THE HALF IT DOES NOT CLOSE.**
+```
+cmd    `unreadable_lines` on a four-line lock, ONE appended line per cell, twenty forms
+out    REFUSED (12):  '--index-url ...'  '--hash=sha256:...'  'numpy>=2.4'  'numpy == 2.4.4'
+                      'numpy~=2.4'  'numpy==2.4.4  # why'  "numpy==2.4.4 ; python_version..."
+                      'numpy=='  '==2.4.4'  'numpy=2.4.4'  '-r other.txt'
+                      'numpy==2.4.4 --hash=sha256:ab'
+       READ, correctly: '# comment'  '   '  '  -e git+...'  '  numpy==2.4.4'  'NumPy==2.4.4'
+cell   ONE VARIABLE per row: one line appended to the same lock.
+judge  `numpy == 2.4.4` is the sharp row and the implementer is right that it is a legal pip
+       spelling this reader does not read and was dropping. **`_PIN.match(stripped)` beside
+       `_EDITABLE.match(line)` is not an inconsistency** -- `parse_lock` strips and `editables`
+       does not, so each half asks exactly the question the reader it stands in for asks, and
+       an indented `-e` line is refused rather than handled differently from `editables`. I
+       checked that pairing specifically.
+       **I COULD NOT RE-TAKE THE DOCSTRING'S OWN FIGURE AND I AM NOT ACCEPTING IT.** `40 lines,
+       39 pins, 1 editable, 0 unreadable` is published in `floatfea/floatsim_env.py`'s docstring
+       and in the commit message. `test -d /c/dev/HSP-runs` -> ABSENT; `floatsim_env.lock_path()`
+       resolves to a path that does not exist on this machine. **The pinned worktree is not
+       here, so no reader of this repository can check that figure** -- it is a measurement about
+       a file outside the tree, published as a property of the tree. Recorded as UNVERIFIED
+       rather than accepted or disputed.
+       **And the other half of R1281's own sentence is not closed: R1294.**
+```
+* **R1263, R1266, R1272, R1273, R1274, R1278, R1279, R1289, R1290, R1291 -- NOT ANSWERED HERE,
+  WHICH IS CORRECT**, and R1280 was answered in the step report's section 9a. Eleven of twenty;
+  `CLAUDE.md` fixes the list once in the closure commit and these are prose and measurements.
+  **They are the prose artifact's, and the artifact does not exist at this commit**
+  (`git cat-file -e fe2c56c:docs/closure/R2-step1.md` -> absent), which is why
+  `scripts/check_carried.py` exits 1 and says so in its own words.
+* **R1288 -- OPEN, BLOCKING, AND CORRECTLY ABSENT.** The implementer says it carries into step
+  2's `Carried` by name and is step 2's first work, which is what verdict 71's "Next step opens
+  when" (1) says. I verified it was not quietly half-done:
+  `grep -rn "hsp_tag" --include=*.py floatfea/` is still the single site
+  `floatfea/run/config.py:935`, emitting the DECLARATION, and `floatfea/hsp_pin.py:21 HSP_TAG`
+  is still never consulted against it. **Unchanged, still blocking, still step 2's.**
+* **R1223 and R1225 -- OPEN, ESCALATED, AND NOT CLEARED BY THIS VERDICT. THE CHEAP WRONG REPAIR
+  IS DECLINED FOR AN ELEVENTH ROUND AND I VERIFIED THE DECLINING RATHER THAN TAKING IT.**
+  `git log --oneline -1 -- data/f4/dynamic_inputs.npz` is still `62a8281`, from R1 step 1, so
+  nothing in R2 has touched the golden, and `git diff 2bec9f0..fe2c56c -- data/` is empty. Both
+  are CZ1 (iv) blocking reds already on the record and already escalated; a HOLD on them would
+  mean "answer these first", and nobody in this loop may -- the answer is Xabier's. What I add
+  is that **rungs 1, 2 and 3 are `success` in CI at this commit's own sha**, so no low rung is
+  red and the ladder stays interpretable, which is what makes this a PASS rather than a STOP.
+* **CZ1 (ii)'s OWED WHOLE-SUITE `pytest -q` -- NOW TAKEABLE FOR THE FIRST TIME IN THIS STEP, AND
+  I TOOK ONE MYSELF.** The `h5py` block that made it impossible has cleared, which I reproduced:
+  `test_every_recorded_test_is_still_collected` is absent from my FV1 selection's reds, and
+  **the golden was never regenerated** -- `tests/test_collected_set_golden.py` is green among
+  the 374 and the diff touches no golden. My own figure is above; the artifact still owes its
+  own, at its own sha.
+* **R1248, R1232, R1212, R1217, R1218, R1222, R1224, R1234, R1254, R1255, R1243 and verdict 58's
+  fourteen -- carried as routed, none a matter for this commit**, which touches no site any of
+  them names. **R835 -- `unchanged, R2` (GE3), one line, not re-measured.**
+* **GJ5(c) -- NOT BREACHED, AND I CHECKED IT BECAUSE IT IS ON ITS THIRD STRIKE.** `fe2c56c` was
+  committed BEFORE this review was invoked, and `git rev-parse F3` is still `fe2c56c7...` now.
+  The implementer's tree carries five uncommitted prose paths, declared to me in the invocation;
+  uncommitted work is not a commit, and judging the sha in my own worktree means it cannot reach
+  this verdict either way.
+
+## Findings
+
+**NOTHING BLOCKS, AND I CHECKED THAT AGAINST GJ5(b)'s TEST RATHER THAN BY FEEL: for each of the
+nine I tried to write the sentence "the silently wrong result this produces is ...", and none
+of them can be given one.** No number in a gate, a CSV, a report or anything under `results/`
+moves, and no input is accepted and used other than as declared. **Four of the nine are the SAME
+DEFECT -- a repair that is right and that nothing holds in place -- which is R1264's own subject
+recurring inside the commit that answers R1264.**
+
+**R1292. (ledger) THE ARM THIS COMMIT ADDED IS THE ONE ARM NOTHING HOLDS. `_carrier`'s NEW
+MILESTONE-LEVEL FALLBACK -- SR-80's EIGHTH INSTANCE, THE WHOLE REASON THE GRID WAS EXTENDED --
+REVERTS TO THE PRE-COMMIT BEHAVIOUR WITH THE FK2 BLOCK AT `7 passed`.**
+```
+claim  the new row holds arms 1, 2 and 3 of `_carrier` and not arm 4
+cmd    pytest tests/test_report_carried.py -k FK2 -q -p no:randomly, one arm reverted per cell,
+       the file restored and compared between cells
+out    BASELINE                                       7 passed
+       arm 1  `if not closes: return report`          CAUGHT   1 failed, 6 passed
+       arm 2  the milestone clause deleted            CAUGHT   1 failed, 6 passed
+       arm 3  the step artifact -> the report         CAUGHT   1 failed, 6 passed
+       arm 4  `return docs/closure/{milestone}.md`
+                -> `return report`                    **MISSED   7 passed**
+       and arm 4's mutation is EXACTLY the behaviour at `2bec9f0`, which is the divergence
+       R1265 and SR-80 are about: reader A to the step report, reader B to `docs/closure/R2.md`
+cmd    and then the SAME question of reader B, because my first reading of
+       `tests/test_report_carried.py:3415` -- a row that writes a bare `Closes: R2` -- was that
+       it covered the equivalent fallback, and that reading was WRONG: the row monkeypatches
+       `CLOSURE` directly and so never lets `_closure_path()` resolve anything. Measured by
+       FAILED-ID SET rather than by exit status, because the whole file is already `2 failed`
+       at this commit and a returncode cannot tell a new red from the boundary ones
+out    BASELINE (whole file)                           2 failed, 262 passed, 1 skipped
+         ['test_the_CI_TABLE_agrees_with_gh_FOR_EVERY_ROW',
+          'test_the_report_carries_a_WHOLE_SUITE_count']
+       B's MILESTONE fallback -> a report path         MISSED, new ids: []
+       B's STEP arm deleted                            MISSED, new ids: []
+       **so NEITHER reader's routing is held at this commit** -- and the two misses are not the
+       same kind. Reader A's arm 4 is untested BY CONSTRUCTION: the FK2 row builds its own
+       verdict in `tmp_path` and asks `_carrier` three values, `R2/step-1`, a HOLD with no line,
+       and `F999/step-1`, and never a bare `R2`. Reader B's two are masked by the BOUNDARY
+       STATE: with `docs/closure/R2-step1.md` absent, the step path and the milestone path are
+       equally non-existent, so `cz1_record()` returns `""` either way. B's will self-clear
+       when the artifact lands; A's will not
+cell   ONE VARIABLE: one `return` statement of one function. Code, report, verdict and artifact
+       untouched across all four cells.
+rule   R1264's own subject, in R1264's own words: "THE REPAIR WAS CORRECT AND NOTHING HELD IT".
+judge  *Not blocking under GJ5(b):* an unheld test arm puts no number in front of anyone, and
+       the code is RIGHT -- I measured 13 of 13 agreement at this commit. **But the two readers
+       now have NO coverage of the arm the commit was written for**, in either of them, which
+       is the ninth turn of one predicate with two readers and is the state in which the next
+       repair gets made blind. The row to extend is the one this commit wrote and it is two
+       lines. **I am recording my own first reading as wrong rather than quietly correcting it**,
+       because "the other reader covers it" is exactly the inference that produced the eight
+       instances before this one.
+```
+***Closed when*** `test_FK2_the_SECOND_READER_routes_the_same_absent_state` adds `Closes: R2`
+and `Closes: R2/step-x`, each asserting `docs/closure/R2.md`, **for BOTH readers** -- reader B's
+through `_closure_path()` itself rather than through a monkeypatched `CLOSURE` -- with
+`return ROOT / "docs" / "closure" / f"{closes.split('/', 1)[0]}.md"` -> `return report` named as
+the control and its `7 passed` pasted, and with the comparison made on the FAILED-ID SET and not
+on the exit status.
+
+**R1293. (ledger) THE LOOSENING THE IMPLEMENTER ASKED ME TO READ IS CORRECT AND IS HELD BY
+NOTHING: `546 passed` WITH THE PREDICATE REVERTED AND THE MESSAGE BYTE-IDENTICAL. THE ONE TEST
+WHOSE NAME CLAIMS THE PROPERTY MOVES BOTH KEYS TO 360 AND SO PASSES THE OLD PREDICATE TOO.**
+```
+claim  nothing in the repository distinguishes the new predicate from the old one
+cmd    `if unasked or unrun:` -> `if declared != asked:`, the refusal TEXT and both
+       `uncovered_headings` calls left in place, so the ONLY variable is the predicate
+       pytest tests/unit tests/regression/test_export_config_matches_the_placeholder.py -q
+out    **546 passed in 167.16s**
+       and the narrower run: pytest tests/unit/test_cli_export_refusals.py
+       tests/unit/test_export_sensitivity_note.py -q   ->   38 passed
+cmd    the test whose NAME is the property, read rather than assumed
+out    tests/unit/test_cli_export_refusals.py:359
+       `test_360_IS_THE_SAME_DIRECTION_AS_0_AND_PROCEEDS` substitutes
+       `[("heading: 0.0,", "heading: 360.0,"), ("headings: [0.0]", "headings: [360.0]")]` --
+       BOTH keys to 360, so `declared == asked == (360.0,)` and the OLD exact predicate passes
+       it as well. It exercises `refuse_uncovered_headings` against a covered set of
+       `(0.0, 360.0)`; it does not reach the two-key comparison's loosening at all
+cmd    and the message cell, which shows the first mutation's single red was the TEXT and not
+       the predicate: the same revert with a SHORTENED message
+out    1 failed -- `test_headings_that_DISAGREE_with_the_declared_cases_are_refused`, on the
+       asserted sentence. With the sentence restored it passes under the old predicate too,
+       because its cell (cases at 45, headings at 0) is refused by both
+cell   ONE VARIABLE, the predicate, with the message held byte-identical. **That control is the
+       whole finding**: without it the first mutation reads as "caught".
+rule   EH4 -- every boundary solved in BOTH directions, including the two that weaken a gate.
+       CZ0 (c) would make a changed gate assertion blocking; GJ5(b) narrows it, and this one
+       cannot be given the sentence.
+judge  *Not blocking:* the loosening is label-safe, measured under R1277 above -- no artifact
+       carries `asked` or `declared`, and `asked` =360= `declared` =360= `engine` transitively.
+       **What is missing is the row, and the four in-domain cells it would cover are the four I
+       had to find by grid**: `{360} vs {0}`, `{0} vs {360}`, `{0,360} vs {0}`,
+       `{0} vs {0,360}`. The `unrun`-only branch of the new message -- a heading asked for that
+       no case runs, with nothing run that was not asked -- is also unreached by any row, so
+       half of the message this commit wrote has never been printed by a test.
+```
+***Closed when*** `tests/unit/test_cli_export_refusals.py` carries one row per in-domain newly
+admitted cell and one for the `unrun`-only direction (`headings: [0.0, 45.0]` with a case only at
+`0.0`, against a two-heading covered set), with `if unasked or unrun:` ->
+`if declared != asked:` named as the control and its `546 passed` pasted.
+
+**R1294. (ledger) `unreadable_lines` CLOSES "A LINE IN A FORM THIS READER CANNOT READ" AND NOT
+"A LINE THIS READER READS AND THEN DISCARDS" -- WHICH IS THE OTHER HALF OF R1281's OWN SENTENCE,
+"WOULD PARSE TO A SMALLER PIN SET". TWO LINES NAMING ONE PACKAGE STILL GIVE `0 unreadable`.**
+```
+claim  `unreadable_lines() == []` does not imply every declared pin is being checked
+cmd    a four-line lock, one or two appended lines per cell; for each, the accounting identity
+       `len(parse_lock) + len(editables) + len(unreadable_lines)` against the number of
+       non-blank, non-comment lines
+out    'widget==1.0'                     lines 4  pins 3  ed 1  unread 0   accounted
+       'widget==1.0' + 'widget==2.0'     lines 5  pins 3  ed 1  unread 0   **NOT accounted**
+       'widget==1.0' + 'Widget==2.0'     lines 5  pins 3  ed 1  unread 0   **NOT accounted**
+       'NumPy==2.4.9' (numpy already
+         pinned above it)                lines 4  pins 2  ed 1  unread 0   **NOT accounted**
+       '  numpy==2.4.9' (indented)       lines 4  pins 2  ed 1  unread 0   **NOT accounted**
+       'numpy===2.4.4'                   lines 4  pins 2  ed 1  unread 0   **NOT accounted**
+       and the controls that SHOULD be accounted and are: 'wid_get==2.0' and 'wid.get==2.0'
+       both reach pins 4, because PEP 503 normalisation makes them one key only when they
+       really are one package
+cell   ONE VARIABLE per row: the appended line(s), same base lock, same three functions.
+rule   R1281's own words -- "a lock that had gained ... a line mangled by an editor would parse
+       to a SMALLER pin set and the check would pass on an environment that does not satisfy
+       it".
+judge  *Not blocking:* the shape needs a lock that names one package twice, which `pip freeze`
+       does not emit, and the refusal that DOES exist is loud and correct for all twelve
+       non-duplicate forms I could construct. So I cannot write GJ5(b)'s sentence for it.
+       **But the repair's own justification is wider than the repair**, and the complete check
+       is one line over three functions that now all exist, with no new apparatus:
+       `len(parse_lock(t)) + len(editables(t)) + len(unreadable_lines(t))` against the
+       non-blank non-comment line count. A pin set smaller than the lock's own pin lines is
+       exactly "a pin nobody is checking", whatever the mechanism that shrank it.
+       **AND `numpy===2.4.4` IS NOT A DUPLICATE AT ALL:** `_PIN`'s version group is `[^\s;#]+`,
+       so it READS as `numpy` at version `=2.4.4`. That is loud when compared -- nothing
+       installs a version with a leading `=` -- so it is not a hole, but it is a form read as a
+       pin rather than refused, and the docstring's enumeration does not mention it.
+```
+***Closed when*** the accounting identity above is asserted in `refuse_unless_locked`, or the
+docstring and the refusal are scoped to "a line whose FORM this reader cannot read" and say that
+a line read-and-discarded is out of scope and why.
+
+**R1295. (ledger) R1270's `Closed when` NAMED TWO SITES AND ONE WAS LEFT. THE REORDERING IS IN;
+THE ROW ASSERTING THE ENGINE IS NOT INVOKED IS NOT, AND THE HARNESS IT WOULD USE IS ALREADY IN
+THE FILE BESIDE IT.**
+```
+claim  no test in this repository asserts that either refusal precedes the solve
+cmd    grep -rn "allow_regenerate\|nothing to compare\|does not exist, so" tests/ --include=*.py
+out    no hit inside any assertion; the only `_is_tracked` rows are
+       tests/unit/test_export_sensitivity_note.py:133-165, which test the PREDICATE and never
+       the ORDERING
+cmd    so I took it myself: `export_case` replaced by a spy, with `_hsp_tag`,
+       `_import_closure_shas`, `floatsim_env.lock_path`, `refuse_unless_locked`, `record` and
+       `sys.modules["floatsim"]` substituted exactly as that file already substitutes them
+out    `--check` into an empty dir      rc=1  solve_calls=0  files=[]
+       no `--check`, same empty dir     rc=0  solve_calls=1  files=['dynamic_inputs.npz',
+                                                       'dynamic_inputs.provenance.json']
+       `--out data/f4`, no
+         `--allow-regenerate`           rc=1  solve_calls=0
+                                        git status --porcelain data/f4  ->  (clean)
+cell   ONE VARIABLE between the first two rows: the `--check` flag. The third moves only the
+       destination.
+rule   `CLAUDE.md`: "A closing condition that names sites is closed site by site. Half of an
+       item is not the item."
+judge  *Not blocking:* the property HOLDS -- `solve_calls=0` in both refusals and `1` in the
+       control -- so no twenty-six-minute solve runs before either refusal, and the committed
+       golden was not touched. The finding is that the measurement is MINE and not the
+       repository's, and R1270's condition asked for the repository's. **`files=[]` also
+       settles R1271's other half**: the `.check.npz` the old code wrote before refusing is no
+       longer written.
+```
+***Closed when*** `tests/unit/test_export_sensitivity_note.py` carries that row with the spy, or
+the closure artifact records the site as left and says why.
+
+**R1296. (ledger) R1267's REPAIR IS HELD BY NOTHING EITHER: ALL SEVEN `Whole suite at` FIXTURES
+IN THE GUARD FILE ARE SINGLE-LINE RECORDS, SO NO ROW CONSTRUCTS THE TWO-LINE STATE THE REPAIR
+EXISTS FOR.**
+```
+claim  no test exercises a CZ1 record with more than one whole-suite line
+cmd    grep -c "Whole suite at" tests/test_report_carried.py ; grep -n "Whole suite at" <it>
+out    8 -- and the seven that are FIXTURES are at :3205 :3220 :3250 :3272 :3300 :3338 :3407,
+       one line each. The eighth occurrence is `_SUITE` itself at :3158
+judge  *Not blocking:* the repair WORKS -- I measured all five states under R1267 above, and the
+       two-line forgery reddens from both ends with the right message. Nothing is wrong in the
+       tree and nothing would be wrong tomorrow.
+       **It is the same shape as R1292, R1293 and R1295 and the four belong together.** Four
+       repairs in one commit, each correct, each verified only by the reviewer, in the commit
+       whose own R1264 records that of seventeen single-line mutations of these two readers
+       THIRTEEN reached a green tree. Fixing them as one item with the mutation controls pasted
+       is cheaper than four rounds of finding them again.
+```
+***Closed when*** one row in the FK2 block puts two whole-suite lines inside the markers and
+asserts the count guard reddens on `carries 2 whole-suite lines` while
+`test_a_RED_suite_is_named_in_the_report` skips with its pointer rather than passing.
+
+**R1297. (ledger -- source-tree prose, CW0) `scripts/write_verdict.py`'s `--closes` COMMENT SAYS
+A FIRST-MATCH PARSER "GETS THE CURRENT ROUND'S LINE AND NOT AN EARLIER ROUND'S". THAT IS FALSE
+FOR EXACTLY THE ROUND SHAPE FK1 MANDATES, AND THIS VERDICT IS ONE.**
+```
+claim  for a verdict with no `Closes:` line, the readers return an EARLIER round's value
+cmd    the real `docs/reviews/R2/step-1.md` with a `write_verdict.py`-shaped NON-closing entry
+       prepended, through `check_carried._closes` -- one variable, whether the new entry
+       carries the line
+out    the file as it stands           _closes() -> 'R2/step-1'  (line 4, the newest entry's)
+       verdict 72 prepended, no line   _closes() -> 'R2/step-1'  (**line 20**), while the
+                                       newest entry's own `Closes:` is None
+rule   CW0 -- "A claim about this repository written in a comment, a docstring or a plan is one
+       of three things: a test, a triple, or deleted." BF0 -- every sentence stating a fact
+       about the code carries the command that refutes it.
+judge  *Not blocking, and the CODE is the behaviour I want:* `_closes` and
+       `_newest_verdict_closes` use the same whole-file first-match pattern, so the two readers
+       AGREE, and because FK1 lets only a closing verdict carry the line a step file holds at
+       most one -- so "the first match" and "the closing verdict's" coincide by the file's own
+       discipline. That is exactly why this verdict can be written with no `Closes:` line
+       without re-routing `scripts/check_carried.py` away from `docs/closure/R2-step1.md`, and
+       I measured it BEFORE writing rather than after.
+       **The defect is the sentence.** It names a mechanism -- newest-first, so first match =
+       current round -- that does not produce the behaviour; the behaviour comes from FK1's
+       uniqueness, which is a different reason. A later reader repairing either parser would
+       repair it toward the wrong invariant.
+```
+***Closed when*** the sentence says the parser gets the newest `Closes:` line IN THE FILE, and
+that this is the current round's because FK1 permits at most one per step file -- or it is
+deleted.
+
+**R1298. (ledger -- commit-message and source-comment figures, GJ5(b)'s own ledger class) THREE
+FIGURES IN THE COMMIT MESSAGE AND ONE IN A SHIPPED SOURCE COMMENT DO NOT REPRODUCE AT THE
+COMMIT. CP3's "IF AN EDIT FOLLOWS THE PASTE, THE PASTE IS VOID", IN THE COMMIT WHOSE OWN CZ1 (ii)
+OUTPUTS ARE ITS EVIDENCE OF BEING GREEN.**
+```
+cmd    git diff --name-only 2bec9f0..fe2c56c | wc -l
+out    **7**  -- the subject says "the eight files they live in"
+cmd    .venv/.../python.exe -m black --check floatfea tests scripts   (clean tree at the sha)
+out    **168** files would be left unchanged -- the commit message says `166`. `floatfea tests`
+       alone is 134 and `scripts` adds 34, so `166` corresponds to no combination of these
+       three paths in this tree
+cmd    the grid denominators, read from both places that publish them
+out    commit message:  "thirteen `Closes:` values ... before agree 6 of 11 ... after
+                        agree 13 of 13"
+       scripts/check_carried.py, the shipped comment:
+                        "Measured over ELEVEN `Closes:` values ... six agreed before and ten
+                        agree after, and the eleventh is the row below"
+       my own 13-value grid, run at BOTH commits:   8 of 13 before, 13 of 13 after
+rule   CP3 -- a figure is pasted from the run that produced the artifact it is pasted into, and
+       the pasting is the LAST edit. BP0 -- when the rule a figure was measured against moves,
+       the figure is regenerated in the SAME commit; here the rule that moved is the grid.
+judge  *Not blocking:* a commit message and a source comment, FR1's third class, and every
+       CONCLUSION stands -- the repair is in seven files rather than eight, the tree is clean
+       under `black`, and the routers do agree 13 of 13. **Recorded because CZ1 (ii) makes a
+       closure commit's pasted outputs the evidence that it is green**, and a figure in that
+       block which cannot be re-taken is the one thing this project has agreed not to let
+       slide. The `13 of 13` reproduces; the before/after comparison spans two grids and the
+       shipped comment is a third.
+```
+***Closed when*** the three are re-taken at the commit that publishes them -- in the closure
+artifact, since EK3 seals the report -- with ONE denominator for the grid, and the comment in
+`scripts/check_carried.py` either regenerated or reduced to the single number it needs plus a
+pointer (BI3).
+
+**R1299. (ledger) SR-79, SR-80 AND SR-81 ARE THE AUTHORITY THIS COMMIT IS WRITTEN UNDER AND ARE
+NOT IN THE REPOSITORY AT IT. I WAS ASKED TO RULE ON SR-79 AND COULD NOT READ IT AT THE COMMIT I
+WAS JUDGING. THAT IS C25 VERBATIM.**
+```
+claim  the rulings cited are recorded nowhere at the judged commit
+cmd    git show fe2c56c:docs/directives/FZ.md | grep -c "SR-79\|SR-80\|SR-81"
+out    **0**  -- and the SR log at the commit ends at SR-78
+cmd    grep -oE "SR-[0-9]+" docs/directives/FZ.md | sort -u -t- -k2 -n | tail   (WORKING tree)
+out    SR-78 SR-79 SR-80 SR-81 SR-82 SR-83 SR-84 SR-85   -- the last seven uncommitted
+rule   FZ: "Every self-ruling is recorded as `SR-<n>` in `docs/directives/FZ.md`'s SR log."
+       FP0's reason, in its own words: "A rule cited by five files and recorded in none is a
+       rule nobody can check a repair against."
+judge  *Not blocking:* the companion prose commit carries FZ.md and the turn is not over, so no
+       decision item reaches Xabier under an unrecorded authority.
+       **Recorded because the ORDER is the entire content of the rule.** FP0 makes the record
+       the FIRST commit of a turn precisely so that a reviewer invoked mid-turn can read the
+       rule a repair is measured against. I ruled on SR-79 above from the invocation's own
+       paraphrase and from EQ0's text, which is the best available and is not what FP0 asks
+       for. Had the turn ended at `fe2c56c` the three rulings would have been permanently
+       unrecorded, which is C25's measurement exactly.
+```
+***Closed when*** the companion commit lands SR-79, SR-80 and SR-81 in `docs/directives/FZ.md`
+before the turn ends.
+
+**R1300. (ledger) THIS COMMIT MOVED ONE OF THE THREE BLOB SHAS THE ESCALATED STALENESS GATE
+COMPARES, AND SAYS SO NOWHERE. THE ESCALATION'S OWN PUBLISHED FIGURE NOW NAMES A SHA THAT IS NO
+LONGER IN THE TREE -- BP0 APPLIED TO A FIGURE IN AN OPEN ESCALATION TO XABIER.**
+```
+claim  `test_the_npz_is_NOT_STALE_against_the_code_that_generated_it` compares the tree's blob
+       for `scripts/export_f4_dynamic_inputs.py`, which this commit changes
+cmd    pytest tests/verification/rung4/test_f4_g41_dynamic.py -k NOT_STALE -q, at fe2c56c, in
+       my own worktree
+out    1 failed. "floatfea/hsp_pin.py: tree 640f5f3729d1 vs provenance d2e055b9fdc0;
+       **scripts/export_f4_dynamic_inputs.py: tree 966232c506f3 vs provenance 3127f6ffe524**;
+       scripts/report_joint_reactions.py: tree 9e4f646b8c2f vs provenance 006af3e1d622"
+cmd    git diff 2bec9f0..fe2c56c -- scripts/export_f4_dynamic_inputs.py | head -1
+out    "index 5a64a1a..966232c" -- `966232c` is this commit's own new blob, so the gate's second
+       row is a sha that did not exist one commit ago
+cmd    git diff --name-only c874cc5..fe2c56c -- tests/verification scripts .github
+out    scripts/check_carried.py, scripts/export_f4_dynamic_inputs.py -- so the LAST CONCLUDED
+       CI ladder (run 47268083602, at `c874cc5`) does NOT fully describe this tree: rung 4's
+       staleness gate reads a file that has moved since it ran
+rule   BP0 -- when the rule a figure was measured against moves, every figure citing it is
+       regenerated or withdrawn IN THE SAME COMMIT. The "rule" here is the set of generating
+       blobs, and it moved.
+judge  *Not blocking, and the commit is NOT at fault for the red:* the arrays are untouched --
+       the 19-line `cases`/`flat` block relocated BYTE-IDENTICAL (`removed == added`, measured),
+       and the only other removal is the three-line `--check` refusal -- so no number in the npz
+       or in anything downstream of it moved, and `--check` would still compare equal. The red
+       was already there, is escalated, and **regenerating the golden to clear it is the cheap
+       wrong repair this project has now declined eleven times.**
+       **What is missing is one sentence.** The step report and verdict 71 both publish the
+       three disagreeing shas as the escalation's measurement, and one of the three is now a
+       different value because of this commit. A reader of the escalation who re-runs the gate
+       gets a figure that does not match the one in front of them, and the honest reading --
+       "the window widened by one commit, deliberately, because the repair was worth more than
+       the window" -- is nowhere written.
+```
+***Closed when*** the closure artifact records that `scripts/export_f4_dynamic_inputs.py`'s blob
+moved in this commit, pastes the gate's new three-row output, and says that the window widened by
+design rather than that the figure was re-taken.
+
+## Closure items
+
+Not re-reviewed item by item and not held on, per `CLAUDE.md`. **R1292-R1300 are all ledger rows
+and they go into `docs/closure/R2-step1.md`, the prose artifact this commit's companion writes.**
+
+* **R1292, R1293, R1295 and R1296 ARE ONE ITEM IN FOUR PLACES** -- a repair that is right and
+  that nothing holds -- and should be fixed as one, with the mutation control pasted for each
+  (`7 passed`, `546 passed`, the spy's `solve_calls=0`, the two-line state). That control is the
+  only thing distinguishing them from the thirteen-of-seventeen R1264 measured.
+* **R1294** is the other half of R1281's own sentence, and its repair is one line over three
+  functions that already exist.
+* **R1297 and R1298** are prose and figures: one false mechanism sentence in
+  `scripts/write_verdict.py`, three stale figures in the commit message, one in a shipped
+  comment.
+* **R1299** is an ordering and is answered by the commit that is already written.
+* **R1300** is one sentence in the escalation's own figure: the generator's blob moved in this
+  commit, so the three-row staleness output a reader re-runs no longer matches the published
+  one. The window widened by design; the record does not say so.
+* **Verdict 71's eleven unanswered rows** -- R1263, R1266, R1272, R1273, R1274, R1278, R1279,
+  R1280, R1289, R1290, R1291 -- **and its two extra closure lines** (the `hsp_tag` sites of its
+  section 10 table, which are R1288's and therefore step 2's; and the R1287 pointer
+  imprecision) **are the artifact's as well, unchanged.**
+* **CZ1 (ii)-(iv)'s four outputs for THIS commit** go in that artifact, at its own sha, with
+  the EG3 state (2) trace pasted and each id matched against the FS1/FT1 predicate individually.
+
+## Tolerances touched
+
+**NONE, MEASURED RATHER THAN ASSERTED, AND MEASURED ACROSS THE WHOLE STEP RATHER THAN JUST THIS
+COMMIT**, because the implementer asked me to measure it rather than take the belief.
+`git diff 2bec9f0..fe2c56c -- floatfea/tolerances.py` is **0 lines**, and
+`git diff ed5b859..fe2c56c -- floatfea/tolerances.py` -- step 0's closure to here -- is also
+**0 lines**. `git diff 2bec9f0..fe2c56c | grep -cE '^[-+].*_COUNTER'` is **0**, so EU1 does not
+arise.
+
+**AND THE THREE PLACES A TOLERANCE COULD HAVE BEEN SMUGGLED IN ARE THE THREE PLACES THE DIFF
+DELIBERATELY DID NOT PUT ONE, WHICH I SOLVED RATHER THAN READ.**
+
+* `uncovered_headings`' `h % 360.0` has no epsilon and needs none: `cases=[44.9]` against
+  `headings=[45.0]` is still REFUSED, and the only cells that newly proceed are exact mod-360
+  aliases. So the loosened comparison stays the exact one `refuse_uncovered_headings` documents
+  -- it is arithmetic about whether two names denote one direction, not slack about whether two
+  directions are close enough.
+* `cfg.floatsim.froude_lambda != wave["lambda"]` is untouched by this diff
+  (`git diff 2bec9f0..fe2c56c -- floatfea/cli.py | grep -c froude_lambda` is 0) and verdict 71
+  solved it at one ULP either side.
+* `unreadable_lines` has no threshold at all -- it is a regex partition, and the twenty line
+  forms above are its boundary, solved in the weakening direction as well as the strengthening
+  one (R1294).
+
+**The one tolerance-shaped thing still outstanding in this step remains `--check`'s
+`np.array_equal` with no threshold; if the answer to the R1223/R1225 escalation introduces a
+tolerance on that comparison it is a widening and it is refused here**, as verdicts 69, 70 and
+71 all said.
+
+## Corpus
+
+**One batch, 28 candidates, all new, in a file the implementer has never read, committed
+separately at the commit BEFORE this verdict (`117b811`)** --
+`tests/corpus/a_rung_result_that_does_not_reach_the_job_conclusion.txt`. GC3 left EG4(e)'s pause
+expired, so the batch is my own call under GA3's length target; `CLAUDE.md`'s own heading for
+that clause says so.
+
+**THE AXIS IS THE QUESTION R1269's REPAIR DOES NOT ASK, AND IT IS NEW.** The previous batches
+swept what `floatfea export` compares BEFORE the solve, and what a published artifact carries
+that the tool could contradict. This one sweeps the GATE ITSELF: the repaired guard asserts the
+CHAINING property -- no rung gates another -- and says nothing about whether a rung that RUNS AND
+FAILS reaches the job's conclusion, which is the only thing CZ1 (iii), FP1 and every verdict's CI
+section read. Both are properties of the same six lines of YAML and only one of them has a guard.
+
+**20 cells carry a measurement, one candidate per cell, one variable each, at the judged sha,
+`ci.yml` restored byte-identical and verified so at the end. CAUGHT 9 of 20; ELEVEN reached a
+fully green CI-guard set, and EIGHT of those eleven are genuine weakenings.** The eight:
+`continue-on-error: true` on one rung, on rung 4 specifically -- the rung that is red today -- on
+EVERY rung at once, and on the shared `deps` step; `|| true` appended to a rung's run line;
+`continue-on-error: true` on the ladder JOB; and, the two sharpest, `if: false` or
+`if: github.event_name == 'workflow_dispatch'` on the ladder job, **either of which stops the
+entire verification ladder running on every push while all 91 CI-guard tests stay green.** The
+other two of the eleven are the batch's own NEGATIVE CONTROLS, kept so that the number is a
+number about weakenings: renaming a rung step and giving one `timeout-minutes: 1` are not holes,
+and a corpus listing only misses could not show that the set is a set of weakenings.
+
+**THAT 9 of 20 IS THE COVERAGE STATEMENT THE COMMIT'S OWN FOUR CELLS CANNOT MAKE**, because
+those four and the guard came from the same head. **It is not a request to extend the guard:**
+EK2 forbids extending a guard that does not fail false, the apparatus freeze stands through F6,
+and `docs/SUPERVISOR.md` already names the answer for this class -- a reviewer applying CK2
+records a ladder that did not run as *unavailable, not green*, and review is the bound. The item
+belongs on `docs/milestones/F2a.md`'s frozen list. Eight further candidates are listed
+`unmeasured`, because the axis is wider than what I had time to run and a corpus that hides that
+is a corpus that reads as complete.
+
+**And what I ran beside the batch, both halves of the recorded substitute.** *A continuum grid
+over the parameter space a decision rule guards*: the two-key heading predicate over 16 cells --
+every mod-360 alias, `44.9` against `45.0`, a genuine second direction in both directions, the
+empty case set, and `HEADING`'s two domain edges and outside them -- plus the lock reader at 20
+line forms and the pin accounting identity at 12. Those two grids produced R1293 and R1294.
+*A regeneration check on a published deliverable*: `scripts/check_carried.py` and the two routers
+re-measured at both commits (`8 of 13` -> `13 of 13`), `black --check` and `mypy floatfea`
+re-taken on a clean worktree at the judged sha, which is where `168` against the published `166`
+came from, and every `test_*` token I cite resolved to a real id by being RUN -- 0 phantoms.
+
+**The adversarial case I expected to produce a finding and which did not, recorded because a
+negative result is a measurement.** I went looking for a vacuous green in R1267's repair:
+`_suite_line()` now returns `None` for a two-line record and
+`test_a_RED_suite_is_named_in_the_report` SKIPS on `None`, which is the exact shape of "a
+parametrised test whose glob finds nothing reads green while checking nothing" -- and it would
+have meant a forged second line silencing the ten real reds named below the true one. **It is
+not one**: the count guard reddens in the same run with its own message, and the skip reason
+names that guard. Measured in all five states rather than reasoned about.
+
+## Next step opens when
+
+**STEP 1 REMAINS CLOSED (verdict 71, DD1) AND THIS VERDICT DOES NOT REOPEN IT. STEP 2 IS OPEN AND
+MAY PROCEED.** This commit is PASSED; what follows is what it leaves behind, not a condition on
+it.
+
+1. **THE COMPANION PROSE COMMIT LANDS, AND IT IS THE ONE THING HERE WITH A DEADLINE.** It writes
+   `docs/closure/R2-step1.md` with CZ1 (ii)-(iv)'s four outputs at its own sha, verdict 71's
+   eleven unanswered rows, R1292-R1300, and FZ.md's SR-79 to SR-81. **Until it exists,
+   `scripts/check_carried.py` exits 1 and the two FT1 limb-two guards are red -- EG3 state (2),
+   cleared BY THE ANSWERING ARTIFACT and not by time** -- and this verdict's own findings are
+   now part of what that artifact must carry.
+2. **R1288 CARRIES INTO STEP 2's `Carried` BY NAME AND STAYS BLOCKING THERE**, unchanged and
+   verified unchanged above. It is step 2's first work and it is one comparison.
+3. **R1292, R1293, R1295 and R1296 ARE ONE ITEM: a repair that is right and that nothing holds.**
+   Fix them together, with each mutation control pasted.
+4. **R1223 and R1225 ARE STILL XABIER's AND NOBODY IN THIS LOOP MAY ANSWER THEM.** Rungs 1, 2 and
+   3 are green in CI at this sha and the golden is untouched, so the ladder is interpretable and
+   no low rung is red. **If the answer introduces a tolerance on `--check`'s comparison, that is
+   a widening and it is refused here.**
+
+
+---
+
+<!-- EARLIER ROUNDS, VERBATIM. Appended by scripts/write_verdict.py under
+     DX2: each round is added and no prior round is rewritten or removed. -->
+
+# Review — R2 step 1
 Reviewed commit: 3ebdb367cefb1af9ad06dbf7d8044ddf6f7c929e
 **Reviewed commit: `3ebdb367cefb1af9ad06dbf7d8044ddf6f7c929e`.**
 Closes: R2/step-1
